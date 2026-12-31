@@ -25,7 +25,7 @@ Eigens für das Spiel geschrieben und gerechnet. Die Töne stammen aus gemeinfre
 
 ## Schriften
 
-- Dela Gothic One, Barlow Semi Condensed, Courier Prime (SIL Open Font License 1.1)
+- Dela Gothic One, Barlow Semi Condensed, Courier Prime (SIL Open Font License 1.1, Texte in `lizenzen/`)
 
 ## Technik
 

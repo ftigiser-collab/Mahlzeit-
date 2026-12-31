@@ -3,11 +3,14 @@
 Ein Ameisenstaat unter einem Haus am Meer. Du führst eine mutierte Ameise mit dem Daumen, dein Schwarm kämpft und trägt von allein.
 
 - **Draußen:** Ziehen = laufen, Tippen oder Knopf = springen (der Schwarm springt mit). Ein Tag dauert zweieinhalb Minuten.
-- **Mutationen:** 15 Organe in fünf Körperbereichen, jedes mit drei Stufen. Wer ein Tier besiegt und sein Organ heimträgt, kann es anbauen.
+- **Mutationen:** 15 Organe in fünf Körperbereichen, jedes mit drei Stufen und einer Endform mit Nebenwirkung. Wer ein Tier besiegt und sein Organ heimträgt, kann es anbauen.
+- **Nacht:** Bei Dämmerung heimgehen oder 90 Sekunden dranhängen: eigene Tiere, eigene Funde, doppeltes Risiko. Die Tagesbeute ist immer sicher.
+- **Schübe:** Einer von heute wirkt morgen weiter, nach jedem ersten Endgegnersieg wird einer dauerhaft.
+- **Endspiel:** Der Schwarm erbt eine Endform im Kleinen. Mit fünf Endformen am Körper verpuppt sich die Heldin einmal am Tag zum Riesenwesen.
 - **Fusionen:** Acht Organpaare verschmelzen, wenn beide am Körper sind.
 - **Schwarm:** sieben Einheiten (Arbeiterin, Soldatin, Trägerin, Schützin, Flugameise, Türhüterin, Sprengameise), verteilt auf fünf Trupps.
-- **Tiere:** 35 Arten, sechs davon Endgegner, dazu sechs Mutationsformen.
-- **Jeder Tag anders:** Tageslaunen, Aufträge und je Revier ein Großereignis. Nach dem Endgegner lässt sich eine Flutstufe wählen: stärkere Gegner, mehr Beute.
+- **Tiere:** 41 Arten, sechs davon Endgegner, sechs nur nachts, dazu sechs Mutationsformen.
+- **Jeder Tag anders:** Tageslaunen, Aufträge und je Revier ein Großereignis. Nach dem Endgegner lässt sich eine Flutstufe wählen: stärkere Gegner, mehr Beute, nach oben offen.
 - **Bau:** acht Kammern, zwei davon produzieren auch offline.
 - **Zwei Welten:** drei Reviere im Garten, drei in der Tiefsee, je ein Endgegner.
 

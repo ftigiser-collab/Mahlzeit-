@@ -2,6 +2,8 @@
 const s = (v, i, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${i}</svg>`.replace('class="i "', 'class="i"');
 const st = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
 export const I = {
+  mond: s(0, '<path fill="#cfe0ff" d="M15.2 2.6A9.6 9.6 0 1 0 21.6 15 8 8 0 0 1 15.200 2.600z"/><path fill="#8aa8f0" d="M12 21.500A9.600 9.600 0 0 0 21.600 15a8 8 0 0 1-3 .5C16.500 19 14 20.800 12 21.500z"/>'),
+  krone: s(0, `<path d="M3 8.500l4.500 3.600L12 4.500l4.500 7.600L21 8.500 19.200 19H4.800z"/>`),
   haken: s(0, `<path ${st} d="M8 4h10a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4z"/><path ${st} d="m8.5 12.2 2.6 2.6 4.7-5.3"/>`),
   nahrung: s(0, '<path fill="#ffb52e" d="M4.5 9.5 9 4l6.5.6L20.5 9l-1.2 7.5L13 20.5 5.6 18 3 13z"/><path fill="#ffe09a" d="M9 4l6.5.6-2.6 5L7 10.6 4.5 9.5z"/><path fill="#c9771a" d="M13 20.5l-.1-10.9L20.5 9l-1.2 7.5z"/>'),
   mutagen: s(0, '<path fill="#c6f62f" d="M12 2c4 5.4 6.6 8.6 6.6 12.4A6.6 6.6 0 0 1 12 21.5a6.6 6.6 0 0 1-6.6-7.1C5.4 10.6 8 7.4 12 2z"/><path fill="#7a9a14" d="M12 21.5a6.6 6.6 0 0 1-6.4-5.5c3 2 8.600 2.300 12.800-.3A6.600 6.600 0 0 1 12 21.500z"/><circle cx="9.600" cy="12.600" r="1.700" fill="#f4ffc8"/>'),

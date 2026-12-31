@@ -30,7 +30,7 @@ export class Form {
 export const form = () => new Form();
 
 // ---------- gemeinsames Licht ----------
-export const L = { uZeit: { value: 0 }, uSonne: { value: V(0.5, 0.8, 0.35).normalize() }, uSonneF: { value: new T.Color('#fff') }, uHimmel: { value: new T.Color('#9fc4e8') }, uBoden: { value: new T.Color('#5a4630') }, uNebel: { value: new T.Color('#000') }, uNebelD: { value: new T.Vector2(40, 90) }, uHeld: { value: V(0, 0, 0) }, uDunkel: { value: 0 }, uLP: { value: Array.from({ length: 6 }, () => new T.Vector4(0, -99, 0, 1)) }, uLF: { value: Array.from({ length: 6 }, () => new T.Color(0, 0, 0)) }, uKaustik: { value: 0 }, uLN: { value: 6 }, uWind: { value: 1 }, uLaub: { value: 0 }, uOffen: { value: 0 }, uFenster: { value: 0 } };
+export const L = { uZeit: { value: 0 }, uSonne: { value: V(0.5, 0.8, 0.35).normalize() }, uSonneF: { value: new T.Color('#fff') }, uHimmel: { value: new T.Color('#9fc4e8') }, uBoden: { value: new T.Color('#5a4630') }, uNebel: { value: new T.Color('#000') }, uNebelD: { value: new T.Vector2(40, 90) }, uHeld: { value: V(0, 0, 0) }, uDunkel: { value: 0 }, uSicht: { value: new T.Vector2(9, 30) }, uLP: { value: Array.from({ length: 6 }, () => new T.Vector4(0, -99, 0, 1)) }, uLF: { value: Array.from({ length: 6 }, () => new T.Color(0, 0, 0)) }, uKaustik: { value: 0 }, uLN: { value: 6 }, uWind: { value: 1 }, uLaub: { value: 0 }, uOffen: { value: 0 }, uFenster: { value: 0 } };
 export const KOPF = `precision highp float;`;
 const BEWEG = `
 attribute vec3 farbe; attribute vec2 stoff; attribute vec4 gelenk; attribute vec2 gebaerde;
@@ -48,7 +48,7 @@ void bewege(inout vec3 p, inout vec3 n, float lauf, float gang, float biss, floa
   else { float d=max(0.,p.y-o.y); vec2 w=vec2(sin(uZeit*1.1+o.x*.35+o.z*.2),cos(uZeit*.9+o.z*.33))*am*uWind*d*d*.006; p.x+=w.x; p.z+=w.y; }
 }`;
 const STUECK = `
-uniform vec3 uSonne,uSonneF,uHimmel,uBoden,uNebel,uHeld; uniform vec2 uNebelD; uniform float uZeit,uDunkel,uKaustik,uLaub; uniform vec4 uLP[6]; uniform vec3 uLF[6]; uniform int uLN;
+uniform vec3 uSonne,uSonneF,uHimmel,uBoden,uNebel,uHeld; uniform vec2 uNebelD,uSicht; uniform float uZeit,uDunkel,uKaustik,uLaub; uniform vec4 uLP[6]; uniform vec3 uLF[6]; uniform int uLN;
 float kaustik(vec2 p){ float t=uZeit*.6; vec2 q=p*.42; float a=sin(q.x+t+sin(q.y*1.7+t*.7)*1.3)+sin(q.y*1.3-t*.8+sin(q.x*1.4-t)*1.2); return pow(max(0.,1.-abs(a)*.62),3.); }
 vec3 lichter(vec3 w, vec3 n, vec3 c){ vec3 s=vec3(0.); for(int i=0;i<6;i++){ if(i>=uLN) break; vec3 d=uLP[i].xyz-w; float e=length(d); float f=max(0.,1.-e/uLP[i].w); s+=uLF[i]*f*f*(.45+.55*max(0.,dot(n,d/max(e,.01)))); } return s*c; }
 vec3 beleuchte(vec3 c, vec3 w, vec3 n, vec3 v, float gl, float glut, float ao){
@@ -57,7 +57,7 @@ vec3 beleuchte(vec3 c, vec3 w, vec3 n, vec3 v, float gl, float glut, float ao){
   if(uKaustik>.01) li+=uSonneF*kaustik(w.xz+w.y)*uKaustik*max(0.,n.y*.6+.4);
   vec3 o=c*li+lichter(w,n,c+.04); vec3 hv=normalize(uSonne+v); float s=pow(max(0.,dot(n,hv)),mix(8.,70.,gl)); o+=uSonneF*s*gl*.75*sch; float r=pow(1.-max(0.,dot(n,v)),3.); o+=uHimmel*r*(.18+gl*.45);
   return mix(o,c*1.6+.08,glut); }
-vec3 nebel(vec3 o, vec3 w, float glut){ float e=distance(w.xz,uHeld.xz); float f=smoothstep(uNebelD.x,uNebelD.y,e); if(uDunkel>.01){ float k=smoothstep(9.,30.,e)*uDunkel; o=mix(o,uNebel+o*.10,k*(1.-glut*.6)); } return mix(o,uNebel,f); }`;
+vec3 nebel(vec3 o, vec3 w, float glut){ float e=distance(w.xz,uHeld.xz); float f=smoothstep(uNebelD.x,uNebelD.y,e); if(uDunkel>.01){ float k=smoothstep(uSicht.x,uSicht.y,e)*uDunkel; o=mix(o,uNebel+o*.10,k*(1.-glut*.6)); } return mix(o,uNebel,f); }`;
 // Oberflächen: feines Muster im eigenen Raum des Körpers, schillernder Panzer, durchscheinende Blätter, Zeichen der Mutierten
 const HAUT = `
 uniform vec4 uMut; varying vec3 vL; varying float vT;

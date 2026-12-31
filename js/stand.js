@@ -1,55 +1,49 @@
-// MAHLZEIT – Spielstand, Käufe, Belohnungen
-import { KAMMERN, KAMMER_IDS, PLAETZE, FASST, JE_TIER, FORMEN, ORGANE, ORGAN_IDS, REVIERE, VERMERKE, MARKEN_LOHN, STUFE_AB } from './daten.js';
-const KEY = 'mahlzeit.v1';
-export const leer = () => ({ v: 1, bio: 0, gesamt: 0, form: 0, organe: { maul: 1, muskel: 1, panzer: 1, schwanz: 1, druese: 1, sinn: 1 }, kammern: { brut: 0, vorrat: 0, naehr: 0, schwarm: 0, horch: 0, gaer: 0 }, bernstein: 0, wunden: [[], [], [], [], []], lager: 0, uhr: Date.now(), gelesen: {}, intro: 0, abMarke: 0, rekord: [0, 0, 0, 0, 0], endlos: [0, 0, 0, 0, 0], boss: [0, 0, 0, 0, 0], marken: [0, 0, 0, 0, 0], vermerke: [0, 0, 0, 0, 0], karte: {}, laeufe: 0, akte: 40 + (Math.random() * 50 | 0), revier: 0, ziel: null, ton: 1, musik: 1, ruettel: 1, tipps: 0, ende: 0, neustart: 0, neuGewachsen: [], zahlen: { strecke: 0, zeit: 0, kette: 0, sprung: 0, hoch: 0, gefressen: 0, brut: 0, kopf: 0, bosse: 0 }, grafik: 0, wackeln: 1 });
-export function laden() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) { const l = leer(); return { ...l, ...s, organe: { ...l.organe, ...s.organe }, kammern: { ...l.kammern, ...s.kammern }, zahlen: { ...l.zahlen, ...s.zahlen } }; } } catch (e) {} return leer(); }
+// GEWIMMEL – Spielstand, Käufe, Produktion, Abrechnung
+import { KAMMERN, KAMMER_IDS, VOLK, PILZ, LEUCHT, LAGER, TEILE, TEIL_IDS, TEILPREIS, SLOTS, REVIERE, FUNDE, TIERE } from './daten.js';
+const KEY = 'gewimmel.v1';
+export const leer = () => ({ v: 1, neustart: 0, nahrung: 0, mutagen: 0, gesamt: 0, kammern: Object.fromEntries(KAMMER_IDS.map(k => [k, 0])), teile: {}, an: {}, funde: {}, boss: [0, 0, 0, 0, 0, 0], bossRest: [1, 1, 1, 1, 1, 1], marken: [0, 0, 0, 0, 0, 0], best: [0, 0, 0, 0, 0, 0], tage: [0, 0, 0, 0, 0, 0], kills: {}, tag: 0, uhr: Date.now(), vorrat: 0, leucht: 0, revier: 0, gelesen: {}, zeitung: [], intro: 0, ende: 0, neu: {}, tipp: {}, ton: 0.9, musik: 0.8, grafik: 0, wackeln: 1, ruettel: 1, zahlen: { tote: 0, zeit: 0, schuebe: 0, getragen: 0 } });
+export const angleichen = q => { const l = leer(), a = { ...l, ...q }; for (const k in l) if (l[k] && typeof l[k] === 'object' && !Array.isArray(l[k])) a[k] = { ...l[k], ...q[k] }; return a; };
+export function laden() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return angleichen(s); } catch (e) {} return leer(); }
 export function sichern(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} wolkeSchreiben(s); }
-// Zweite Kopie neben dem Browserspeicher, falls die Seite so etwas anbietet (nur dort, wo window.claude existiert)
 let wolke = null, wT = 0; const weiter = (a, b) => (a.neustart || 0) !== (b.neustart || 0) ? (a.neustart || 0) > (b.neustart || 0) && (a.gesamt > 0 || b.gesamt === 0) : (a.gesamt || 0) > (b.gesamt || 0) + 0.5;
 export async function wolkeStart(s, uebernimm) {
-  try { const c = window.claude; if (!c?.use) return; const [db, user] = await Promise.all([c.use('db'), c.use('user')]); if (!db || !user) return; const id = await user.id(); if (!id) return; const doc = db.doc('data/users/' + id + '/stand'), snap = await doc.get(); if (snap.exists) { const q = JSON.parse(snap.data().stand); if (q && q.v === 1 && (s.laeufe === 0 ? q.laeufe > 0 : weiter(q, s))) uebernimm(q); } else if (snap.metadata?.fromCache) return; wolke = doc; wolkeSchreiben(s); } catch (e) {}
+  try { const c = window.claude; if (!c?.use) return; const [db, user] = await Promise.all([c.use('db'), c.use('user')]); if (!db || !user) return; const id = await user.id(); if (!id) return; const doc = db.doc('data/users/' + id + '/stand'), snap = await doc.get(); if (snap.exists) { const q = JSON.parse(snap.data().stand); if (q && q.v === 1 && (s.tag === 0 ? q.tag > 0 : weiter(q, s))) uebernimm(q); } else if (snap.metadata?.fromCache) return; wolke = doc; wolkeSchreiben(s); } catch (e) {}
 }
 function wolkeSchreiben(s) { if (!wolke) return; clearTimeout(wT); wT = setTimeout(() => { wolke.set({ stand: JSON.stringify(s), zeit: Date.now() }).catch(() => {}); }, 2500); }
-export function angleichen(q) { const l = leer(); return { ...l, ...q, organe: { ...l.organe, ...q.organe }, kammern: { ...l.kammern, ...q.kammern }, zahlen: { ...l.zahlen, ...q.zahlen } }; }
 
-const istKammer = id => id in KAMMERN;
-export function kaufStatus(s, id) {
-  const K = istKammer(id), st = (K ? s.kammern[id] : s.organe[id]) + 1, L = K ? KAMMERN[id].stufen : ORGANE[id].stufen; if (st > L.length) return { id, fertig: true };
-  const T = L[st - 1], ab = K ? T.ab : STUFE_AB[st - 1];
-  return { id, kammer: K, stufe: st, preis: T.preis, name: K ? (st > 1 ? KAMMERN[id].name + ' ' + ['', '', 'II', 'III', 'IV', 'V'][st] : KAMMERN[id].name) : T.name, gesperrt: s.form < ab ? ab : null, geld: s.bio >= T.preis, frei: s.form >= ab && s.bio >= T.preis };
+// ---------- Werte ----------
+export const boni = s => { const b = {}; for (const r in FUNDE) for (const f of FUNDE[r]) if (s.funde[f.id]) b[f.b[0]] = (b[f.b[0]] || 0) + f.b[1]; return b; };
+export const volk = s => VOLK[s.kammern.brut] + (boni(s).volk || 0);
+export const plaetze = s => [0, 1, 2, 3, 4, 5][s.kammern.mutation], maxStufe = s => [0, 1, 1, 2, 2, 3][s.kammern.mutation];
+export const offen = (s, r) => r === 0 ? true : r < 3 ? s.boss[r - 1] > 0 : r === 3 ? s.kammern.schleuse > 0 : s.boss[r - 1] > 0 && s.kammern.schleuse > 0;
+export const offenText = (s, r) => r < 3 ? `Erst ${TIERE[REVIERE[r - 1].boss].name} besiegen` : !s.kammern.schleuse ? 'Erst die Tiefenschleuse graben' : `Erst ${TIERE[REVIERE[r - 1].boss].name} besiegen`;
+export const EMPFOHLEN = [[10, 28], [30, 50], [48, 80], [14, 30], [34, 56], [56, 95]];
+export const angebaut = s => Object.fromEntries(SLOTS.filter(k => s.an[k]).map(k => [k, { id: s.an[k], st: s.teile[s.an[k]] || 1 }]));
+export const paket = (s, r) => ({ volk: volk(s), kaste: s.kammern.kaste, teile: angebaut(s), herzen: 4, zeit: 150 + (r > 2 ? Math.max(0, s.kammern.schleuse - 1) * 15 : 0), boni: boni(s), bossRest: s.boss[r] ? 1 : s.bossRest[r], gefunden: s.funde, hatTeil: s.teile, sanft: s.tag < 3 });
+// ---------- Käufe ----------
+export function kammerStatus(s, id) { const K = KAMMERN[id], st = s.kammern[id] || 0; if (st >= K.preis.length) return { id, st, fertig: true }; const zu = K.ab && !s.kammern[K.ab]; return { id, st, preis: K.preis[st], zu: zu ? K.ab : null, frei: !zu && s.nahrung >= K.preis[st] }; }
+export function graben(s, id) { const k = kammerStatus(s, id); if (!k.frei) return false; ernte(s); s.nahrung -= k.preis; s.kammern[id]++; sichern(s); return true; }
+export function teilStatus(s, id) { const st = s.teile[id] || 0; if (!st) return { id, st, fehlt: true }; if (st >= 3) return { id, st, fertig: true }; const zu = st + 1 > maxStufe(s); return { id, st, preis: TEILPREIS[st], zu, frei: !zu && s.mutagen >= TEILPREIS[st] }; }
+export function staerke(s, id) { const k = teilStatus(s, id); if (!k.frei) return false; s.mutagen -= k.preis; s.teile[id]++; sichern(s); return true; }
+export function baueAn(s, id) { const T = TEILE[id]; if (!s.teile[id]) return false; if (s.an[T.slot] === id) { delete s.an[T.slot]; sichern(s); return true; } if (!s.an[T.slot] && Object.keys(s.an).length >= plaetze(s)) return false; s.an[T.slot] = id; sichern(s); return true; }
+// ---------- Produktion ----------
+export const retter = s => s.boss.filter(b => b > 0).length, jeMin = s => PILZ[s.kammern.pilz] * (1 + 0.35 * retter(s)) * (1 + (boni(s).nahrung || 0) / 100), jeMinL = s => LEUCHT[s.kammern.leucht] * (1 + 0.35 * retter(s)), fasst = s => LAGER[s.kammern.lager], fasstL = s => Math.round(LAGER[s.kammern.lager] / 8);
+export function ernte(s, jetzt = Date.now()) { const m = Math.max(0, Math.min(60 * 24 * 7, (jetzt - s.uhr) / 60000)); s.uhr = jetzt; s.vorrat = Math.max(Math.min(s.vorrat, fasst(s)), Math.min(fasst(s), s.vorrat + m * jeMin(s))); s.leucht = Math.max(Math.min(s.leucht, fasstL(s)), Math.min(fasstL(s), s.leucht + m * jeMinL(s))); }
+export function einsammeln(s) { ernte(s); const n = Math.floor(s.vorrat), m = Math.floor(s.leucht); s.vorrat -= n; s.leucht -= m; s.nahrung += n; s.mutagen += m; s.gesamt += n + m; sichern(s); return [n, m]; }
+// ---------- Tagesabschluss ----------
+export function verbuche(s, e) {
+  const r = e.r, R = REVIERE[r], aus = { posten: [], funde: [], teile: [], marken: [] }; s.tag++; s.tage[r]++; ernte(s);
+  let n = e.nahrung, m = e.mutagen; s.zahlen.tote += e.tote; s.zahlen.zeit += e.zeit; for (const k in e.kills) { if (!s.kills[k]) (aus.neueTiere ||= []).push(k); s.kills[k] = (s.kills[k] || 0) + e.kills[k]; } for (const k in e.geliefert) s.zahlen.getragen += e.geliefert[k];
+  aus.rekord = e.nahrung > s.best[r] && s.best[r] > 0; s.best[r] = Math.max(s.best[r], e.nahrung); R.marken.forEach((z, i) => { if (e.nahrung >= z && s.marken[r] <= i) { s.marken[r] = i + 1; m += R.lohn[i]; aus.marken.push([z, R.lohn[i]]); } });
+  for (const id of e.funde) if (!s.funde[id]) { s.funde[id] = 1; aus.funde.push(id); } for (const id of e.teile) if (!s.teile[id]) { s.teile[id] = 1; s.neu[id] = 1; aus.teile.push(id); }
+  if (e.bossTot) { if (!s.boss[r]) { aus.boss = R.boss; const t = TIERE[R.boss].teil; if (!s.teile[t]) { s.teile[t] = 1; s.neu[t] = 1; aus.teile.push(t); } if (r % 3 < 2) aus.revier = r + 1; } s.boss[r]++; s.bossRest[r] = 1; } else if (!s.boss[r]) s.bossRest[r] = Math.min(1, e.bossRest + (1 - e.bossRest) * 0.35);
+  s.nahrung += n; s.mutagen += m; s.gesamt += n + m; aus.nahrung = n; aus.mutagen = m; sichern(s); return aus;
 }
-export function kaufe(s, id) { const k = kaufStatus(s, id); if (!k.frei) return false; if (k.kammer) { ernte(s); s.kammern[id]++; if (id === 'schwarm' || id === 'gaer') s.neuGewachsen.push(id); } else { s.organe[id]++; s.neuGewachsen.push(id); } s.bio -= k.preis; if (s.ziel === id) s.ziel = null; return true; }
-// nächstes Ziel: selbst gewählt, sonst das günstigste erreichbare
-export function naechstesZiel(s) {
-  const alle = [...ORGAN_IDS, ...KAMMER_IDS].map(id => kaufStatus(s, id)).filter(k => !k.fertig && k.gesperrt === null);
-  return alle.find(k => k.id === s.ziel) || alle.sort((a, b) => a.preis - b.preis)[0] || null;
+// ---------- Was als Nächstes? ----------
+export function ziel(s) {
+  const K = KAMMER_IDS.map(id => kammerStatus(s, id)).filter(k => !k.fertig && !k.zu).sort((a, b) => a.preis - b.preis); const frei = Object.keys(s.teile).filter(id => s.an[TEILE[id].slot] !== id && !s.an[TEILE[id].slot]);
+  if (frei.length && Object.keys(s.an).length < plaetze(s)) return { art: 'anbauen', id: frei[0], text: `${TEILE[frei[0]].name} anbauen` };
+  if (frei.length && !s.kammern.mutation) { const k = kammerStatus(s, 'mutation'); return { art: 'kammer', id: 'mutation', preis: k.preis, frei: k.frei, text: 'Mutationskammer graben' }; }
+  const wunsch = !s.kammern.schleuse && s.tag >= 3 ? K.find(k => k.id === 'schleuse') : null, k = wunsch || K[0]; return k ? { art: 'kammer', id: k.id, preis: k.preis, frei: k.frei, text: `${KAMMERN[k.id].name}${k.st ? ` Stufe ${k.st + 1}` : ' graben'}` } : null;
 }
-// ---------- Bau: Brut jagt allein ----------
-export const brutZahl = s => Math.min(PLAETZE[s.kammern.brut], s.bernstein), fasst = s => FASST[s.kammern.vorrat], retter = s => s.boss.filter(b => b > 0).length;
-export const jeMinute = s => brutZahl(s) * JE_TIER * 1.5 ** retter(s);
-export function ernte(s, jetzt = Date.now()) { const m = Math.max(0, Math.min(60 * 24 * 7, (jetzt - s.uhr) / 60000)); s.uhr = jetzt; s.lager = Math.max(Math.min(s.lager, fasst(s)), Math.min(fasst(s), s.lager + m * jeMinute(s))); return s.lager; }
-export function einsammeln(s) { ernte(s); const n = Math.floor(s.lager); s.lager -= n; s.bio += n; s.gesamt += n; s.zahlen.brut += n; sichern(s); return n; }
-export const startMarke = (s, r) => Math.min(s.abMarke, s.kammern.horch, s.marken[r]);
-export const vermerkZahl = s => s.vermerke.reduce((n, b) => n + [0, 1, 2, 3].filter(i => b >> i & 1).length, 0);
-export const markenLohn = (r, i) => Math.round(MARKEN_LOHN[r] * [1, 1.5, 2.2][i]);
-
-export function verbuche(s, l) {
-  const r = l.revier, aus = { bio: l.bio, posten: [], rekordAlt: l.endlos ? s.endlos[r] : s.rekord[r], neuKarte: [], haeutung: null, sieg: false };
-  s.laeufe++; s.akte++; ernte(s); s.bernstein += l.bernstein || 0; aus.brut = brutZahl(s); const zz = s.zahlen; zz.strecke += l.dist - (l.start || 0); zz.zeit += l.zeit; aus.bestKette = l.ketteMax > zz.kette && zz.kette > 0; zz.kette = Math.max(zz.kette, l.ketteMax); zz.sprung = Math.max(zz.sprung, l.sprungMax); zz.hoch = Math.max(zz.hoch, l.hoechst); zz.kopf += l.kopf || 0; zz.bosse += l.bossTot; for (const k in l.gefressen) if (k[0] !== '_') zz.gefressen += l.gefressen[k];
-  const R = REVIERE[r];
-  for (const k in R.beute) if (l.gefressen['_' + k]) { const id = R.id + '.' + k; if (!s.karte[id]) aus.neuKarte.push(R.beute[k].name); s.karte[id] = (s.karte[id] || 0) + l.gefressen['_' + k]; }
-  if (l.endlos) { if (l.dist > s.endlos[r]) { s.endlos[r] = l.dist; aus.rekord = true; } }
-  else {
-    const d = Math.min(l.dist, R.boss); if (d > s.rekord[r]) { s.rekord[r] = d; aus.rekord = true; }
-    [0.27, 0.52, 0.8].forEach((f, i) => { if (l.dist >= R.boss * f && s.marken[r] <= i) { s.marken[r] = i + 1; aus.schrift = r * 4 + i; aus.posten.push({ text: `Marke ${Math.round(R.boss * f)} m erreicht`, bio: markenLohn(r, i) }); } });
-  }
-  if (!l.endlos) s.wunden[r] = l.bossTot ? [] : l.wunden || s.wunden[r];
-  VERMERKE[r].forEach((v, i) => { if (!(s.vermerke[r] >> i & 1) && v.wert(l) >= v.ziel) { s.vermerke[r] |= 1 << i; aus.posten.push({ text: v.text, bio: v.lohn, stern: true }); } });
-  if (l.bossTot && !l.endlos) { s.boss[r]++; if (s.boss[r] === 1) { aus.schrift = r * 4 + 3; aus.geschwister = r; if (s.form < FORMEN.length - 1 && s.form === r) { aus.haeutung = [s.form, s.form + 1]; s.form++; } if (r === REVIERE.length - 1) { aus.sieg = true; } else s.revier = r + 1; } }
-  const summe = l.bio + aus.posten.reduce((a, p) => a + p.bio, 0); aus.summe = summe; s.bio += summe; s.gesamt += summe; sichern(s); return aus;
-}
-// Gesamtfortschritt 0–100
-export function fortschritt(s) {
-  let a = 0, g = 0; const z = (v, m, w) => { a += v / m * w; g += w; }; z(ORGAN_IDS.reduce((n, i) => n + s.organe[i] - 1, 0), 18, 30); z(KAMMER_IDS.reduce((n, i) => n + s.kammern[i], 0), 22, 18); z(retter(s), 5, 25); z(vermerkZahl(s), 20, 15); z(s.marken.reduce((x, y) => x + y, 0), 15, 6); let k = 0, kg = 0; for (const R of REVIERE) for (const b in R.beute) { kg++; if (s.karte[R.id + '.' + b]) k++; } z(k, kg, 6); return Math.floor(a / g * 100 + 1e-6);
-}
-export const offen = (s, r) => r === 0 || s.boss[r - 1] > 0;
+export function fortschritt(s) { let a = 0, g = 0; const z = (v, m, w) => { a += v / m * w; g += w; }; z(s.boss.filter(b => b).length, 6, 30); z(Object.keys(s.teile).length, TEIL_IDS.length, 15); z(Object.values(s.teile).reduce((n, v) => n + v - 1, 0), 30, 10); z(Object.keys(s.funde).length, 18, 20); z(KAMMER_IDS.reduce((n, k) => n + s.kammern[k], 0), KAMMER_IDS.reduce((n, k) => n + KAMMERN[k].preis.length, 0), 15); z(s.marken.reduce((n, v) => n + v, 0), 18, 10); return Math.floor(a / g * 100 + 1e-6); }

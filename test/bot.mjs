@@ -1,29 +1,17 @@
-// Testspieler: plant ein paar Zehntelsekunden voraus. koennen 0..1
-import { bewege, hoehe } from '../js/sim.js';
+// Testspieler: k = Können 0..1 (Ausweichen, Zielwahl)
+import { wdiff } from '../js/sim.js';
+const H = Math.hypot;
 export class Bot {
-  constructor(k, rnd) { this.k = k; this.r = rnd; this.t = 0; this.h = false; this.plan = []; }
-  denke(s, dt) {
-    this.t -= dt; if (this.plan.length) { this.plan[0][1] -= dt; if (this.plan[0][1] <= 0) this.plan.shift(); }
-    if (this.t > 0) { s.halten = this.plan.length ? this.plan[0][0] : this.h; return; }
-    this.t = 0.12 + (1 - this.k) * 0.55 * (0.5 + this.r());
-    const ziele = []; const V = 40;
-    for (const d of s.beute) { if (d.zu === 'weg' || d.x < s.z.x - 1 || d.x > s.z.x + V) continue; if (this.r() > 0.25 + this.k * 0.75) continue;
-      const g = d.typ === 'bernstein' ? 0.35 : d.typ === 'mine' ? (s.o.maul >= 4 ? .3 : -2.5) : d.typ === 'fels' ? (s.o.maul >= 4 ? .3 : -1.6) : (s.haerte(d) <= s.o.maul ? d.B.masse + d.B.bio * 0.06 : (d.B.hart - s.o.maul <= 1 ? 0.1 : -1.2)); ziele.push([d, g]); }
-    if (s.boss && !s.boss.tot) for (const Z of s.bossZiele()) ziele.push([{ x: Z.x, y: Z.y, r: Z.r + .5, vx: Z.vx, vy: 0, typ: 'boss' }, 6]);
-    let best = null, bw = -1e9;
-    for (let n = 0; n < 3 + this.k * 28; n++) {
-      const a = this.r() * 1.3, b = this.r() * 1.3, c0 = this.r() < 0.5, pl = [[c0, a], [!c0, b], [c0, 0.4 + this.r() * 0.8]];
-      const z = { ...s.z }; let w = 0, t = 0, i = 0, rest = pl[0][1]; const dran = new Set();
-      while (t < 2.4) { rest -= 0.05; if (rest <= 0 && i < 2) rest = pl[++i][1]; const e = bewege(z, pl[i][0], 0.05, s.c); t += 0.05; if (e === 'eis') w -= 0.5;
-        if (e === 'rein') { const be = Math.atan2(-z.vy, z.vx); if (be < 0.5) w -= 2; else if (be > 0.98) w += 0.5 * this.k; }
-        for (const [d, g] of ziele) if (!dran.has(d)) { const dx = d.x + d.vx * t - z.x, dy = d.y - z.y; if (dx * dx + dy * dy < (d.r * .85 + s.biss) ** 2) { dran.add(d); w += g * (1 - t * 0.18); } }
-        for (const q of s.schuesse) { const dx = q.x + q.vx * t - z.x, dy = q.y + q.vy * t - z.y; if (dx * dx + dy * dy < 3) w -= 0.5 * this.k; } }
-      if (s.boss?.laser && z.luft) w -= 2; if (s.seil) w += (hoehe(s.rev, s.K, z.x) - z.y) * 0.2;
-      if (w > bw) { bw = w; best = pl; } }
-    // Ungeschick
-    const f = (1 - this.k) * 0.32; this.plan = best.map(([h, t]) => [h, Math.max(0.03, t + (this.r() - 0.5) * f)]); s.halten = this.plan[0][0]; this.h = this.plan[this.plan.length - 1][0];
-    if (s.z.luft && s.ruck && s.o.muskel >= 3 && !s.ende && this.r() < 0.25 + this.k * 0.5) { const nah = s.boss && !s.boss.tot ? s.bossZiele().some(Z => Math.hypot(Z.x - s.z.x, Z.y - s.z.y) < 17 && Z.x > s.z.x - 2) : s.beute.some(d => d.B && d.zu !== 'weg' && d.y > s.z.y - 6 && Math.hypot(d.x - s.z.x, d.y - s.z.y) < 14 && d.x > s.z.x && s.haerte(d) <= s.o.maul); if (nah) { s.luftruck(); this.plan = []; this.h = false; s.halten = false; this.t = 0.3; } }
-    if (s.ladung >= 1 && s.o.druese > 1 && (ziele.length > 5 || s.boss) && this.r() < 0.5) s.knopf();
+  constructor(k, rnd) { this.k = k; this.rnd = rnd; this.ziel = null; this.t = 0; this.seen = new Map(); }
+  gefahr(S, x, z) { for (const q of S.tele) { let s = this.seen.get(q); if (s === undefined) { s = this.rnd() < 0.25 + this.k * 0.75 ? 0.45 - this.k * 0.3 : 9; this.seen.set(q, s); } if (q.t < s) continue; const dx = x - q.x, dz = z - q.z, d = H(dx, dz); if ((q.art === 'kreis' || q.art === 'sprung') && d < q.r + 0.9) return q; if (q.art === 'kegel' && d < q.r + 0.8 && Math.abs(wdiff(q.yaw, Math.atan2(dx, dz))) < q.a + 0.15) return q; if (q.art === 'linie' || q.art === 'zunge') { const s = Math.sin(q.yaw), c = Math.cos(q.yaw), l = dx * s + dz * c, b = Math.abs(dx * c - dz * s); if (l > -1 && l < q.l && b < q.b / 2 + 1.4) return q; } } for (const r of S.ringe) { const d = H(x - r.x, z - r.z); if (d > r.r && d < r.r + 3) return { art: 'ring', x: r.x, z: r.z }; } return null; }
+  waehle(S) { return S.wahl[this.rnd() * S.wahl.length | 0]; }
+  denke(S, dt) {
+    const h = S.h, g = this.gefahr(S, h.x, h.z); this.t -= dt;
+    if (g) { let dx = h.x - g.x, dz = h.z - g.z; if (g.art === 'linie' || g.art === 'zunge' || g.art === 'kegel') { const s = Math.sin(g.yaw), c = Math.cos(g.yaw), b = dx * c - dz * s; const v = b >= 0 ? 1 : -1; dx = c * v; dz = -s * v; } const d = H(dx, dz) || 1; return { x: dx / d, z: dz / d, sprung: (g.art === 'ring' || g.wind - g.t < 0.35) && this.rnd() < 0.05 + this.k * 0.5 }; }
+    if (this.t <= 0 || !this.ziel || this.ziel.weg) { this.t = 1.2; const kr = S.kraft, dps = kr * S.kaste.biss * (1 + 0.4 * S.schubN('biss')) * 0.75 + 12 + Object.values(S.teil).reduce((a, b) => a + Math.min(40, b) * 0.5, 0); let best = null, bs = -1e9;
+      for (const l of S.last) { if (l.v > 0 || l.tr.length >= l.last) continue; if (l.last > S.freiNah + S.mit(l) + 1 && l.last > kr * 0.9) continue; const d = H(l.x - h.x, l.z - h.z), w = l.teil ? 60 : l.fund ? 45 : l.fr / Math.max(1, l.last) * 1.5 + Math.min(l.fr, 30); const s = w - d * 1.1; if (s > bs) { bs = s; best = l; } }
+      for (const T of S.tiere) { const d = H(T.x - h.x, T.z - h.z), z = T.hp / dps; if (T.D.boss ? z > 40 || S.rest < z + d / 8 || S.t < 25 : z > 16) continue; const w = T.D.boss ? 90 : T.D.mut * 2 + T.D.fr * 0.5 + (T.D.teil && !S.P.hatTeil?.[T.D.teil] ? 25 : 0); const s = w - d * 1.1 - z * 1.2; if (s > bs) { bs = s; best = T; } }
+      this.ziel = best; }
+    const z = this.ziel; if (!z) return { x: -h.x / 20, z: -h.z / 20 }; const dx = z.x - h.x, dz = z.z - h.z, d = H(dx, dz), nah = z.D ? z.r + 1.6 : z.r + 1.2; if (d < nah) return { x: 0, z: 0 }; return { x: dx / d, z: dz / d };
   }
 }
-export function lauf(J, bot, max = 400) { let t = 0; while (t < max && J.ende !== 'fertig' && J.ende !== 'tot') { bot.denke(J, 1 / 60); J.step(1 / 60); J.ev.length = 0; t += 1 / 60; } return J.ergebnis(); }

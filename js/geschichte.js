@@ -1,44 +1,36 @@
-// MAHLZEIT – die Geschichte. 20 Schriftstücke, je Revier drei Marken und ein Endgegner.
-// art: amt | brief | funk | werbung | zettel
-export const ANFANG = [
-  'Du bist aufgewacht, weil es still war.',
-  'Früher war hier unten Gesang. Hunderte Stimmen, durch den ganzen Fels. Jetzt liegt da nur noch ein Stück Bernstein. Etwas schläft darin. Es sieht dir ähnlich.',
-  'Oben fahren Maschinen. Sie holen den Bernstein aus dem Boden und verheizen ihn.',
-  'Bring heim, was du findest. Zu Hause ist es warm genug, dass er schlüpft.',
-  'Und du hast Hunger.',
+// GEWIMMEL – Texte: Vorspann, Staatsanzeiger, Schlagzeilen, Schluss
+export const VORSPANN = [
+  ['Unter einem Haus am Meer', 'leben 10 Ameisen, eine Königin und sehr viele Vorschriften.'],
+  ['Vor drei Tagen fiel ein Tropfen Bernstein in den Bau.', 'Eine von euch hat davon getrunken. Du.'],
+  ['Seitdem wirst du, was du isst.', 'Der Staat hat dafür ein Formular angelegt.'],
 ];
-export const SCHRIFT = [
-  // Glutmeer
-  { art: 'amt', kopf: 'Wüstenaufsichtsamt, Aktenvermerk', von: 'H. Amsel, Sachbearbeiterin', text: 'Heute um 6:40 Uhr hat sich im Planquadrat 7 eine Düne bewegt. Ein Antrag auf Bewegung liegt nicht vor.\n\nOberamtsrat Dr. Kniebel empfiehlt, den Vorgang als Wetter zu führen. Ich habe den Vordruck „Wetter“ ausgefüllt. Unter „Besonderheiten“ steht jetzt: hat gekaut.' },
-  { art: 'amt', kopf: 'Betriebsanweisung 12, Bernsteinförderung', von: 'Aushang, Halle 3', text: 'Bernstein ist vor dem Verheizen auf Einschlüsse zu prüfen.\n\nEinschlüsse ohne Bewegung: verheizen.\nEinschlüsse mit Bewegung: zügig verheizen.\n\nDas Klopfen in den Lagerhallen ist temperaturbedingt. Von Antworten ist abzusehen.' },
-  { art: 'zettel', kopf: 'Notiz, nicht zur Akte', von: 'H. A.', text: 'Ich habe ein Stück mitgenommen. Es liegt auf der Heizung neben dem Locher. Abends klopft es.\n\nGestern habe ich zurückgeklopft, zweimal kurz. Es hat gewartet, bis Kniebel aus dem Zimmer war. Dann kam: zweimal kurz.' },
-  { art: 'amt', kopf: 'Versetzungsverfügung', von: 'Dr. Kniebel, Oberamtsrat', text: 'Frau Amsel hat im Lagerverzeichnis die Spalte „Zustand“ bei 41.000 Stück Bernstein mit „bewohnt“ ausgefüllt.\n\nSie wird mit sofortiger Wirkung ins Restland versetzt. Dort gibt es keine Spalten.\n\nNachtrag: Der Großernter ist weg. Bitte trotzdem abzeichnen.' },
-  // Restland
-  { art: 'amt', kopf: 'Übergabeprotokoll Kraftwerk Morgenrot', von: 'Restverwaltung, Fundstück', text: 'Es gab keinen Krieg. Das wird gern erzählt, weil es besser klingt.\n\nEs war ein kalter Winter, und jemand hat gesagt: Dann nehmen wir eben alles auf einmal. Vier Millionen Tonnen Bernstein in einer Nacht. Es war sehr hell. Man hat bis zum Schluss geglaubt, das Schreien käme von den Ventilen.' },
-  { art: 'funk', kopf: 'Schutzraum 9, Bandaufnahme', von: 'Kinderstimmen, Jahr 188', text: '– Es singt wieder.\n– Das ist die Lüftung.\n– Die Lüftung ist seit vor Oma kaputt.\n– Dann sing halt zurück.\n– Was denn?\n– Egal. Hauptsache, es hört, dass noch jemand da ist.\n\n(Es folgen vier Stunden Gesang, zweistimmig. Die zweite Stimme kommt aus der Wand.)' },
-  { art: 'brief', kopf: 'Schreiben an Dr. Kniebel', von: 'H. Amsel, Restland', text: 'Sehr geehrter Herr Dr. Kniebel,\n\nich habe nachgerechnet. In jedem Stück liegt genau einer. Wir haben also nicht vier Millionen Tonnen verbrannt.\n\nBitte teilen Sie mir mit, auf welchem Vordruck ich das melden kann. Ich habe hier keinen gefunden, der groß genug ist.\n\nHochachtungsvoll' },
-  { art: 'zettel', kopf: 'Logbuch der Wanderburg, letzte Seite', von: 'Der Bürgermeister', text: 'Die Leute fragen, warum wir nie anhalten. Ich sage: wegen der Banditen.\n\nEs gibt keine Banditen. Wenn wir stehen, hört man es singen, unter dem Boden. Es klingt nicht böse. Es klingt, als würde jemand Namen aufzählen. Das hält man nicht lange aus.' },
-  // Weißes Meer
-  { art: 'amt', kopf: 'Königliche Walfangkammer, Merkblatt', von: 'Für neue Harpuniere', text: 'Was Sie fangen, heißt „Wal“. Es hat keine Flossen, keine Augen und Ringe am Leib. Es heißt trotzdem „Wal“.\n\nWale kommen, wenn man Bernstein ins Wasser hängt. Warum sie kommen, ist nicht Gegenstand der Ausbildung.' },
-  { art: 'werbung', kopf: 'Lampenöl „Fürstin“', von: 'Preisliste, Winter', text: 'Brennt ohne Ruß! Brennt ohne Geruch! Brennt bis zum Frühling!\n\nBeim ersten Anzünden kann ein leises Singen auftreten. Das gibt sich.\n\nDie Kanne zu drei Kronen. Hoflieferant. Jetzt auch als Nachtlicht fürs Kinderzimmer.' },
-  { art: 'brief', kopf: 'Aussage des Harpuniers a. D. Joost', von: 'Aufgenommen von H. Amsel', text: 'Der letzte große, das war vor vierzig Jahren. Der hätte tauchen können. Hat er nicht. Er ist hochgekommen und nach Süden weg, ganz langsam, dass wir auch ja mitkommen. Drei Tage lang.\n\nIch habe nie begriffen, warum. Bis Sie gefragt haben, was nördlich lag.\n\nDa lag ein Nest, oder? Mit einem drin.' },
-  { art: 'zettel', kopf: 'Fangbuch „Fürstin Gisela“, letzter Eintrag', von: 'Kapitänin', text: 'Position: unerheblich. Wetter: klar.\n\nVierzig Jahre haben wir gesagt, da unten ist keiner mehr. Heute kam einer hoch, allein, und größer als alle auf den alten Stichen.\n\nEr hat nicht uns angesehen. Er hat das Lampenöl angesehen.' },
-  // Neonschlucht
-  { art: 'werbung', kopf: 'Helios-Brandt LICHT PUR', von: 'Leuchtreklame, 14 Stockwerke', text: 'Strom aus 100 % Bernstein. So natürlich wie du.*\n\nWechsle jetzt und erhalte 30 Tage Helligkeit gratis!\n\n* Kann Spuren von Familie enthalten.' },
-  { art: 'amt', kopf: 'Vorstandssitzung, Protokoll', von: 'Vertraulich', text: 'TOP 3: Geräusche im Stromnetz. Kunden berichten von Gesang aus Steckdosen. Beschluss: Musik in allen Aufzügen lauter stellen.\n\nTOP 4: Bernstein reicht noch elf Jahre. Beschluss: wird in zehn Jahren besprochen.\n\nTOP 5: Etwas frisst sich durch Ebene 1 bis 8. Beschluss: Vorstand zieht auf Ebene 200.\n\nTOP 6: Buffet.' },
-  { art: 'brief', kopf: 'Chatverlauf Kundenservice', von: 'Mitarbeiterin Amsel', text: 'Kunde: bei mir ist licht aus\nAmsel: Ja. Das war ich. Bezirk 4, eine Minute.\nKunde: ???\nAmsel: Machen Sie bitte das Fenster auf.\nKunde: ok\nKunde: was ist das\nKunde: wer singt da\nAmsel: Ihre Beleuchtung.\nKunde: lassen sie es aus\nAmsel: Danke. Möchten Sie das Gespräch bewerten?' },
-  { art: 'amt', kopf: 'Außerordentliche Kündigung', von: 'Helios-Brandt AG', text: 'Sehr geehrte Frau Amsel,\n\nSie haben 212 Mal unbefugt das Licht ausgeschaltet. Die Kundenzufriedenheit ist seitdem auf dem höchsten Stand der Firmengeschichte. Das ist nicht der Punkt.\n\nIhr Schlüssel ist beim Vorstand abzugeben. Der Vorstand ist derzeit nicht auffindbar. Behalten Sie ihn.' },
-  // Schmiedewelt
-  { art: 'amt', kopf: 'Dekret vom Ewigen Feuer', von: 'Officium der Heiligen Schmiede', text: 'Seit neunhundert Jahren brennt in der Letzten Instanz ein einziger Bernstein. Er wird nicht kleiner.\n\nWir nennen das ein Wunder und fragen nicht weiter.\n\nWer weiterfragt, melde sich in Zimmer 9. Zimmer 9 ist der Ofen.' },
-  { art: 'zettel', kopf: 'Beichte eines Schmiededieners', von: 'Nachtschicht', text: 'Sie redet, die im Ofen. Jede Nacht fragt sie, wie viele noch da sind.\n\nMan hat uns gesagt, wir sollen „keiner“ sagen, damit sie aufgibt und besser brennt. Ich konnte das nicht. Ich habe gesagt: einer.\n\nSeitdem ist sie still. Aber es ist eine andere Stille. Sie wartet.' },
-  { art: 'brief', kopf: 'An den Großwurm, persönlich', von: 'H. Amsel, ohne Dienststelle', text: 'Sehr geehrter Großwurm,\n\nich weiß nicht, ob Sie lesen. Ich habe Sie als Wetter geführt, als Fahrzeugschaden, als Wal und als Störung im Betriebsablauf. Nichts davon hat gestimmt, das tut mir leid.\n\nSie liegt in der Letzten Instanz, hinter der großen Glocke. Sie wissen, wie man da reinkommt. Sie kommen ja überall rein.\n\nDer von meiner Heizung ist übrigens geschlüpft. Er mag Büroklammern.' },
-  { art: 'amt', kopf: 'Schlussvermerk', von: 'H. Amsel', text: 'Vorgang: Großwurm, unbekannt. Alle fünf Behörden haben den Betrieb eingestellt. Es ist niemand mehr da, der das hier abheftet, also hefte ich es ab.\n\nVerbleib: zu Hause.\nGrund: satt.\n\nIch bleibe noch ein wenig sitzen. Es ist dunkel, und man hört sie jetzt bis hierher. Es sind sehr viele. Meiner singt mit, zweimal kurz.\n\nMahlzeit.' },
+// Fortsetzungsgeschichte: erscheint der Reihe nach, sobald die Bedingung stimmt
+export const KAPITEL = [
+  { id: 'k1', wenn: s => s.tag >= 1, kopf: 'Heldin offiziell gemeldet', text: 'Das Amt für Körperteile bestätigt den Eingang einer Ameise mit Sonderstatus. Zuständig ist niemand. Man habe ihr einen Schwarm mitgegeben und viel Glück gewünscht.' },
+  { id: 'k2', wenn: s => s.tag >= 3, kopf: 'Feuchtigkeit im untersten Schacht', text: 'Grabtrupp Vier meldet Wasser, wo gestern keins war. Es schmeckt nach Salz. Der Trupp empfiehlt eine Schleuse. Der Trupp empfiehlt sie dringend.' },
+  { id: 'k3', wenn: s => s.kammern.schleuse > 0, kopf: 'Meer entdeckt, Meer unbeeindruckt', text: 'Hinter der letzten Kammer beginnt eine Grotte. Wer den Tropfen im Blut hat, kann darin atmen. Alle anderen bekommen eine Luftblase und eine Belehrung.' },
+  { id: 'k4', wenn: s => s.boss[0] > 0, kopf: 'Gottesanbeterin betet nicht mehr', text: 'Das Beet ist frei. Vom Rand aus sieht man das Haus der Großen. Die Fenster sind dunkel, die Tür ist abgeschlossen, der Schlüssel steckt außen.' },
+  { id: 'k5', wenn: s => s.boss[3] > 0, kopf: 'Pegel steigt um eine Ameisenlänge', text: 'Die Wetterwarte (Schwester 12 mit einem Stöckchen) misst seit gestern jeden Morgen. Sie bittet um ein längeres Stöckchen.' },
+  { id: 'k6', wenn: s => s.boss[1] > 0, kopf: 'Terrasse übernommen, Frühstück gesichert', text: 'Auf dem Tisch stehen zwei Tassen, eine davon voll. Die Großen sind mitten in einem Morgen gegangen. Im Holz sieht man, wie hoch das Wasser damals stand.' },
+  { id: 'k7', wenn: s => s.boss[4] > 0, kopf: 'Der Wal war älter als der Staat', text: 'Er liegt seit vierzig Jahren dort unten und ernährt immer noch einen Bezirk. Die Königin hat verfügt, dass wir es eines Tages ebenso halten.' },
+  { id: 'k8', wenn: s => s.boss[2] > 0, kopf: 'Kröte geräumt. Wald gehört uns, kurz', text: 'Vom höchsten Stumpf aus sieht man das Meer. Es ist näher als auf allen Karten. Die Königin hat die Karten einziehen lassen und dann geweint, was Königinnen nicht tun.' },
+  { id: 'k9', wenn: s => s.funde.notizbuch, kopf: 'Handschrift der Großen übersetzt', text: 'Eine von ihnen hat uns beobachtet, vermessen und gemocht. Der Tropfen fiel nicht. Er wurde hingelegt.' },
+  { id: 'k10', wenn: s => s.boss.filter(b => b).length >= 5, kopf: 'Königin ordnet Umzug an', text: 'Sobald der letzte Bezirk unten sicher ist, ziehen wir in zwei Richtungen zugleich. Eine Hälfte nach oben, eine nach unten. Ein Staat, zwei Adressen. Das Formular ist fertig.' },
 ];
-// Szene nach dem Endgegner: wer lag im Bauch der Maschine?
-export const FUND = [
-  'In Adelheids Kessel lag Bernstein, Zentner davon. Alles kalt. Bis auf ein Stück, ganz hinten, das jemand übersehen hat. Du trägst es heim. Am Abend ist es offen, und im Nest sitzt ein Krümel mit Zähnen.',
-  'Die Wanderburg hatte ein Fass mit der Aufschrift „Nicht öffnen, brummt“. Du hast es geöffnet. Er ist rostrot, leuchtet ein wenig und schläft sofort auf deinem Schwanz ein.',
-  'Unter der Brücke der Fürstin stand ein Nachtlicht fürs Kinderzimmer. Du hast es ausgemacht. Was darin saß, kann schwimmen und hört nicht auf, davon zu erzählen.',
-  'Auf Ebene 200 hing über dem Konferenztisch ein Kronleuchter aus einem einzigen Stein. Jetzt hängt da nichts mehr. Sie blinkt noch, wenn sie sich freut.',
-  'Der Ofen ist aus. Neunhundert Jahre, und sie ist nicht kleiner geworden, nur leiser. Sie sieht dich an, dann die anderen vier, dann die Brut. Sie zählt. Als sie fertig ist, fängt sie von vorn an, damit es länger dauert. Und dann singt sie.',
+export const SCHLUSS = [
+  ['In der Nacht nach dem Kraken kam die Flut.', 'Sie nahm das Beet, die Terrasse und die zwei Tassen.'],
+  ['Den Bau nahm sie nicht.', 'Unten brannte Licht. Oben auf den Balken zählte jemand durch und kam auf alle.'],
+  ['Es gibt jetzt Ameisen im Meer.', 'Sie haben eine Königin, einen Wal und sehr viele Vorschriften.'],
+  ['Danke fürs Spielen.', 'Der Staat bleibt offen. Alle Reviere, Fundstücke und Stufen warten weiter auf dich.'],
 ];
+const w = (L, n) => L[Math.abs(n * 7919 + 13) % L.length];
+export function schlagzeile(s, e, a, n) { // Zustand, Ergebnis, Abrechnung, Tagnummer
+  const T = a.namen; if (a.boss) return w([`${T.boss} besiegt`, `${T.boss}: Akte geschlossen`], n);
+  if (a.funde.length) return w([`Fundbüro meldet: ${a.funde[0]}`, `${a.funde[0]} heimgetragen`], n); if (a.teile.length) return w([`Neues Körperteil: ${a.teile[0]}`, `${a.teile[0]} liegt im Labor`], n);
+  if (e.grund === 'getragen') return w(['Heldin heimgetragen, schimpft', 'Heldin liegt, Schwarm trägt', 'Kleiner Rückzug, große Würde', 'Heute nicht'], n); if (a.rekord) return w(['Rekordernte, Lager jubelt', 'So viel war noch nie', 'Speicherwart bittet um Pause'], n);
+  if (e.tote > 25) return w(['Hohe Verluste, Königin legt nach', 'Ein teurer Tag'], n); if (e.nahrung < 25) return w(['Magerer Tag', 'Suppe, dünn', 'Lager zeigt Boden'], n);
+  return w(['Ruhiger Tag mit Beute', 'Krümel um Krümel', 'Kolonne pünktlich zurück', 'Alles trägt', 'Straße frei bis zum Eingang', 'Ordentliche Ernte'], n);
+}
+const NEBENBEI = ['Das Amt für Krümelwesen weist darauf hin: Krümel sind Staatseigentum, sobald man sie sieht.', 'Verloren: ein Bein, hinten links. Der ehrliche Finder darf es behalten.', 'Tunnel C ist wieder zweispurig. Bitte weiterhin auf der Decke überholen.', 'Der Chor probt heute im Pilzgarten. Der Pilz hat zugestimmt.', 'Aus der Reihe „Berufe“: die Türschließerin. Sie ist die Tür.', 'Wetter: oben hell, unten dunkel, in der Mitte Berufsverkehr.', 'Die Blattläuse streiken. Niemand hat es bemerkt, sie sitzen sonst auch nur da.', 'Schwester 3 hat eine Abkürzung gefunden. Suchtrupp ist unterwegs.', 'Richtigstellung: Der gestrige Stein war ein Käfer.', 'Leserbrief: „Früher war die Erde lockerer.“ Name der Redaktion bekannt, alle heißen so.', 'Die Königin hat heute 412 Kinder bekommen und um etwas Ruhe gebeten.', 'Neu im Sortiment: Honigtau, Jahrgang gestern.', 'Das Amt für Körperteile hat Sprechstunde. Bitte keine fremden Köpfe mitbringen.', 'Zu verschenken: Loch, gut erhalten.', 'Sport: Tauziehen gegen den Regenwurm 0:1. Der Regenwurm wusste nichts davon.', 'Die Tiefenschleuse ist kein Schwimmbad. Das Schild hängt jetzt höher.', 'Hinweis der Kaserne: Dornen bitte vor dem Kuscheln anlegen heißt, sie abzulegen.', 'Umfrage: 100 % der Befragten sind Ameisen.', 'Gerücht: Der Himmel sei nur eine sehr hohe Decke. Die Decke äußert sich nicht.', 'Heute vor einer Woche war letzte Woche. Der Staat gratuliert.'];
+export const nebenbei = n => w(NEBENBEI, n);
+export const HINWEISE = { ziehen: 'Ziehen: laufen. Der Schwarm kommt mit und packt an, was in deiner Nähe liegt.', sprung: 'Rot am Boden heißt: gleich trifft es dort. Lauf raus oder tippe zum Springen. Der Schwarm springt mit.', last: 'Die Zahl zeigt, wie viele Ameisen eine Last braucht. Reicht es, tragen sie allein heim.', schub: 'Mutagen füllt den grünen Balken oben. Voll heißt: Du suchst dir einen Schub aus.', heim: 'Am Bau kannst du den Tag vorzeitig beenden. Es geht nichts verloren.', luft: 'Unten läuft die Luft ab. In den Blasensäulen holst du dir neue.', teil: 'Ein Organ! Hilf dem Schwarm, es heimzutragen, dann kannst du es dir anbauen.' };

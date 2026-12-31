@@ -1,8 +1,8 @@
 {
  "id": "/Mahlzeit-/",
- "name": "Mahlzeit",
- "short_name": "Mahlzeit",
- "description": "Ein Wurm, ein Daumen, viel Hunger.",
+ "name": "Gewimmel",
+ "short_name": "Gewimmel",
+ "description": "Ein Ameisenstaat, zwei Welten, sehr viele Vorschriften.",
  "lang": "de",
  "start_url": "./",
  "scope": "./",
@@ -12,8 +12,8 @@
   "standalone"
  ],
  "orientation": "any",
- "background_color": "#170b15",
- "theme_color": "#170b15",
+ "background_color": "#241610",
+ "theme_color": "#241610",
  "icons": [
   {
    "src": "icons/icon-192.png",

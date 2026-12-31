@@ -1,14 +1,17 @@
-import { Jagd, zufall } from '../js/sim.js'; import { Bot, lauf } from './bot.mjs';
-import { leer, verbuche, kaufStatus, kaufe, naechstesZiel } from '../js/stand.js'; import { KAMMER_IDS, ORGAN_IDS, REVIERE } from '../js/daten.js';
-const ks = (process.argv[2] || '0.3,0.6,0.95').split(',').map(Number), laut = process.argv[3] === 'v';
-for (const k of ks) {
-  const s = leer(), R = zufall(7 + k * 100 | 0); let zeit = 0, n = 0, idle = 0; const bosse = [], log = [];
-  while (n < 160 && s.boss[4] === 0) {
-    const J = new Jagd({ revier: s.revier, form: s.form, organe: s.organe, seed: R() * 1e9, neu: n === 0, kammern: s.kammern, wunden: s.wunden[s.revier], start: [0, .27, .52, .8][Math.min(s.kammern.horch, s.marken[s.revier], s.rekord[s.revier] >= REVIERE[s.revier].boss ? 2 : 0)] * REVIERE[s.revier].boss }); const l = lauf(J, new Bot(k, R)); n++; zeit += l.zeit + 12;
-    const a = verbuche(s, l); s.uhr = Date.now() - (l.zeit + 15) * 1000; let n0 = 0; { const u = Date.now(); s.lager = Math.min(9e9, s.lager); n0 = 0; } const { einsammeln } = await import('../js/stand.js'); idle += einsammeln(s); const kauf = [];
-    for (;;) { const z = naechstesZiel(s); if (!z || !z.frei) break; const w = [...ORGAN_IDS, ...KAMMER_IDS].filter(i => kaufStatus(s, i).frei); const i = w[R() * w.length | 0]; kaufe(s, i); kauf.push(i + (s.organe[i] || s.kammern[i])); }
-    if (l.bossTot) bosse.push(`R${l.revier + 1}@Lauf${n}/${(zeit / 60).toFixed(0)}min(Boss ${l.bossZeit.toFixed(0)}s)`);
-    if (laut) console.log(`${n} R${l.revier + 1} ${l.dist}m ${l.zeit.toFixed(0)}s bio${a.summe} K${l.ketteMax} Spr${l.sprungMax} ${l.grund || 'SIEG'} ${kauf.join(' ')}`);
+// Ganze Kampagne mit Testspielern: node test/kampagne.mjs 0,0.4,0.8 [v]
+import * as St from '../js/stand.js'; import { REVIERE, KAMMERN, TEILE, TIERE } from '../js/daten.js'; import { tag } from './tag.mjs';
+globalThis.localStorage ??= { getItem: () => null, setItem() {} };
+export function kampagne(k, seed = 1, v = 0, max = 140) {
+  const s = St.leer(); let min = 0, uhr = s.uhr, n = 0; const mark = [];
+  while (n++ < max && s.boss.some(b => !b)) {
+    // Bau: kaufen, anbauen
+    St.einsammeln(s); for (let i = 0; i < 40; i++) { const best = { sicheln: 3, keulen: 3, saeure: 2, gift: 3, blitz: 4, zangen: 2, angel: 3 }; for (const sl of ['arme', 'leib', 'kopf', 'ruecken', 'beine']) { const L = Object.keys(s.teile).filter(t => TEILE[t].slot === sl).sort((a, b) => (best[b] || 1) + s.teile[b] - (best[a] || 1) - s.teile[a]); if (L[0] && s.an[sl] !== L[0]) St.baueAn(s, L[0]); } for (const sl in s.an) if (St.teilStatus(s, s.an[sl]).frei) St.staerke(s, s.an[sl]); const z = Object.keys(KAMMERN).map(id => St.kammerStatus(s, id)).filter(q => !q.fertig && !q.zu).map(q => ({ ...q, w: q.preis / ({ brut: 2.2, mutation: 1.8, kaste: 1.8, pilz: 1.3, schleuse: 1.6, lager: 0.8, leucht: 0.9 })[q.id] })).sort((a, b) => a.w - b.w)[0]; if (!z || !St.graben(s, z.id)) break; }
+    // Revier: das stärkste passende ohne Bosssieg, sonst das letzte offene
+    const V = St.volk(s), o = [0, 1, 2, 3, 4, 5].filter(r => St.offen(s, r)), of = o.filter(r => !s.boss[r]).sort((a, b) => St.EMPFOHLEN[a][0] - St.EMPFOHLEN[b][0]); const r = of.find(q => V >= St.EMPFOHLEN[q][0]) ?? of[0] ?? o[o.length - 1];
+    const S = tag(r, St.paket(s, r), k, seed * 1000 + n), e = S.ergebnis(), a = St.verbuche(s, e); min += S.t / 60 + 0.7; s.uhr -= 0; uhr += (S.t + 40) * 1000; { const J = Date.now(); s.uhr = J - (S.t + 40) * 1000; }
+    if (v) console.log(String(s.tag).padStart(3), min.toFixed(0).padStart(4) + 'min', REVIERE[r].id.padEnd(9), e.grund.padEnd(8), 'V' + V, 'K' + s.kammern.kaste, 'N' + e.nahrung, 'M' + e.mutagen, 't' + e.tote, 'S' + S.schubNr, 'B' + e.bossRest.toFixed(2), a.boss ? '*** ' + a.boss : '', a.funde.join(), a.teile.join());
+    if (a.boss) mark.push(`${a.boss}@${s.tag}/${min.toFixed(0)}`);
   }
-  console.log(`Können ${k}: ${n} Läufe, ${(zeit / 60).toFixed(0)} min, Organe ${ORGAN_IDS.map(i => s.organe[i]).join('')} Kammern ${KAMMER_IDS.map(i => s.kammern[i]).join('')} Bernstein ${s.bernstein} Brut-Ertrag ${idle|0} von ${s.gesamt|0}, Rekorde ${s.rekord}\n   ${bosse.join('  ')}`);
+  return { tage: s.tag, min, mark, s };
 }
+if (process.argv[1].endsWith('kampagne.mjs')) for (const k of (process.argv[2] || '0.4').split(',').map(Number)) { const q = kampagne(k, 1, process.argv[3]); console.log(`k=${k}: ${q.tage} Tage, ${q.min.toFixed(0)} min, ${q.mark.join(' ')} · ${St.fortschritt(q.s)} %`); }

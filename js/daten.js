@@ -2,7 +2,7 @@
 // 1 Einheit in der Simulation = 1 Meter (auf der Anzeige).
 
 export const FORMEN = [
-  { name: 'Larve',        m: 0.9, start: 11, max: 20, text: 'Blass, weich, dauernd hungrig. So fangen sie alle an.' },
+  { name: 'Larve',        m: 0.9, start: 12.5, max: 21, text: 'Blass, weich, dauernd hungrig. So fangen sie alle an.' },
   { name: 'Jungwurm',     m: 2.0, start: 13, max: 26, text: 'Doppelt so groß. Fahrzeuge, vor denen du geflohen bist, sind jetzt Häppchen.' },
   { name: 'Sandwurm',     m: 4.5, start: 15, max: 32, text: 'Gepanzerte Ringe, dunkler Rücken. Karten bekommen ab hier einen Warnhinweis.' },
   { name: 'Koloss',       m: 10,  start: 18, max: 40, text: 'Unter der Haut glüht es. Städte haben für dich einen eigenen Notfallplan.' },
@@ -16,7 +16,7 @@ export const STUFE_AB = [0, 0, 1, 3];
 export const ORGANE = {
   maul: { name: 'Maul', kurz: 'Was du fressen kannst', stufen: [
     { name: 'Milchzähne', kann: 'Frisst weiche Beute. An Panzern beißt du dir die Zähne aus.', optik: 'Zwei kleine Zangen' },
-    { name: 'Dreikiefer', preis: 180, kann: 'Knackt Panzerfahrzeuge und beißt weiter.', optik: 'Drei große Kiefer, die sich im Flug öffnen' },
+    { name: 'Dreikiefer', preis: 320, kann: 'Knackt Panzerfahrzeuge und beißt weiter.', optik: 'Drei große Kiefer, die sich im Flug öffnen' },
     { name: 'Ringmaul', preis: 3200, kann: 'Saugt Beute vor dir an. Knackt auch Türme und Bunker.', optik: 'Rundes Maul mit drei Zahnreihen' },
     { name: 'Mahlwerk', preis: 16500, kann: 'Frisst alles, auch Felsen und Minen.', optik: 'Rotierende Zahnkränze, die Funken schlagen' },
   ]},
@@ -28,19 +28,19 @@ export const ORGANE = {
   ]},
   panzer: { name: 'Panzer', kurz: 'Was dich verletzt', stufen: [
     { name: 'Weiche Haut', kann: 'Jeder Treffer reißt Segmente ab.', optik: 'Nackte Haut' },
-    { name: 'Chitinplatten', preis: 160, kann: 'Halbiert jeden Schaden.', optik: 'Rückenplatten auf jedem Segment' },
+    { name: 'Chitinplatten', preis: 260, kann: 'Halbiert jeden Schaden.', optik: 'Rückenplatten auf jedem Segment' },
     { name: 'Stachelkleid', preis: 3000, kann: 'Weiche Beute, die deinen Körper berührt, wird aufgespießt und gefressen.', optik: 'Lange Stacheln am ganzen Leib' },
     { name: 'Spiegelschuppen', preis: 14500, kann: 'Geschosse prallen ab und treffen den Schützen.', optik: 'Kristallschuppen, die das Licht brechen' },
   ]},
   schwanz: { name: 'Schwanz', kurz: 'Was beim Landen passiert', stufen: [
     { name: 'Stummel', kann: 'Nichts. Er ist halt da.', optik: 'Kurzes Ende' },
-    { name: 'Keule', preis: 210, kann: 'Jede Landung wirft Beute im Umkreis in die Luft. Mundgerecht.', optik: 'Knochenkeule' },
+    { name: 'Keule', preis: 380, kann: 'Jede Landung wirft Beute im Umkreis in die Luft. Mundgerecht.', optik: 'Knochenkeule' },
     { name: 'Sichel', preis: 3500, kann: 'Der Schwanz schlägt beim Eintauchen nach und zerteilt Flieger in der Nähe.', optik: 'Lange Doppelklinge' },
     { name: 'Donnerschwanz', preis: 17500, kann: 'Jede Landung schickt Kettenblitze durch bis zu sechs Ziele.', optik: 'Gabel mit Lichtbogen' },
   ]},
   druese: { name: 'Drüse', kurz: 'Dein Knopf', stufen: [
     { name: 'Leer', kann: 'Noch kein Knopf. Lohnt sich früh.', optik: 'Nichts zu sehen' },
-    { name: 'Säuredrüse', preis: 280, kann: 'Knopf: Säuresalve nach vorn. Weiche Ziele zerfallen, harte werden weich.', optik: 'Grüne Säcke hinter dem Kopf' },
+    { name: 'Säuredrüse', preis: 480, kann: 'Knopf: Säuresalve nach vorn. Weiche Ziele zerfallen, harte werden weich.', optik: 'Grüne Säcke hinter dem Kopf' },
     { name: 'Brüllsack', preis: 3900, kann: 'Knopf: Schrei. Flieger stürzen ab, Geschosse verpuffen, alles erstarrt.', optik: 'Blauer Kehlsack, der sich aufbläht' },
     { name: 'Glutofen', preis: 19000, kann: 'Knopf: Glutstrahl, zwei Sekunden lang. Was er trifft, ist gar.', optik: 'Weißglühende Rippen' },
   ]},
@@ -58,7 +58,7 @@ const B = (name, art, hart, r, masse, bio, urteil, x = {}) => ({ name, art, hart
 
 export const REVIERE = [
   {
-    id: 'glut', name: 'Glutmeer', unter: 'Sandwüste', medium: 'sand', hunger: 1, wf: 1, bioF: 1, boss: 900,
+    id: 'glut', name: 'Glutmeer', unter: 'Sandwüste', medium: 'sand', hunger: 0.82, wf: 1, bioF: 1, boss: 900,
     amt: 'Wüstenaufsichtsamt, Außenstelle Dünenmeer',
     regel: 'Loser Sand. Tief tauchen, hoch springen.',
     wellen: [[1.9, 0.052, 0.3], [0.9, 0.131, 1.7], [0.25, 0.37, 0.6]],
@@ -175,19 +175,19 @@ export const MARKEN_LOHN = [40, 120, 220, 400, 600]; // je Marke × (1,1.5,2)
 // Boss-Teile: dx vom Boss-Mittelpunkt, y über Boden, r, hp
 export const BOSSE = {
   'großernter': { art: 'boden', w: 13, h: 12, masse: 3, teile: [
-      { n: 'Schürfwalze', dx: -12, y: 2.2, r: 2.6, hp: 3 }, { n: 'Kessel', dx: 0, y: 7.6, r: 2.4, hp: 3 }, { n: 'Kran', dx: 9.5, y: 11.2, r: 2.2, hp: 3 } ],
+      { n: 'Schürfwalze', dx: -12, y: 2.2, r: 2.6, hp: 2.5 }, { n: 'Kessel', dx: 0, y: 7.6, r: 2.4, hp: 2.5 }, { n: 'Kran', dx: 9.5, y: 11.2, r: 2.2, hp: 2.5 } ],
     kern: { dx: 1, y: 5.5, r: 4 }, muster: ['salve', 'truppen', 'moerser'], takt: 3.0 },
   'wanderburg': { art: 'boden', w: 12, h: 16, masse: 3, teile: [
-      { n: 'Vorderbein', dx: -9, y: 3, r: 2.3, hp: 6 }, { n: 'Hinterbein', dx: 9, y: 3, r: 2.3, hp: 6 }, { n: 'Fasslager', dx: -5, y: 11, r: 2.4, hp: 6 }, { n: 'Ausguck', dx: 6, y: 14.5, r: 2.2, hp: 6 } ],
+      { n: 'Vorderbein', dx: -9, y: 3, r: 2.3, hp: 5 }, { n: 'Hinterbein', dx: 9, y: 3, r: 2.3, hp: 5 }, { n: 'Fasslager', dx: -5, y: 11, r: 2.4, hp: 5 }, { n: 'Ausguck', dx: 6, y: 14.5, r: 2.2, hp: 5 } ],
     kern: { dx: 0, y: 9.5, r: 4.2 }, muster: ['moerser', 'bomben', 'truppen', 'salve'], takt: 2.6 },
   'luftschiff': { art: 'luft', w: 20, h: 17, masse: 3.5, teile: [
       { n: 'Harpunengondel', dx: -9, y: 9.5, r: 2.4, hp: 8.5 }, { n: 'Kesselgondel', dx: 8, y: 9.5, r: 2.4, hp: 8.5 }, { n: 'Brücke', dx: 0, y: 11, r: 2.6, hp: 8.5 }, { n: 'Ruder', dx: 17, y: 14.5, r: 2.4, hp: 8.5 } ],
     kern: { dx: 0, y: 14.5, r: 4.6 }, muster: ['bomben', 'harpune', 'truppen', 'bomben'], takt: 2.9 },
   'vorstand': { art: 'luft', w: 13, h: 16, masse: 3.5, schild: true, teile: [
-      { n: 'Schubturbine West', dx: -11, y: 8.5, r: 2.3, hp: 13 }, { n: 'Schubturbine Ost', dx: 11, y: 8.5, r: 2.3, hp: 13 }, { n: 'Serverraum', dx: 0, y: 9.5, r: 2.4, hp: 13 }, { n: 'Dachgarten', dx: 0, y: 16.5, r: 2.4, hp: 13 } ],
+      { n: 'Schubturbine West', dx: -11, y: 8.5, r: 2.3, hp: 11 }, { n: 'Schubturbine Ost', dx: 11, y: 8.5, r: 2.3, hp: 11 }, { n: 'Serverraum', dx: 0, y: 9.5, r: 2.4, hp: 11 }, { n: 'Dachgarten', dx: 0, y: 16.5, r: 2.4, hp: 11 } ],
     kern: { dx: 0, y: 13, r: 4.4 }, muster: ['laser', 'salve', 'truppen', 'raketen'], takt: 2.3 },
   'titan': { art: 'boden', w: 13, h: 21, masse: 4, teile: [
-      { n: 'Linkes Knie', dx: -6, y: 4.5, r: 2.4, hp: 17 }, { n: 'Rechtes Knie', dx: 6, y: 4.5, r: 2.4, hp: 17 }, { n: 'Orgelarm', dx: -10.5, y: 12, r: 2.5, hp: 17 }, { n: 'Glockenarm', dx: 10.5, y: 12, r: 2.5, hp: 17 }, { n: 'Kanzel', dx: 0, y: 18.5, r: 2.5, hp: 17 } ],
+      { n: 'Linkes Knie', dx: -6, y: 4.5, r: 2.4, hp: 15 }, { n: 'Rechtes Knie', dx: 6, y: 4.5, r: 2.4, hp: 15 }, { n: 'Orgelarm', dx: -10.5, y: 12, r: 2.5, hp: 15 }, { n: 'Glockenarm', dx: 10.5, y: 12, r: 2.5, hp: 15 }, { n: 'Kanzel', dx: 0, y: 18.5, r: 2.5, hp: 15 } ],
     kern: { dx: 0, y: 12.5, r: 4.6 }, muster: ['salve', 'laser', 'raketen', 'moerser', 'truppen'], takt: 2.0 },
 };
 
@@ -198,13 +198,13 @@ export const KAMMERN = {
   vorrat: { name: 'Vorrat', kurz: 'Hier landet, was die Brut heimträgt', stufen: [
     { preis: 60, ab: 0, kann: 'Fasst 150 Biomasse.' }, { preis: 380, ab: 0, kann: 'Fasst 500 Biomasse.' }, { preis: 1900, ab: 1, kann: 'Fasst 1.800 Biomasse.' }, { preis: 8000, ab: 2, kann: 'Fasst 6.000 Biomasse.' }, { preis: 21000, ab: 3, kann: 'Fasst 16.000 Biomasse.' } ] },
   naehr: { name: 'Nährpilze', kurz: 'Du gehst satt aus dem Haus', stufen: [
-    { preis: 140, ab: 0, kann: 'Du startest jede Jagd ein Fünftel länger.' }, { preis: 1800, ab: 1, kann: 'Du startest zwei Fünftel länger.' }, { preis: 8300, ab: 2, kann: 'Notreserve: Einmal je Jagd stehst du wieder auf, statt zu sterben.' } ] },
+    { preis: 240, ab: 0, kann: 'Du startest jede Jagd ein Fünftel länger.' }, { preis: 1800, ab: 1, kann: 'Du startest zwei Fünftel länger.' }, { preis: 8300, ab: 2, kann: 'Notreserve: Einmal je Jagd stehst du wieder auf, statt zu sterben.' } ] },
   schwarm: { name: 'Schwarmgang', kurz: 'Jungtiere jagen an deiner Seite', stufen: [
-    { preis: 220, ab: 0, kann: 'Ein Jungtier begleitet dich und schnappt sich weiche Beute selbst.' }, { preis: 2400, ab: 1, kann: 'Zwei Jungtiere begleiten dich.' }, { preis: 12000, ab: 2, kann: 'Drei Jungtiere, und sie knacken auch Panzer.' } ] },
+    { preis: 340, ab: 0, kann: 'Ein Jungtier begleitet dich und schnappt sich weiche Beute selbst.' }, { preis: 2400, ab: 1, kann: 'Zwei Jungtiere begleiten dich.' }, { preis: 12000, ab: 2, kann: 'Drei Jungtiere, und sie knacken auch Panzer.' } ] },
   horch: { name: 'Horchgang', kurz: 'Du kennst Abkürzungen', stufen: [
-    { preis: 120, ab: 0, kann: 'Jagd ab der ersten Marke starten, wenn du sie erreicht hast.' }, { preis: 1200, ab: 1, kann: 'Jagd ab der zweiten Marke starten.' }, { preis: 4600, ab: 2, kann: 'Jagd ab der dritten Marke starten, kurz vor dem Endgegner.' } ] },
+    { preis: 180, ab: 0, kann: 'Jagd ab der ersten Marke starten, wenn du sie erreicht hast.' }, { preis: 1200, ab: 1, kann: 'Jagd ab der zweiten Marke starten.' }, { preis: 4600, ab: 2, kann: 'Jagd ab der dritten Marke starten, kurz vor dem Endgegner.' } ] },
   gaer: { name: 'Gärkeller', kurz: 'Du gehst mit Wut aus dem Haus', stufen: [
-    { preis: 350, ab: 0, kann: 'Du startest mit 5er-Kette und voller Drüse.' }, { preis: 2800, ab: 1, kann: 'Du startest im Fressrausch.' }, { preis: 13500, ab: 2, kann: 'Taucht ein Endgegner auf, kommt der Fressrausch zurück.' } ] },
+    { preis: 520, ab: 0, kann: 'Du startest mit 5er-Kette und voller Drüse.' }, { preis: 2800, ab: 1, kann: 'Du startest im Fressrausch.' }, { preis: 13500, ab: 2, kann: 'Taucht ein Endgegner auf, kommt der Fressrausch zurück.' } ] },
 };
 export const KAMMER_IDS = ['brut', 'vorrat', 'naehr', 'schwarm', 'horch', 'gaer'];
 export const PLAETZE = [0, 8, 20, 45, 90, 160], FASST = [60, 150, 500, 1800, 6000, 16000], JE_TIER = 0.25; // Biomasse je Minute und Jungtier

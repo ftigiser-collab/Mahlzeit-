@@ -70,7 +70,7 @@ export class Jagd {
     this.unverw = 0; this.rausch = 0; this.rauschZiel = 10; this.strahlung = 0; this.ladung = 0; this.strahl = 0; this.ruck = this.o.muskel >= 3; this.ruckT = 0;
     this.lupe = 0; this.lupeRest = 0; this.seil = null; this.boss = null; this.bossTot = 0; this.bossN = 0; this.marke = 0;
     this.ende = null; this.grund = null; this.sprungHoehe = 0; this.ankuend = [];
-    this.legeGlieder(); this.bernsteinN = 0;
+    this.legeGlieder(); this.bernsteinN = 0; this.vorfallN = 0; this.vorfallBei = neu ? 9e9 : start + (this.rev.boss - start) * (0.32 + this.rnd() * 0.4); this.vorfallArt = null; this.beuteKopf = 0;
     for (const f of [0.27, 0.52, 0.8]) if (start >= this.rev.boss * f - 1) this.marke++;
     if (ka.gaer >= 1) { this.kette = 5; this.ketteT = 6; this.ladung = 1; } if (ka.gaer >= 2) this.rausch = 6;
     this.brut = Array.from({ length: ka.schwarm }, (_, i) => ({ i, x: x0 - 6 - i * 5, y: this.z.y, a: 0, ph: i * 2.1, k: 0, d: null, pause: 1 + i, spur: Array.from({ length: 40 }, () => [x0 - 6 - i * 5, this.z.y]) }));
@@ -138,6 +138,8 @@ export class Jagd {
         if (m === 1) { for (let i = 0; i < 6; i++) this.neuBeute('fuss', x + i * 1.6); weite = 24; }
         if (m === 2) { this.bernstein(x, -4, x + 20, -4, 9, -8); this.neuBeute('leicht', x + 22, { vx: 3 }); weite = 34; }
         if (m === 3) { for (let i = 0; i < 5; i++) this.neuBeute('fuss', x + i * 1.6); this.neuBeute('flug', x + 14); weite = 28; }
+      } else if (!(this.boss && !this.boss.tot) && x * this.K >= this.vorfallBei) {
+        weite = this.vorfall(x);
       } else if (this.boss && !this.boss.tot) {
         if (R() < 0.6) this.bernstein(x, -5, x + 14, -5, 6, -5);
         weite = 26;
@@ -171,6 +173,16 @@ export class Jagd {
     }
   }
 
+  // Einmal je Jagd passiert etwas Besonderes (endlos: immer wieder)
+  vorfall(x) {
+    const R = this.rnd, L = ['karawane', 'schwarm', 'stampede', 'ader', 'kopfgeld'].filter(a => a !== this.vorfallArt && (a !== 'kopfgeld' || this.o.muskel >= 2 || this.revier > 0)), a = L[R() * L.length | 0]; this.vorfallArt = a; this.vorfallN++; this.vorfallBei = this.endlos ? x * this.K + 420 + R() * 260 : 9e9; this.e('vorfall', { art: a }); let w = 40;
+    if (a === 'karawane') { for (let i = 0; i < 13; i++) this.neuBeute(i === 12 ? 'schwer' : 'leicht', x + 10 + i * 3.6, { vx: 4.2 }); w = 58; }
+    if (a === 'schwarm') { for (let i = 0; i < 16; i++) { const d = this.neuBeute('flug', x + 12 + i * 2.7, { vx: 3.2, still: true }); d.hoch = (4.5 + 5.5 * (0.5 + 0.5 * Math.sin(i * 0.62))) / this.K; } w = 60; }
+    if (a === 'stampede') { for (let i = 0; i < 30; i++) this.neuBeute('fuss', x + 10 + i * 1.25 + R(), { herde: true, vx: -2 }); w = 54; }
+    if (a === 'ader') { for (let k = 0; k < 3; k++) this.bernstein(x + 8 + k * 16, -4, x + 22 + k * 16, -4, 13, -6 - k * 3.5); w = 62; }
+    if (a === 'kopfgeld') { const d = this.neuBeute('jaeger', x + 14, { kopfgeld: true, keinGold: true }); d.gold = false; d.r *= 1.35; d.leben = 3; d.hoch = 12 / this.K; this.jaegerT = 0; w = 30; }
+    return w;
+  }
   // ---------- Fressen, Schaden ----------
   mult() { const k = this.kette; return (k >= 90 ? 5 : k >= 50 ? 4 : k >= 25 ? 3 : k >= 10 ? 2 : 1); }
   friss(d, art = 'biss') {
@@ -179,7 +191,7 @@ export class Jagd {
     let bio = bern ? 1 : d.typ === 'fels' ? 6 : d.typ === 'mine' ? 5 : B.bio;
     let ms = bern ? 0.24 : d.typ === 'fels' || d.typ === 'mine' ? 0.4 : B.masse;
     if (bern && this.o.sinn >= 2) { bio *= 2; ms *= 1.5; }
-    if (d.gold) bio *= 5;
+    if (d.gold) bio *= 5; if (d.kopfgeld) { bio *= 9; this.beuteKopf++; this.rausch = Math.max(this.rausch, 4); this.e('kopfgeld', { x: d.x, y: d.y }); }
     if (d.art === 'kapsel' && d.fallend) { bio *= 3; this.kapselLuft++; }
     if (art === 'brut') { bio *= 0.7; ms *= 0.7; }
     if (art === 'spiess') { bio *= 0.6; ms *= 0.6; }
@@ -192,7 +204,7 @@ export class Jagd {
       if (this.z.luft) { this.sprung++; this.sprungMax = Math.max(this.sprungMax, this.sprung); if (this.o.muskel >= 4) this.ruck = true; }
       const a = d.art; this.gefressen[a] = (this.gefressen[a] || 0) + 1; this.gefressen['_' + d.typ] = (this.gefressen['_' + d.typ] || 0) + 1;
       this.ladung = Math.min(1, this.ladung + 0.07 + B?.masse * 0.02 || this.ladung + 0.07);
-      if (this.kette >= this.rauschZiel) { this.rausch = 5.5; this.rauschZiel = this.kette + 20; this.e('rausch'); }
+      if (this.kette >= this.rauschZiel && this.t > (this.rauschAb || 0)) { this.rausch = 5.5; this.rauschAb = this.t + 17; this.rauschZiel = this.kette + 20; this.e('rausch'); }
       if (d.art === 'fass') { this.strahlung = 5; this.e('strahlung'); }
     }
     const m = bern ? 1 : this.mult(), wert = bio * m * this.rev.bioF * (this.endlos ? 1.15 : 1) / Math.pow(this.K, 1.6);
@@ -209,12 +221,13 @@ export class Jagd {
     return true;
   }
   stirb(g) { if (this.ende) return; if (this.reserve) { this.reserve = false; this.masse = this.max * 0.4; this.unverw = 1.5; this.e('reserve'); return; } this.ende = 'tot'; this.grund = g; this.masse = Math.max(this.masse, 2); this.e('tot', { grund: g }); }
-  haerte(d) { return d.hart + (d.schutz ? 2 : 0) - (d.weich > 0 ? 2 : 0) - (this.rausch > 0 ? 9 : 0) - (d.zu === 'stumm' ? 1 : 0); }
+  haerte(d) { if (d.kopfgeld && d.leben > 1) return 9; return d.hart + (d.schutz ? 2 : 0) - (d.weich > 0 ? 2 : 0) - (this.rausch > 0 ? 9 : 0) - (d.zu === 'stumm' ? 1 : 0); }
 
   beissen(d) {
     if (d.typ === 'mine') { if (this.o.maul >= 4 || this.rausch > 0) return this.friss(d); d.zu = 'weg'; this.e('knall', { x: d.x, y: d.y, g: 1.4 }); return this.schaden(2.4, 'mine', d.x, d.y); }
     const h = this.haerte(d);
-    if (h <= this.o.maul) return this.friss(d);
+    if (d.kopfgeld && d.leben > 1) { d.leben -= this.z.v > 22 || this.o.maul > d.hart ? 1.5 : 1; d.sperre = 0.9; this.kette++; this.ketteT = this.ketteDauer(); this.e('teil', { x: d.x, y: d.y, r: d.r, hp: d.leben, n: 'Kopfgeldjäger' }); if (d.leben > 0.4) return; }
+    if (h <= this.o.maul || d.kopfgeld) return this.friss(d);
     const wucht = 1 + (this.z.v > 21.5 ? 1 : 0) + (this.z.v > 27 ? 1 : 0);
     d.riss = (d.riss || 0) + wucht;
     if (d.riss >= h - this.o.maul + 1) { this.e('knack', { x: d.x, y: d.y, r: d.r }); return this.friss(d); }
@@ -350,10 +363,10 @@ export class Jagd {
       d.sperre = Math.max(0, (d.sperre || 0) - dt); if (d.weich > 0) d.weich -= dt;
       d.schutz = false; if (schilde && d.art !== 'schild') for (const s of schilde) if (Math.abs(s.x - d.x) < 9 && Math.abs(s.y - d.y) < 14) { d.schutz = true; break; }
       if (d.zu === 'normal') {
-        if (d.art === 'fuss') { const dx = d.x - z.x; const angst = Math.abs(dx) < 15 && (flach || z.luft); const v = angst ? (dx > 0 ? 3.6 : -3.4) : d.vxr || (d.vxr = 0.7 * Math.sin(d.ph)); d.vx += (v - d.vx) * 4 * dt; d.angst = angst; }
-        if (d.art === 'jaeger') { d.t += dt; const zx = d.t < 9 ? z.x + 9 + 5 * Math.sin(d.t * 0.8 + d.ph) : z.x + 90; d.vx += (klemm((zx - d.x) * 0.8, -4, 17) - d.vx) * 1.4 * dt; }
+        if (d.art === 'fuss') { const dx = d.x - z.x; const angst = !d.herde && Math.abs(dx) < 15 && (flach || z.luft); if (d.herde) d.vxr = -3.2; const v = angst ? (dx > 0 ? 3.6 : -3.4) : d.vxr || (d.vxr = 0.7 * Math.sin(d.ph)); d.vx += (v - d.vx) * 4 * dt; d.angst = angst; }
+        if (d.art === 'jaeger') { d.t += dt; const zx = d.t < (d.kopfgeld ? 26 : 9) ? z.x + 9 + 5 * Math.sin(d.t * 0.8 + d.ph) : z.x + 90; d.vx += (klemm((zx - d.x) * 0.8, -4, 17) - d.vx) * 1.4 * dt; }
         d.x += d.vx * dt; const y = this.bodenY(d); d.y = d.hoch ? d.y + (y - d.y) * Math.min(1, 3 * dt) : y; d.rot = 0;
-        if (d.B.feuer && !this.ende) { d.takt -= dt; if (d.takt <= 0) { if (this.feuere(d)) { d.takt = d.B.takt * (0.8 + this.rnd() * 0.5); this.e('feuer', { x: d.x, y: d.y, art: d.B.feuer }); } else d.takt = 0.25; } }
+        if (d.B.feuer && !this.ende && !d.still) { d.takt -= dt; if (d.takt <= 0) { if (this.feuere(d)) { d.takt = d.B.takt * (0.8 + this.rnd() * 0.5); this.e('feuer', { x: d.x, y: d.y, art: d.B.feuer }); } else d.takt = 0.25; } }
       } else if (d.zu === 'wurf') {
         d.vy -= G * 0.82 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.rot += (d.dreh || 0) * dt; const h = this.h(d.x) + d.r * 0.75;
         if (d.y < h && d.vy < 0) { d.y = h; d.zu = 'stumm'; d.t = 1.3; d.rot = 0; if (d.gestuerzt) { d.liegt = true; d.t = 30; d.vx = 0; d.hoch = 0; this.e('absturz', { x: d.x, y: d.y, r: d.r }); } else this.e('staub', { x: d.x, y: d.y, r: d.r }); if (d.art === 'leicht' && !d.liegt) d.vx = 4.5; }
@@ -467,9 +480,9 @@ export class Jagd {
     const b = this.boss; if (!b) return; const z = this.z; b.t += dt;
     if (b.tot) { b.todT += dt; b.x += (b.vx || 0) * dt * Math.max(0, 1 - b.todT); if (b.todT > 3.4 && !b.weg) { b.weg = true; if (this.endlos) { this.boss = null; } else { this.ende = 'fertig'; this.e('fertig'); } } return; }
     // schwebt vor dem Wurm hin und her, bleibt fangbar
-    this.vm = (this.vm || 11) + (z.vx - (this.vm || 11)) * dt * 0.5;
+    this.vm = (this.vm || 11) + (z.vx - (this.vm || 11)) * dt * 0.9;
     const leb = b.teile.filter(q => q.hp > 0), dz = (leb.length ? leb[Math.floor(b.t / 6.5) % leb.length].dx : b.D.kern.dx) * b.k; b.dz = (b.dz || 0) + (dz - (b.dz || 0)) * dt * 0.8;
-    const soll = z.x + 9 + 10 * Math.sin(b.t * 0.55 + 1.2) - b.dz, v = klemm(this.vm + (soll - b.x) * 0.45, 2, 19); b.vx = (b.vx || 8) + (v - (b.vx || 8)) * dt * 2; b.x += b.vx * dt; b.y = this.bossY(b);
+    const soll = z.x + 9 + 10 * Math.sin(b.t * 0.55 + 1.2) - b.dz, weit = Math.abs(soll - b.x) > 14 ? 1.8 : 1, v = klemm(this.vm + (soll - b.x) * 0.5 * weit, 1, this.vm + 11 * weit); b.vx = (b.vx || 8) + (v - (b.vx || 8)) * dt * 2.6; b.x += b.vx * dt; b.y = this.bossY(b);
     b.schild = Math.max(0, b.schild - dt); for (const T of b.teile) T.sperre = Math.max(0, T.sperre - dt);
     for (const Z of this.bossZiele()) if (Math.hypot(Z.x - z.x, Z.y - z.y) < Z.r + this.biss * 0.8) { this.teilTreffer(Z, 1 + (this.o.maul - 1) * 0.6 + (z.v > 22 ? 1 : 0) + (this.rausch > 0 ? 1 : 0)); if (b.tot) return; }
     // Angriffe
@@ -488,6 +501,6 @@ export class Jagd {
 
   ergebnis() {
     return { revier: this.revier, form: this.form, endlos: this.endlos, dist: Math.floor(this.dist), bio: Math.round(this.bio + (this.dist - this.start) * 0.1 * this.rev.bioF), zeit: this.t, gefressen: { ...this.gefressen }, ketteMax: this.ketteMax, sprungMax: this.sprungMax, hoechst: this.hoechst, spruenge: this.spruenge,
-      bossTot: this.bossTot, bossN: this.bossN, bossZeit: this.bossZeit, gerissen: this.gerissen, kapselLuft: this.kapselLuft, grund: this.grund, bernstein: this.bernsteinN, wunden: this.boss && !this.endlos ? this.boss.teile.map(q => q.hp <= 0 ? 0 : 1) : null, start: this.start, schadenN: this.schadenN, zahl: (...a) => this.zahl(...a) };
+      bossTot: this.bossTot, bossN: this.bossN, bossZeit: this.bossZeit, gerissen: this.gerissen, kopf: this.beuteKopf, kapselLuft: this.kapselLuft, grund: this.grund, bernstein: this.bernsteinN, wunden: this.boss && !this.endlos ? this.boss.teile.map(q => q.hp <= 0 ? 0 : 1) : null, start: this.start, schadenN: this.schadenN, zahl: (...a) => this.zahl(...a) };
   }
 }

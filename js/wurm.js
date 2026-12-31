@@ -45,7 +45,7 @@ export class Wurm {
     };
     m.customProgramCacheKey = () => 'w' + inst + !!o.haut + !!o.pulst + !!o.flach + !!o.doppelt + !!o.ende; return m;
   }
-  leeren() { for (const g of [this.kopf, this.ende]) { g.traverse(o => { o.geometry?.dispose(); }); g.clear(); } for (const l of this.lagen || []) { this.g.remove(l.m); l.m.geometry.dispose(); l.m.material.dispose(); l.m.dispose(); } this.lagen = []; }
+  leeren() { for (const g of [this.kopf, this.ende]) { g.traverse(o => { o.geometry?.dispose(); if (o.material) o.material.dispose(); }); g.clear(); } for (const l of this.lagen || []) { this.g.remove(l.m); l.m.geometry.dispose(); l.m.material.dispose(); l.m.dispose(); } this.lagen = []; }
   lage(geo, wo, o = {}) { geo.setAttribute('info', this.info); const m = new T.InstancedMesh(geo, this.stoff(true, o), N); m.frustumCulled = false; m.castShadow = o.schatten !== false; m.instanceMatrix.setUsage(T.DynamicDrawUsage); this.g.add(m); const l = { m, wo, ...o }; this.lagen.push(l); return l; }
 
   baue(form, o) {

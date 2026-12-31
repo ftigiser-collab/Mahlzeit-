@@ -1,0 +1,44 @@
+// MAHLZEIT – die Geschichte. 20 Schriftstücke, je Revier drei Marken und ein Endgegner.
+// art: amt | brief | funk | werbung | zettel
+export const ANFANG = [
+  'Du bist aufgewacht, weil es still war.',
+  'Früher war hier unten Gesang. Hunderte Stimmen, durch den ganzen Fels. Jetzt liegt da nur noch ein Stück Bernstein. Etwas schläft darin. Es sieht dir ähnlich.',
+  'Oben fahren Maschinen. Sie holen den Bernstein aus dem Boden und verheizen ihn.',
+  'Bring heim, was du findest. Zu Hause ist es warm genug, dass er schlüpft.',
+  'Und du hast Hunger.',
+];
+export const SCHRIFT = [
+  // Glutmeer
+  { art: 'amt', kopf: 'Wüstenaufsichtsamt, Aktenvermerk', von: 'H. Amsel, Sachbearbeiterin', text: 'Heute um 6:40 Uhr hat sich im Planquadrat 7 eine Düne bewegt. Ein Antrag auf Bewegung liegt nicht vor.\n\nOberamtsrat Dr. Kniebel empfiehlt, den Vorgang als Wetter zu führen. Ich habe den Vordruck „Wetter“ ausgefüllt. Unter „Besonderheiten“ steht jetzt: hat gekaut.' },
+  { art: 'amt', kopf: 'Betriebsanweisung 12, Bernsteinförderung', von: 'Aushang, Halle 3', text: 'Bernstein ist vor dem Verheizen auf Einschlüsse zu prüfen.\n\nEinschlüsse ohne Bewegung: verheizen.\nEinschlüsse mit Bewegung: zügig verheizen.\n\nDas Klopfen in den Lagerhallen ist temperaturbedingt. Von Antworten ist abzusehen.' },
+  { art: 'zettel', kopf: 'Notiz, nicht zur Akte', von: 'H. A.', text: 'Ich habe ein Stück mitgenommen. Es liegt auf der Heizung neben dem Locher. Abends klopft es.\n\nGestern habe ich zurückgeklopft, zweimal kurz. Es hat gewartet, bis Kniebel aus dem Zimmer war. Dann kam: zweimal kurz.' },
+  { art: 'amt', kopf: 'Versetzungsverfügung', von: 'Dr. Kniebel, Oberamtsrat', text: 'Frau Amsel hat im Lagerverzeichnis die Spalte „Zustand“ bei 41.000 Stück Bernstein mit „bewohnt“ ausgefüllt.\n\nSie wird mit sofortiger Wirkung ins Restland versetzt. Dort gibt es keine Spalten.\n\nNachtrag: Der Großernter ist weg. Bitte trotzdem abzeichnen.' },
+  // Restland
+  { art: 'amt', kopf: 'Übergabeprotokoll Kraftwerk Morgenrot', von: 'Restverwaltung, Fundstück', text: 'Es gab keinen Krieg. Das wird gern erzählt, weil es besser klingt.\n\nEs war ein kalter Winter, und jemand hat gesagt: Dann nehmen wir eben alles auf einmal. Vier Millionen Tonnen Bernstein in einer Nacht. Es war sehr hell. Man hat bis zum Schluss geglaubt, das Schreien käme von den Ventilen.' },
+  { art: 'funk', kopf: 'Schutzraum 9, Bandaufnahme', von: 'Kinderstimmen, Jahr 188', text: '– Es singt wieder.\n– Das ist die Lüftung.\n– Die Lüftung ist seit vor Oma kaputt.\n– Dann sing halt zurück.\n– Was denn?\n– Egal. Hauptsache, es hört, dass noch jemand da ist.\n\n(Es folgen vier Stunden Gesang, zweistimmig. Die zweite Stimme kommt aus der Wand.)' },
+  { art: 'brief', kopf: 'Schreiben an Dr. Kniebel', von: 'H. Amsel, Restland', text: 'Sehr geehrter Herr Dr. Kniebel,\n\nich habe nachgerechnet. In jedem Stück liegt genau einer. Wir haben also nicht vier Millionen Tonnen verbrannt.\n\nBitte teilen Sie mir mit, auf welchem Vordruck ich das melden kann. Ich habe hier keinen gefunden, der groß genug ist.\n\nHochachtungsvoll' },
+  { art: 'zettel', kopf: 'Logbuch der Wanderburg, letzte Seite', von: 'Der Bürgermeister', text: 'Die Leute fragen, warum wir nie anhalten. Ich sage: wegen der Banditen.\n\nEs gibt keine Banditen. Wenn wir stehen, hört man es singen, unter dem Boden. Es klingt nicht böse. Es klingt, als würde jemand Namen aufzählen. Das hält man nicht lange aus.' },
+  // Weißes Meer
+  { art: 'amt', kopf: 'Königliche Walfangkammer, Merkblatt', von: 'Für neue Harpuniere', text: 'Was Sie fangen, heißt „Wal“. Es hat keine Flossen, keine Augen und Ringe am Leib. Es heißt trotzdem „Wal“.\n\nWale kommen, wenn man Bernstein ins Wasser hängt. Warum sie kommen, ist nicht Gegenstand der Ausbildung.' },
+  { art: 'werbung', kopf: 'Lampenöl „Fürstin“', von: 'Preisliste, Winter', text: 'Brennt ohne Ruß! Brennt ohne Geruch! Brennt bis zum Frühling!\n\nBeim ersten Anzünden kann ein leises Singen auftreten. Das gibt sich.\n\nDie Kanne zu drei Kronen. Hoflieferant. Jetzt auch als Nachtlicht fürs Kinderzimmer.' },
+  { art: 'brief', kopf: 'Aussage des Harpuniers a. D. Joost', von: 'Aufgenommen von H. Amsel', text: 'Der letzte große, das war vor vierzig Jahren. Der hätte tauchen können. Hat er nicht. Er ist hochgekommen und nach Süden weg, ganz langsam, dass wir auch ja mitkommen. Drei Tage lang.\n\nIch habe nie begriffen, warum. Bis Sie gefragt haben, was nördlich lag.\n\nDa lag ein Nest, oder? Mit einem drin.' },
+  { art: 'zettel', kopf: 'Fangbuch „Fürstin Gisela“, letzter Eintrag', von: 'Kapitänin', text: 'Position: unerheblich. Wetter: klar.\n\nVierzig Jahre haben wir gesagt, da unten ist keiner mehr. Heute kam einer hoch, allein, und größer als alle auf den alten Stichen.\n\nEr hat nicht uns angesehen. Er hat das Lampenöl angesehen.' },
+  // Neonschlucht
+  { art: 'werbung', kopf: 'Helios-Brandt LICHT PUR', von: 'Leuchtreklame, 14 Stockwerke', text: 'Strom aus 100 % Bernstein. So natürlich wie du.*\n\nWechsle jetzt und erhalte 30 Tage Helligkeit gratis!\n\n* Kann Spuren von Familie enthalten.' },
+  { art: 'amt', kopf: 'Vorstandssitzung, Protokoll', von: 'Vertraulich', text: 'TOP 3: Geräusche im Stromnetz. Kunden berichten von Gesang aus Steckdosen. Beschluss: Musik in allen Aufzügen lauter stellen.\n\nTOP 4: Bernstein reicht noch elf Jahre. Beschluss: wird in zehn Jahren besprochen.\n\nTOP 5: Etwas frisst sich durch Ebene 1 bis 8. Beschluss: Vorstand zieht auf Ebene 200.\n\nTOP 6: Buffet.' },
+  { art: 'brief', kopf: 'Chatverlauf Kundenservice', von: 'Mitarbeiterin Amsel', text: 'Kunde: bei mir ist licht aus\nAmsel: Ja. Das war ich. Bezirk 4, eine Minute.\nKunde: ???\nAmsel: Machen Sie bitte das Fenster auf.\nKunde: ok\nKunde: was ist das\nKunde: wer singt da\nAmsel: Ihre Beleuchtung.\nKunde: lassen sie es aus\nAmsel: Danke. Möchten Sie das Gespräch bewerten?' },
+  { art: 'amt', kopf: 'Außerordentliche Kündigung', von: 'Helios-Brandt AG', text: 'Sehr geehrte Frau Amsel,\n\nSie haben 212 Mal unbefugt das Licht ausgeschaltet. Die Kundenzufriedenheit ist seitdem auf dem höchsten Stand der Firmengeschichte. Das ist nicht der Punkt.\n\nIhr Schlüssel ist beim Vorstand abzugeben. Der Vorstand ist derzeit nicht auffindbar. Behalten Sie ihn.' },
+  // Schmiedewelt
+  { art: 'amt', kopf: 'Dekret vom Ewigen Feuer', von: 'Officium der Heiligen Schmiede', text: 'Seit neunhundert Jahren brennt in der Letzten Instanz ein einziger Bernstein. Er wird nicht kleiner.\n\nWir nennen das ein Wunder und fragen nicht weiter.\n\nWer weiterfragt, melde sich in Zimmer 9. Zimmer 9 ist der Ofen.' },
+  { art: 'zettel', kopf: 'Beichte eines Schmiededieners', von: 'Nachtschicht', text: 'Sie redet, die im Ofen. Jede Nacht fragt sie, wie viele noch da sind.\n\nMan hat uns gesagt, wir sollen „keiner“ sagen, damit sie aufgibt und besser brennt. Ich konnte das nicht. Ich habe gesagt: einer.\n\nSeitdem ist sie still. Aber es ist eine andere Stille. Sie wartet.' },
+  { art: 'brief', kopf: 'An den Großwurm, persönlich', von: 'H. Amsel, ohne Dienststelle', text: 'Sehr geehrter Großwurm,\n\nich weiß nicht, ob Sie lesen. Ich habe Sie als Wetter geführt, als Fahrzeugschaden, als Wal und als Störung im Betriebsablauf. Nichts davon hat gestimmt, das tut mir leid.\n\nSie liegt in der Letzten Instanz, hinter der großen Glocke. Sie wissen, wie man da reinkommt. Sie kommen ja überall rein.\n\nDer von meiner Heizung ist übrigens geschlüpft. Er mag Büroklammern.' },
+  { art: 'amt', kopf: 'Schlussvermerk', von: 'H. Amsel', text: 'Vorgang: Großwurm, unbekannt. Alle fünf Behörden haben den Betrieb eingestellt. Es ist niemand mehr da, der das hier abheftet, also hefte ich es ab.\n\nVerbleib: zu Hause.\nGrund: satt.\n\nIch bleibe noch ein wenig sitzen. Es ist dunkel, und man hört sie jetzt bis hierher. Es sind sehr viele. Meiner singt mit, zweimal kurz.\n\nMahlzeit.' },
+];
+// Szene nach dem Endgegner: wer lag im Bauch der Maschine?
+export const FUND = [
+  'In Adelheids Kessel lag Bernstein, Zentner davon. Alles kalt. Bis auf ein Stück, ganz hinten, das jemand übersehen hat. Du trägst es heim. Am Abend ist es offen, und im Nest sitzt ein Krümel mit Zähnen.',
+  'Die Wanderburg hatte ein Fass mit der Aufschrift „Nicht öffnen, brummt“. Du hast es geöffnet. Er ist rostrot, leuchtet ein wenig und schläft sofort auf deinem Schwanz ein.',
+  'Unter der Brücke der Fürstin stand ein Nachtlicht fürs Kinderzimmer. Du hast es ausgemacht. Was darin saß, kann schwimmen und hört nicht auf, davon zu erzählen.',
+  'Auf Ebene 200 hing über dem Konferenztisch ein Kronleuchter aus einem einzigen Stein. Jetzt hängt da nichts mehr. Sie blinkt noch, wenn sie sich freut.',
+  'Der Ofen ist aus. Neunhundert Jahre, und sie ist nicht kleiner geworden, nur leiser. Sie sieht dich an, dann die anderen vier, dann die Brut. Sie zählt. Als sie fertig ist, fängt sie von vorn an, damit es länger dauert. Und dann singt sie.',
+];

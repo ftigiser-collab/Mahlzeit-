@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mahlzeit</title>
+<meta name="claude:search" content="Mahlzeit ist ein Ein-Daumen-Spiel fürs Handy: Du steuerst einen Riesenwurm, der unter der Erde taucht, springt und Fahrzeuge, Flieger und Türme frisst. Mit der Biomasse wachsen sechs sichtbare Organe, nach jedem Endgegner häutet er sich zur nächsten Größe. Fünf Welten in 3D: Wüste, Ödland, Arktis, Neonstadt, Schmiedewelt. Arcade, Casual Game, Evolution, Sandwurm.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170b15">
+<link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mahlzeit">
+<link rel="stylesheet" href="schrift.css"><link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="laden"><span class="gr">Mahlzeit</span><i></i><span id="ladet">Der Wurm wacht auf</span></div>
+<div id="ui"></div>
+<div id="weiss"></div>
+<script type="module" src="js/haupt.js"></script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

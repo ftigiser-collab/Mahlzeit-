@@ -2,6 +2,7 @@
 const s = (v, i, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${i}</svg>`.replace('class="i "', 'class="i"');
 const st = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
 export const I = {
+  haken: s(0, `<path ${st} d="M8 4h10a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4z"/><path ${st} d="m8.5 12.2 2.6 2.6 4.7-5.3"/>`),
   nahrung: s(0, '<path fill="#ffb52e" d="M4.5 9.5 9 4l6.5.6L20.5 9l-1.2 7.5L13 20.5 5.6 18 3 13z"/><path fill="#ffe09a" d="M9 4l6.5.6-2.6 5L7 10.6 4.5 9.5z"/><path fill="#c9771a" d="M13 20.5l-.1-10.9L20.5 9l-1.2 7.5z"/>'),
   mutagen: s(0, '<path fill="#c6f62f" d="M12 2c4 5.4 6.6 8.6 6.6 12.4A6.6 6.6 0 0 1 12 21.5a6.6 6.6 0 0 1-6.6-7.1C5.4 10.6 8 7.4 12 2z"/><path fill="#7a9a14" d="M12 21.5a6.6 6.6 0 0 1-6.4-5.5c3 2 8.600 2.300 12.800-.3A6.600 6.600 0 0 1 12 21.500z"/><circle cx="9.600" cy="12.600" r="1.700" fill="#f4ffc8"/>'),
   herz: s(0, '<path d="M12 21C5 15.700 2.500 12.400 2.500 8.600 2.500 5.700 4.700 3.700 7.300 3.700c1.900 0 3.600 1 4.700 2.900 1.100-1.900 2.800-2.900 4.700-2.900 2.600 0 4.800 2 4.800 4.900C21.500 12.400 19 15.700 12 21z"/>'),

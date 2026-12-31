@@ -29,30 +29,42 @@ export const TIERE = {
   raupe: { name: 'Raupe', hp: 85, r: 1.7, v: 1.5, aggro: 5, last: 8, fr: 24, mut: 6, att: [{ art: 'kreis', wind: 1.1, r: 3.6, cd: 2.8 }], text: 'Langsam und sehr nahrhaft. Bäumt sich auf und lässt sich fallen.' },
   spinne: { name: 'Wolfsspinne', hp: 120, r: 1.9, v: 5, aggro: 10, last: 7, fr: 20, mut: 10, teil: 'spinne', att: [{ art: 'sprung', wind: 0.85, r: 2.9, w: 11, cd: 2.6 }], text: 'Springt auf den roten Kreis. Wer weggeht, erwischt sie bei der Landung.' },
   mantis: { name: 'Gottesanbeterin', boss: 1, hp: 900, r: 2.6, v: 3.4, aggro: 15, last: 14, fr: 70, mut: 45, teil: 'sicheln', att: [{ art: 'kegel', wind: 0.9, r: 8, a: 1.15, cd: 2.1 }, { art: 'kegel', wind: 0.55, r: 6.5, a: 0.8, cd: 1.1, wut: 1 }, { art: 'linie', wind: 1.0, l: 14, b: 2.4, cd: 2.4 }], text: 'Mäht im Halbkreis vor sich. Hinter ihr ist es sicher.' },
+  raeuberin: { name: 'Rote Räuberin', hp: 26, r: 0.8, v: 7.2, aggro: 7, raub: 1, last: 1, fr: 4, mut: 2, att: [{ art: 'kegel', wind: 0.5, r: 2.2, a: 0.9, cd: 1.4 }], text: 'Vom Nachbarstaat. Klaut dir die Beute vom Rücken und rennt damit heim.' },
+  ameisenloewe: { name: 'Ameisenlöwe', hp: 190, r: 1.5, v: 0, aggro: 9, sog: 7.5, last: 6, fr: 22, mut: 14, att: [{ art: 'kreis', wind: 0.75, r: 3.4, cd: 1.9 }], text: 'Sitzt am Grund seines Trichters und wartet. Der Sand rutscht nur in eine Richtung.' },
   wespe: { name: 'Wespe', hp: 150, r: 1.6, v: 6.5, aggro: 12, flug: 1, last: 4, fr: 14, mut: 10, teil: 'fluegel', att: [{ art: 'linie', wind: 0.75, l: 13, b: 1.6, cd: 2.2 }], text: 'Sticht im Sturzflug. Nach dem Stich sitzt sie kurz fest, dann zuschlagen.' },
   bombardier: { name: 'Bombardierkäfer', hp: 320, r: 1.9, v: 3, aggro: 9, last: 6, fr: 20, mut: 13, teil: 'saeure', att: [{ art: 'kegel', wind: 1.0, r: 8.5, a: 0.6, cd: 2.6, pfuetze: 1 }], text: 'Sprüht kochende Säure in einem schmalen Strahl. Von der Seite angreifen.' },
   hirschkaefer: { name: 'Hirschkäfer', boss: 1, hp: 3900, r: 3.2, v: 3.6, aggro: 15, last: 24, fr: 120, mut: 80, teil: 'zangen', att: [{ art: 'linie', wind: 1.0, l: 18, b: 3.2, cd: 2.4 }, { art: 'kegel', wind: 0.8, r: 7, a: 0.9, cd: 1.8 }, { art: 'ring', wind: 1.1, r: 13, cd: 3, wut: 1 }], text: 'Rammt, bis er gegen etwas prallt. Dann liegt er kurz auf dem Rücken.' },
+  eidechse: { name: 'Zauneidechse', hp: 620, r: 2.4, v: 6.4, aggro: 12, schwanz: 1, last: 14, fr: 40, mut: 26, att: [{ art: 'zunge', wind: 0.65, l: 10, b: 1.3, cd: 1.7 }, { art: 'feger', wind: 0.7, r: 6.2, a: 1.25, cd: 2 }], text: 'Wirft bei halber Kraft den Schwanz ab und flieht. Der Schwanz ist ein Festessen und zappelt noch.' },
+  muecke: { name: 'Stechmücke', hp: 34, r: 0.8, v: 7.4, aggro: 13, flug: 1, saugt: 1, last: 1, fr: 4, mut: 4, att: [{ art: 'linie', wind: 0.55, l: 7, b: 1, cd: 1.6 }], text: 'Kommt nie allein. Schützinnen und Flugameisen holen sie vom Himmel.' },
   schnecke: { name: 'Nacktschnecke', hp: 800, r: 2.1, v: 0.9, zahm: 1, schleim: 1, last: 14, fr: 46, mut: 8, text: 'Harmlos, aber ihr Schleim bremst. Ein wandelndes Festmahl.' },
   hundertfuesser: { name: 'Hundertfüßer', hp: 850, r: 1.6, v: 6.2, aggro: 11, lang: 1, last: 12, fr: 34, mut: 20, teil: 'laeufer', att: [{ art: 'linie', wind: 0.65, l: 12, b: 1.7, cd: 1.7 }, { art: 'kreis', wind: 0.8, r: 4, cd: 2 }], text: 'Schnell und giftig. Erst ausweichen, dann von hinten.' },
   gluehwurm: { name: 'Glühwürmchen', hp: 60, r: 1, v: 3.2, zahm: 1, flug: 1, last: 2, fr: 9, mut: 12, licht: '#d8ff6a', text: 'Voller Mutagen. Wer Licht macht, wird gefunden.' },
   kroete: { name: 'Erdkröte', boss: 1, hp: 13000, r: 4.6, v: 3, aggro: 18, last: 45, fr: 220, mut: 150, teil: 'gift', att: [{ art: 'zunge', wind: 0.75, l: 17, b: 1.6, cd: 1.9 }, { art: 'sprung', wind: 1.05, r: 6, w: 20, cd: 2.4 }, { art: 'tupf', wind: 1.0, r: 2.7, n: 6, w: 11, cd: 2.4, wut: 1 }], text: 'Ihre Zunge ist schneller als jede Ameise. Nie auf einer Linie mit ihr bleiben.' },
+  mistkaefer: { name: 'Mistkäfer', hp: 520, r: 1.8, v: 3.6, aggro: 11, kugelwurf: 1, last: 9, fr: 26, mut: 20, att: [{ art: 'roller', wind: 0.9, l: 26, b: 3, cd: 3.4 }], text: 'Rollt seine Kugel durch deine Reihen. Ist er besiegt, gehört die Kugel dir.' },
+  salamander: { name: 'Feuersalamander', hp: 900, r: 2.3, v: 3.4, aggro: 10, last: 14, fr: 40, mut: 28, att: [{ art: 'kegel', wind: 0.85, r: 9, a: 0.75, cd: 2.2, pfuetze: 1 }, { art: 'ring', wind: 1, r: 10, cd: 3 }], text: 'Schwarz-gelb heißt: nicht anfassen. Schwitzt Gift, wenn man ihn ärgert.' },
   garnele: { name: 'Glasgarnele', hp: 8, r: 0.7, v: 3, zahm: 1, last: 1, fr: 4, mut: 2, licht: '#7fe8ff', text: 'Durchsichtig. Man sieht, was sie gestern hatte.' },
   krabbe: { name: 'Strandkrabbe', hp: 130, r: 2, v: 4.4, aggro: 9, seit: 1, last: 7, fr: 18, mut: 11, teil: 'scheren', att: [{ art: 'kegel', wind: 0.8, r: 5, a: 1.0, cd: 2.0 }], text: 'Läuft seitwärts, kneift nach vorn.' },
   qualle: { name: 'Leuchtqualle', hp: 110, r: 1.9, v: 1.6, aggro: 8, flug: 1, last: 4, fr: 12, mut: 14, teil: 'nesseln', licht: '#d98cff', att: [{ art: 'kreis', wind: 1.0, r: 4.6, cd: 2.3 }], text: 'Entlädt sich im Kreis. Danach ist sie zwei Sekunden leer.' },
   fangkrebs: { name: 'Fangschreckenkrebs', boss: 1, hp: 2100, r: 2.7, v: 4.4, aggro: 15, last: 16, fr: 80, mut: 90, teil: 'keulen', licht: '#4affc0', att: [{ art: 'kegel', wind: 0.6, r: 6.5, a: 0.8, cd: 1.5 }, { art: 'ring', wind: 1.1, r: 13, cd: 2.6 }, { art: 'linie', wind: 0.8, l: 15, b: 2.4, cd: 2, wut: 1 }], text: 'Der schnellste Schlag im Tierreich. Der blaue Ring ist die Welle danach: hindurchspringen.' },
+  einsiedler: { name: 'Einsiedlerkrebs', hp: 150, r: 1.8, v: 3.2, aggro: 8, haus: 1, last: 8, fr: 22, mut: 13, att: [{ art: 'kegel', wind: 0.75, r: 4.6, a: 0.9, cd: 1.9 }], text: 'Zieht sich ins Haus zurück, sobald es wehtut. Warten, bis er wieder herausschaut.' },
+  igel: { name: 'Seeigel', hp: 130, r: 1.6, v: 0, aggro: 7, stachel: 1, last: 5, fr: 20, mut: 9, att: [{ art: 'kreis', wind: 0.8, r: 4.4, cd: 2.6 }], text: 'Fährt die Stacheln aus und wieder ein. Zwischen zwei Stößen ist er nur eine Kugel mit Meinung.' },
   laternfisch: { name: 'Laternenfisch', hp: 45, r: 1.1, v: 5, zahm: 1, flug: 1, last: 2, fr: 7, mut: 7, licht: '#7fd8ff', text: 'Ein Schwarm Lampen auf der Flucht.' },
   assel: { name: 'Riesenassel', hp: 700, r: 2.3, v: 2.6, aggro: 8, kugel: 1, last: 12, fr: 30, mut: 22, teil: 'rolle', att: [{ art: 'linie', wind: 0.95, l: 14, b: 2.3, cd: 3 }], text: 'Rollt sich zur Kugel. Solange sie rollt, beißt man auf Stein.' },
   schleimaal: { name: 'Schleimaal', hp: 460, r: 1.5, v: 5.4, aggro: 10, lang: 1, last: 8, fr: 22, mut: 16, att: [{ art: 'linie', wind: 0.7, l: 10, b: 1.5, cd: 1.8, pfuetze: 2 }], text: 'Hinterlässt Schleim. Viel Schleim.' },
   angler: { name: 'Anglerfisch', boss: 1, hp: 8200, r: 3.8, v: 4, aggro: 17, last: 32, fr: 150, mut: 160, teil: 'angel', licht: '#9ffcff', att: [{ art: 'kegel', wind: 0.85, r: 8.5, a: 1.0, cd: 1.8 }, { art: 'linie', wind: 0.9, l: 20, b: 3.4, cd: 2.1 }, { art: 'tupf', wind: 1.0, r: 2.8, n: 5, w: 10, cd: 2.2, wut: 1 }], text: 'Das Licht ist nicht der Fisch. Der Fisch ist das Dunkle dahinter.' },
+  drachenfisch: { name: 'Schwarzer Drachenfisch', hp: 420, r: 1.8, v: 7, aggro: 0, blick: 1, flug: 1, last: 8, fr: 24, mut: 26, licht: '#ff3a3a', att: [{ art: 'linie', wind: 0.45, l: 16, b: 2, cd: 1.5 }], text: 'Sucht mit rotem Licht, das sonst niemand sieht. Bleib aus dem Kegel, dann bist du nicht da.' },
+  schlangenstern: { name: 'Schlangenstern', hp: 300, r: 2, v: 3.4, aggro: 8, last: 7, fr: 24, mut: 15, greift: 1, att: [{ art: 'stern', wind: 0.85, l: 8, b: 1.3, n: 5, cd: 2.2 }], text: 'Fünf Arme, fünf Richtungen. Dazwischen stehen ist erlaubt.' },
   yeti: { name: 'Yeti-Krabbe', hp: 1300, r: 2.2, v: 4.4, aggro: 10, seit: 1, last: 14, fr: 34, mut: 24, att: [{ art: 'kegel', wind: 0.7, r: 6, a: 1.1, cd: 1.7 }, { art: 'kreis', wind: 0.9, r: 4.5, cd: 2 }], text: 'Züchtet Bakterien im Pelz. Isst den Pelz.' },
   viper: { name: 'Vipernfisch', hp: 1100, r: 2, v: 6.4, aggro: 12, flug: 1, last: 10, fr: 24, mut: 30, teil: 'blitz', licht: '#8ab8ff', att: [{ art: 'linie', wind: 0.6, l: 14, b: 1.8, cd: 1.6 }, { art: 'tupf', wind: 0.9, r: 2.3, n: 4, w: 8, cd: 2.2 }], text: 'Unter Strom und schlecht gelaunt.' },
-  krake: { name: 'Der Kraken', boss: 1, hp: 27000, r: 5.2, v: 2.2, aggro: 20, last: 70, fr: 320, mut: 300, teil: 'saug', licht: '#ff6a9a', att: [{ art: 'linie', wind: 0.85, l: 20, b: 2.6, cd: 1.3, still: 1 }, { art: 'tupf', wind: 0.95, r: 3.2, n: 7, w: 13, cd: 1.9 }, { art: 'ring', wind: 1.1, r: 18, cd: 2.4 }, { art: 'kreis', wind: 1.2, r: 9.5, cd: 2.4, wut: 1 }], text: 'Acht Arme, drei Herzen, kein Verständnis für Verwaltung.' },
+  krake: { name: 'Der Kraken', boss: 1, hp: 21600, r: 5.2, v: 2.2, aggro: 20, last: 70, fr: 320, mut: 300, teil: 'saug', licht: '#ff6a9a', att: [{ art: 'linie', wind: 0.85, l: 20, b: 2.6, cd: 1.3, still: 1 }, { art: 'tupf', wind: 0.95, r: 3.2, n: 7, w: 13, cd: 1.9 }, { art: 'ring', wind: 1.1, r: 18, cd: 2.4 }, { art: 'kreis', wind: 1.2, r: 9.5, cd: 2.4, wut: 1 }], text: 'Acht Arme, drei Herzen, kein Verständnis für Verwaltung.' },
+  vampir: { name: 'Vampirtintenfisch', hp: 780, r: 2, v: 4.6, aggro: 12, flug: 1, blinzel: 1, last: 10, fr: 30, mut: 32, licht: '#ff5a6a', att: [{ art: 'kreis', wind: 0.8, r: 5, cd: 1.6 }, { art: 'tupf', wind: 0.9, r: 2.2, n: 5, w: 8, cd: 2.2 }], text: 'Verschwindet im Dunkeln und taucht hinter dir wieder auf. Achte auf die Funken.' },
+  seespinne: { name: 'Riesenseespinne', hp: 1500, r: 2.6, v: 3.2, aggro: 12, stelzen: 1, last: 18, fr: 60, mut: 36, att: [{ art: 'tupf', wind: 0.75, r: 2.3, n: 5, w: 7, cd: 1.5 }, { art: 'kreis', wind: 1.1, r: 5.5, cd: 2.2 }], text: 'Beine wie Türme, der Körper hängt hoch darüber. Erst wenn sie sich setzt, kommt man heran.' },
 };
 export const BOSS_VON = r => REVIERE[r].boss;
 
 export const LASTEN = {
   kruemel: { name: 'Krümel', last: 1, fr: 3, r: 0.5 }, samen: { name: 'Samen', last: 2, fr: 5, r: 0.8 }, beere: { name: 'Walderdbeere', last: 6, fr: 20, r: 1.7 }, zucker: { name: 'Zuckerwürfel', last: 9, fr: 28, r: 1.6 }, keks: { name: 'Keksbrocken', last: 5, fr: 15, r: 1.5 },
-  pilz: { name: 'Pilzhut', last: 7, fr: 24, r: 1.6 }, eichel: { name: 'Eichel', last: 14, fr: 46, r: 1.9 }, alge: { name: 'Algenfetzen', last: 1, fr: 4, r: 0.6 }, laich: { name: 'Laichballen', last: 4, fr: 12, r: 1.2 }, muschel: { name: 'Muschelfleisch', last: 9, fr: 24, r: 1.6 }, speck: { name: 'Walspeck', last: 6, fr: 20, r: 1.4 }, knochen: { name: 'Markknochen', last: 18, fr: 55, r: 2.2 }, matte: { name: 'Bakterienmatte', last: 3, fr: 13, r: 1.2 }, roehre: { name: 'Röhrenwurm', last: 10, fr: 38, r: 1.7 },
+  pilz: { name: 'Pilzhut', last: 7, fr: 24, r: 1.6 }, eichel: { name: 'Eichel', last: 14, fr: 46, r: 1.9 }, alge: { name: 'Algenfetzen', last: 1, fr: 4, r: 0.6 }, laich: { name: 'Laichballen', last: 4, fr: 12, r: 1.2 }, muschel: { name: 'Muschelfleisch', last: 9, fr: 24, r: 1.6 }, speck: { name: 'Walspeck', last: 6, fr: 20, r: 1.4 }, knochen: { name: 'Markknochen', last: 18, fr: 55, r: 2.2 }, matte: { name: 'Bakterienmatte', last: 3, fr: 13, r: 1.2 }, schwanz: { name: 'Eidechsenschwanz', last: 9, fr: 44, r: 1.6 }, dung: { name: 'Mistkugel', last: 8, fr: 30, r: 1.5 }, feder: { name: 'Schwarze Feder', last: 7, fr: 12, mut: 26, r: 1.8 }, fellball: { name: 'Fellball', last: 10, fr: 14, mut: 48, r: 1.6 }, stachel: { name: 'Igelstachel', last: 12, fr: 16, mut: 80, r: 1.8 }, strandgut: { name: 'Bernsteinsplitter', last: 7, fr: 12, mut: 34, r: 1.3 }, schuppe: { name: 'Haischuppe', last: 12, fr: 16, mut: 64, r: 1.5 }, obsidian: { name: 'Obsidian', last: 16, fr: 18, mut: 110, r: 1.5 }, roehre: { name: 'Röhrenwurm', last: 10, fr: 38, r: 1.7 },
 };
 // Fundstücke: d = Entfernung vom Bau, a = Richtung in Grad (0 = oben), bonus wirkt für immer
 export const BONI = { nahrung: v => `Alle Nahrung +${v} %`, zeit: v => `Jeder Tag ${v} Sekunden länger`, herz: v => `+${v} Herz`, biss: v => `Schwarm beißt ${v} % stärker`, volk: v => `Platz für ${v} Ameisen mehr`, trag: v => `Tragen ${v} % schneller`, mut: v => `Mutagen +${v} %`, start: v => `Der erste Schub kommt ${v} % früher` };
@@ -91,19 +103,20 @@ export const FUNDE = {
 // Reviere: ring = [min, max] Abstand vom Bau
 export const REVIERE = [
   { id: 'beet', welt: 'land', name: 'Das Beet', unter: 'Morgen, trocken, voller Blattläuse', boss: 'mantis', bossA: 12, bossD: 45, marken: [50, 120, 220], lohn: [15, 30, 60],
-    essen: [['kruemel', 22, 6, 50], ['samen', 12, 10, 52], ['beere', 5, 16, 50]], tiere: [['blattlaus', 14, 8, 46], ['marienkaefer', 4, 15, 42], ['raupe', 3, 18, 46], ['spinne', 2, 27, 46]] },
+    essen: [['kruemel', 22, 6, 50], ['samen', 12, 10, 52], ['beere', 5, 16, 50]], tiere: [['blattlaus', 14, 8, 46], ['marienkaefer', 4, 15, 42], ['raupe', 3, 18, 46], ['spinne', 2, 27, 46], ['ameisenloewe', 2, 22, 44]] },
   { id: 'terrasse', welt: 'land', name: 'Die Terrasse', unter: 'Abendsonne auf Holz, Reste eines Frühstücks', boss: 'hirschkaefer', bossA: 350, bossD: 45, marken: [140, 300, 520], lohn: [35, 70, 130],
-    essen: [['kruemel', 24, 6, 50], ['keks', 8, 12, 50], ['zucker', 6, 16, 50]], tiere: [['blattlaus', 6, 8, 30], ['marienkaefer', 3, 12, 30], ['wespe', 5, 16, 46], ['bombardier', 4, 20, 46], ['spinne', 2, 20, 44]] },
+    essen: [['kruemel', 24, 6, 50], ['keks', 8, 12, 50], ['zucker', 6, 16, 50]], tiere: [['blattlaus', 6, 8, 30], ['marienkaefer', 2, 12, 30], ['wespe', 4, 16, 46], ['bombardier', 3, 20, 46], ['spinne', 1, 20, 44], ['muecke', 7, 14, 44], ['eidechse', 1, 26, 44]] },
   { id: 'totholz', welt: 'land', name: 'Das Totholz', unter: 'Nacht, Pilzlicht, Regen in der Ferne', boss: 'kroete', bossA: 178, bossD: 45, marken: [240, 480, 800], lohn: [60, 120, 220],
-    essen: [['samen', 16, 6, 50], ['pilz', 9, 12, 50], ['eichel', 6, 18, 50]], tiere: [['gluehwurm', 7, 10, 46], ['schnecke', 3, 16, 42], ['hundertfuesser', 5, 17, 46], ['bombardier', 3, 14, 44], ['spinne', 3, 14, 44]] },
+    essen: [['samen', 16, 6, 50], ['pilz', 9, 12, 50], ['eichel', 6, 18, 50]], tiere: [['gluehwurm', 7, 10, 46], ['schnecke', 3, 16, 42], ['hundertfuesser', 4, 17, 46], ['mistkaefer', 3, 14, 44], ['salamander', 2, 22, 46], ['spinne', 2, 14, 40], ['ameisenloewe', 1, 20, 40]] },
   { id: 'grotte', welt: 'see', name: 'Die Flutgrotte', unter: 'Unter dem Bau, wo das Licht aufhört', boss: 'fangkrebs', bossA: 345, bossD: 45, marken: [50, 120, 220], lohn: [30, 55, 100],
-    essen: [['alge', 22, 6, 50], ['laich', 8, 12, 50], ['muschel', 5, 18, 50]], tiere: [['garnele', 14, 8, 46], ['krabbe', 5, 14, 44], ['qualle', 5, 16, 46]] },
+    essen: [['alge', 22, 6, 50], ['laich', 8, 12, 50], ['muschel', 5, 18, 50]], tiere: [['garnele', 14, 8, 46], ['krabbe', 4, 14, 44], ['qualle', 4, 16, 46], ['einsiedler', 3, 14, 44], ['igel', 4, 14, 46]] },
   { id: 'walfall', welt: 'see', name: 'Der Walfall', unter: 'Ein Leichnam, groß wie ein Bezirk', boss: 'angler', bossA: 185, bossD: 45, marken: [150, 320, 540], lohn: [55, 110, 200],
-    essen: [['alge', 16, 6, 50], ['speck', 12, 10, 50], ['knochen', 4, 20, 50]], tiere: [['laternfisch', 9, 10, 46], ['assel', 5, 15, 46], ['schleimaal', 5, 14, 46], ['krabbe', 2, 12, 34]] },
+    essen: [['alge', 16, 6, 50], ['speck', 12, 10, 50], ['knochen', 4, 20, 50]], tiere: [['laternfisch', 9, 10, 46], ['assel', 4, 15, 46], ['schleimaal', 4, 14, 46], ['drachenfisch', 2, 22, 42], ['schlangenstern', 4, 14, 46]] },
   { id: 'raucher', welt: 'see', name: 'Die Schwarzen Raucher', unter: 'Kein Licht, aber Hitze', boss: 'krake', bossA: 0, bossD: 46, marken: [260, 520, 880], lohn: [90, 180, 320],
-    essen: [['matte', 18, 6, 50], ['roehre', 9, 13, 50], ['knochen', 3, 20, 50]], tiere: [['laternfisch', 6, 10, 46], ['yeti', 6, 14, 46], ['viper', 5, 17, 46], ['assel', 3, 14, 40]] },
+    essen: [['matte', 18, 6, 50], ['roehre', 9, 13, 50], ['knochen', 3, 20, 50]], tiere: [['laternfisch', 6, 10, 46], ['yeti', 5, 14, 46], ['viper', 4, 17, 46], ['assel', 2, 14, 40], ['vampir', 3, 18, 44], ['seespinne', 2, 24, 44]] },
 ];
 export const RADIUS = 53, ZEIT = 150;
+export const WEHRHAFT = k => !TIERE[k].zahm;
 export const REVID = Object.fromEntries(REVIERE.map((r, i) => [r.id, i]));
 
 // Kammern des Baus
@@ -116,9 +129,52 @@ export const KAMMERN = {
   pilz: { name: 'Pilzgarten', wirkung: s => `${PILZ[s]} Nahrung pro Minute, auch wenn du weg bist`, preis: [45, 130, 340, 820, 1900, 4200], text: 'Wir füttern den Pilz, der Pilz füttert uns. Wer hier wen hält, ist strittig.' },
   kaste: { name: 'Kaserne', wirkung: s => s ? `${KASTE[s].name}: beißen ${Math.round(KASTE[s].biss * 100 - 100)} % stärker, ${Math.round(KASTE[s].zaeh * 100)} % überleben Treffer` : 'Arbeiterinnen', preis: [110, 650, 2400, 6500], text: 'Größere Kiefer, dickere Platten, schlechtere Laune.' },
   lager: { name: 'Vorratskammer', wirkung: s => `Fasst ${LAGER[s]} Nahrung aus dem Bau`, preis: [50, 170, 480, 1250, 3000], text: 'Was der Bau erzeugt, während du weg bist, wartet hier.' },
+  puppen: { name: 'Puppenkammer', wirkung: s => s ? `Neue Einheit: ${EINHEITEN[FREI_AB[s]].name}. ${EINHEITEN[FREI_AB[s]].kurz}` : 'Nur Arbeiterinnen', preis: [40, 120, 300, 650, 1300, 2600], text: 'Aus derselben Larve wird alles Mögliche. Es kommt darauf an, was man ihr erzählt.' },
   schleuse: { name: 'Tiefenschleuse', wirkung: s => s ? `Öffnet die Tiefsee${s > 1 ? `, ${(s - 1) * 15} Sekunden mehr Luft` : ''}` : 'Dahinter rauscht etwas', preis: [60, 300, 950, 2400], text: 'Der tiefste Schacht hat das Meer getroffen. Keine Seite hat sich entschuldigt.' },
   leucht: { name: 'Leuchtgarten', wirkung: s => `${LEUCHT[s]} Mutagen pro Minute, auch wenn du weg bist`.replace('.', ','), preis: [180, 520, 1400, 3200, 6500], ab: 'schleuse', text: 'Algen, die im Dunkeln leuchten. Riecht nach Fortschritt.' },
 };
+// Einheiten im Schwarm. leben = Chance, einen Treffer zu überstehen (kommt zur Ausbildung dazu)
+export const EINHEITEN = {
+  arbeiterin: { name: 'Arbeiterin', kurz: 'Kann alles ein bisschen', text: 'Trägt, beißt, kommt zurück. Ohne sie steht der Staat still.', biss: 1, trag: 1, tempo: 1, leben: 0, farbe: '#c87a42' },
+  soldatin: { name: 'Soldatin', kurz: 'Beißt doppelt', text: 'Riesiger Kopf, riesige Zangen. Beißt für zwei und schüttelt sich nicht so leicht ab. Trägt nur im Notfall.', biss: 2.1, trag: 0.5, tempo: 0.95, leben: 0.15, farbe: '#e0402a' },
+  traegerin: { name: 'Trägerin', kurz: 'Trägt für drei', text: 'Breiter Rücken, lange Beine. Hebt wie drei Arbeiterinnen und läuft mit Last schneller.', biss: 0.6, trag: 3, tempo: 1.1, leben: 0.05, farbe: '#e8b04a' },
+  schuetzin: { name: 'Schützin', kurz: 'Spritzt Säure aus der Ferne', text: 'Bleibt auf Abstand und spritzt Ameisensäure. Trifft auch, was fliegt, und fällt selten.', biss: 1.25, trag: 0.7, tempo: 1, leben: 0.05, fern: 6.5, farbe: '#b8e83a' },
+  fliegerin: { name: 'Flugameise', kurz: 'Schnell und in der Luft', text: 'Fliegt über Hindernisse, holt allein Krümel und Kleinkram und hängt sich an alles, was fliegt.', biss: 0.9, trag: 1, tempo: 1.55, leben: 0.35, flug: 1, farbe: '#8fd0ff' },
+  tuerhueterin: { name: 'Türhüterin', kurz: 'Fängt Schläge ab', text: 'Ein Kopf wie ein Schild. Steht sie neben anderen, überleben die Treffer, die sonst tödlich wären.', biss: 0.8, trag: 0.8, tempo: 0.88, leben: 0.65, schutz: 1, farbe: '#9a7ae0' },
+  sprengerin: { name: 'Sprengameise', kurz: 'Explodiert am Gegner', text: 'Gibt es wirklich. Wirft sich auf starke Gegner und platzt: hoher Schaden im Umkreis. Der Bau schickt sofort Ersatz.', biss: 0.7, trag: 1, tempo: 1.15, leben: 0, spreng: 1, farbe: '#ff9a2a' },
+};
+export const EINHEIT_IDS = Object.keys(EINHEITEN), FREI_AB = ['arbeiterin', 'soldatin', 'traegerin', 'schuetzin', 'fliegerin', 'tuerhueterin', 'sprengerin'];
+// Mutierte Tiere: größer, zäher, mit einer Eigenschaft
+export const MUTANTEN = {
+  panzer: { name: 'Gepanzert', farbe: '#9ab0d0', text: 'Der Panzer hält, bis er bricht. Dann ist das Tier betäubt.' },
+  rasend: { name: 'Rasend', farbe: '#ff4a2a', text: 'Schneller, und zwischen zwei Angriffen bleibt kaum Zeit.' },
+  gift: { name: 'Giftig', farbe: '#a8f03a', text: 'Zieht eine Giftspur hinter sich her.' },
+  teilt: { name: 'Teilend', farbe: '#d08cff', text: 'Zerfällt in zwei kleinere, wenn es besiegt ist.' },
+  bombe: { name: 'Geladen', farbe: '#ffb02a', text: 'Explodiert kurz nach dem Tod. Schwarm rechtzeitig wegziehen.' },
+  sauger: { name: 'Zehrend', farbe: '#ff5aa8', text: 'Heilt sich an jeder Ameise, die es erwischt.' },
+};
+// Tageslaunen: jeder Tag beginnt mit einer
+export const LAUNEN = {
+  normal: { name: 'Ruhiger Tag', text: 'Keine besonderen Vorkommnisse.' }, laeuse: { name: 'Läusejahr', text: 'Doppelt so viel Kleingetier unterwegs.', welt: 'land' }, garnelen: { name: 'Laichzeit', text: 'Doppelt so viel Kleingetier unterwegs.', welt: 'see' }, golden: { name: 'Goldener Tag', text: 'Jede Last bringt 50 % mehr Nahrung.' }, mutanten: { name: 'Mutagennebel', text: 'Fast jedes Tier ist mutiert. Dreifaches Mutagen von Mutierten.' }, raub: { name: 'Raubzug', text: 'Die Roten sind da und klauen. Holt es euch zurück.', welt: 'land' }, eile: { name: 'Rückenwind', text: 'Alle laufen und tragen 25 % schneller, aber der Tag ist 20 Sekunden kürzer.' }, riesen: { name: 'Riesentag', text: 'Weniger Tiere, dafür doppelt so groß und doppelt so nahrhaft.' }, schub: { name: 'Hormontag', text: 'Schübe kommen 40 % früher.' }, strom: { name: 'Wilde Strömung', text: 'Mehr Strömungen. Wer sie nutzt, fliegt.', welt: 'see' },
+};
+// Aufträge der Königin: einer pro Tag, mit Belohnung
+export const AUFTRAEGE = [
+  { id: 'tiere', text: n => `Besiegt ${n} wehrhafte Tiere`, n: [4, 6, 8], wert: S => S.wild }, { id: 'last', text: n => `Tragt ${n} große Lasten heim`, n: [4, 7, 10], wert: S => S.gross }, { id: 'mutant', text: n => `Besiegt ${n} mutierte${n > 1 ? ' Tiere' : 's Tier'}`, n: [1, 2, 3], wert: S => S.mutiert }, { id: 'schub', text: n => `Erreicht ${n} Mutationsschübe`, n: [3, 4, 5], wert: S => S.schubNr }, { id: 'heil', text: n => `Bringt ${n} Nahrung heim, ohne getroffen zu werden`, n: [40, 90, 150], wert: S => S.ohneTreffer }, { id: 'serie', text: n => `Besiegt ${n} Tiere innerhalb von 12 Sekunden`, n: [3, 4, 5], wert: S => S.serieMax },
+];
+// Fusionen: je ein Organ von Land und eins aus der See
+export const FUSIONEN = {
+  blitzklingen: { name: 'Blitzklingen', teile: ['sicheln', 'blitz'], text: 'Jeder Schnitt der Sicheln springt als Blitz auf drei weitere Gegner über.', farbe: '#9fd0ff' },
+  saeurewelle: { name: 'Säurewelle', teile: ['saeure', 'keulen'], text: 'Die Druckwelle der Keulen lässt einen Ring aus Säure zurück, der Gegner verätzt.', farbe: '#c9f04a' },
+  nesselregen: { name: 'Nesselregen', teile: ['fluegel', 'nesseln'], text: 'Im Sprung regnet es Nesseln: Alles unter der Flugbahn brennt.', farbe: '#e8a0ff' },
+  leuchtschild: { name: 'Blendpanzer', teile: ['panzer', 'angel'], text: 'Prallt ein Treffer ab, blendet ein Lichtblitz alle Gegner für zwei Sekunden.', farbe: '#d8ffff' },
+  schraubstock: { name: 'Schraubstock', teile: ['zangen', 'saug'], text: 'Herangezogene Gegner sitzen fest, und dein Biss trifft sie doppelt.', farbe: '#ff8aa8' },
+  walze: { name: 'Dampfwalze', teile: ['laeufer', 'rolle'], text: 'Die Kugel rollt doppelt so weit und wirft Gegner um.', farbe: '#ffd27a' },
+  blasenwerfer: { name: 'Blasenwerfer', teile: ['gift', 'scheren'], text: 'Die Scheren schleudern drei Giftblasen auf einmal.', farbe: '#a8e84a' },
+  leuchtnetz: { name: 'Leuchtnetz', teile: ['spinne', 'angel'], text: 'Eingesponnene Gegner leuchten und nehmen 60 % mehr Schaden.', farbe: '#fff4b0' },
+};
+export const FUSION_IDS = Object.keys(FUSIONEN);
+export const EREIGNISSE = { beet: { name: 'Die Amsel', text: 'Runter vom Schatten!', art: 'schnabel' }, terrasse: { name: 'Die Katze', text: 'Pfote von oben!', art: 'pfote' }, totholz: { name: 'Der Igel', text: 'Er sieht euch nicht. Er rennt nur.', art: 'igel' }, grotte: { name: 'Die Flutwelle', text: 'Hinter einen Felsen!', art: 'flut' }, walfall: { name: 'Der Grönlandhai', text: 'Vierhundert Jahre alt und hungrig', art: 'hai' }, raucher: { name: 'Der Ausbruch', text: 'Der Boden reißt auf!', art: 'ausbruch' } };
+export const FLUT = n => ({ hp: 1 + n * 0.55, lohn: 1 + n * 0.3, wind: 1 - Math.min(0.3, n * 0.06) });
 export const KAMMER_IDS = Object.keys(KAMMERN);
 
 // Schübe: wählbar während eines Tages, gelten nur bis zum Abend

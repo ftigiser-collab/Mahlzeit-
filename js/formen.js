@@ -30,7 +30,7 @@ export class Form {
 export const form = () => new Form();
 
 // ---------- gemeinsames Licht ----------
-export const L = { uZeit: { value: 0 }, uSonne: { value: V(0.5, 0.8, 0.35).normalize() }, uSonneF: { value: new T.Color('#fff') }, uHimmel: { value: new T.Color('#9fc4e8') }, uBoden: { value: new T.Color('#5a4630') }, uNebel: { value: new T.Color('#000') }, uNebelD: { value: new T.Vector2(40, 90) }, uHeld: { value: V(0, 0, 0) }, uDunkel: { value: 0 }, uSicht: { value: new T.Vector2(9, 30) }, uLP: { value: Array.from({ length: 6 }, () => new T.Vector4(0, -99, 0, 1)) }, uLF: { value: Array.from({ length: 6 }, () => new T.Color(0, 0, 0)) }, uKaustik: { value: 0 }, uLN: { value: 6 }, uWind: { value: 1 }, uLaub: { value: 0 }, uOffen: { value: 0 }, uFenster: { value: 0 } };
+export const L = { uZeit: { value: 0 }, uSonne: { value: V(0.5, 0.8, 0.35).normalize() }, uSonneF: { value: new T.Color('#fff') }, uHimmel: { value: new T.Color('#9fc4e8') }, uBoden: { value: new T.Color('#5a4630') }, uNebel: { value: new T.Color('#000') }, uNebelD: { value: new T.Vector2(40, 90) }, uHeld: { value: V(0, 0, 0) }, uDunkel: { value: 0 }, uSicht: { value: new T.Vector2(9, 30) }, uLP: { value: Array.from({ length: 6 }, () => new T.Vector4(0, -99, 0, 1)) }, uLF: { value: Array.from({ length: 6 }, () => new T.Color(0, 0, 0)) }, uKaustik: { value: 0 }, uLN: { value: 6 }, uWind: { value: 1 }, uLaub: { value: 0 }, uOffen: { value: 0 }, uFenster: { value: 0 }, uDach: { value: 13 } };
 export const KOPF = `precision highp float;`;
 const BEWEG = `
 attribute vec3 farbe; attribute vec2 stoff; attribute vec4 gelenk; attribute vec2 gebaerde;
@@ -73,8 +73,9 @@ void main(){ vec3 p=position,n=normal; vL=position; vT=step(7.5,gelenk.w); beweg
 const FS = `${KOPF}
 ${STUECK}
 ${HAUT}
-uniform float uWeiss,uAuf; uniform vec3 uTon; uniform float uFenster; varying vec3 vF,vN,vW; varying vec2 vS; varying float vA;
+uniform float uWeiss,uAuf; uniform vec3 uTon; uniform float uFenster,uDach; varying vec3 vF,vN,vW; varying vec2 vS; varying float vA;
 void main(){ vec3 n=normalize(vN), v=normalize(cameraPosition-vW); if(!gl_FrontFacing) n=-n;
+  if(uFenster>.5&&vW.y>uDach){ vec2 g=mod(gl_FragCoord.xy,4.); float m=mod(g.x*2.+g.y*3.,8.)/8.; if(m<smoothstep(uDach,uDach*1.55,vW.y)*1.05) discard; }
   if(uFenster>.5&&vW.y>1.2){ vec3 a=cameraPosition-uHeld; float t=clamp(dot(vW-uHeld,a)/dot(a,a),0.,1.); float d=distance(vW,uHeld+a*t); if(t>.02&&d<5.2+t*6.){ vec2 g=mod(gl_FragCoord.xy,4.); float m=mod(g.x*2.+g.y*3.,8.)/8.; if(m<smoothstep(5.2+t*6.,2.6,d)*.92) discard; } }
   vec3 c=vF*uTon; haut(c,n,vS.x,vS.y); vec3 o=beleuchte(c,vW,n,v,vS.x,vS.y,vA); o=glanzhaut(o,c,n,v,vS.x,vS.y); o=mix(o,vec3(1.,.93,.82),uWeiss); o=nebel(o,vW,vS.y); gl_FragColor=vec4(o,uAuf);
 #include <colorspace_fragment>

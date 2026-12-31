@@ -1,32 +1,31 @@
-# Gewimmel
+# Gewimmel 2
 
-Ein Ameisenstaat unter einem Haus am Meer. Du führst eine mutierte Ameise mit dem Daumen, dein Schwarm kämpft und trägt von allein.
+Ein Ameisenstaat in einem verlassenen Klimahaus. Spielen: https://ftigiser-collab.github.io/Mahlzeit-/
 
-- **Draußen:** Ziehen = laufen, Tippen oder Knopf = springen (der Schwarm springt mit). Ein Tag dauert zweieinhalb Minuten.
-- **Mutationen:** 15 Organe in fünf Körperbereichen, jedes mit drei Stufen und einer Endform mit Nebenwirkung. Wer ein Tier besiegt und sein Organ heimträgt, kann es anbauen.
-- **Nacht:** Bei Dämmerung heimgehen oder 90 Sekunden dranhängen: eigene Tiere, eigene Funde, doppeltes Risiko. Die Tagesbeute ist immer sicher.
-- **Schübe:** Einer von heute wirkt morgen weiter, nach jedem ersten Endgegnersieg wird einer dauerhaft.
-- **Endspiel:** Der Schwarm erbt eine Endform im Kleinen. Mit fünf Endformen am Körper verpuppt sich die Heldin einmal am Tag zum Riesenwesen.
-- **Fusionen:** Acht Organpaare verschmelzen, wenn beide am Körper sind.
-- **Schwarm:** sieben Einheiten (Arbeiterin, Soldatin, Trägerin, Schützin, Flugameise, Türhüterin, Sprengameise), verteilt auf fünf Trupps.
-- **Tiere:** 41 Arten, sechs davon Endgegner, sechs nur nachts, dazu sechs Mutationsformen.
-- **Jeder Tag anders:** Tageslaunen, Aufträge und je Revier ein Großereignis. Nach dem Endgegner lässt sich eine Flutstufe wählen: stärkere Gegner, mehr Beute, nach oben offen.
-- **Bau:** acht Kammern, zwei davon produzieren auch offline.
-- **Zwei Welten:** drei Reviere im Garten, drei in der Tiefsee, je ein Endgegner.
+Teil 1 (Mutationen, Garten und Tiefsee) liegt unverändert in [`teil1/`](teil1/) und ist unter https://ftigiser-collab.github.io/Mahlzeit-/teil1/ spielbar. Alte Spielstände bleiben dort erhalten.
+
+- **Draußen:** Tippen schickt die Horde los, Wischen verschiebt den Blick, zwei Finger zoomen. Die Gruppen (Sammeln, Kampf, Tiere) lassen sich einzeln schicken. Ausschwärmen, Rückzug, Raserei und Köder sind Knöpfe.
+- **Sechs Hallen, ein Kreislauf:** Wintergarten, Tropenhaus, Moorhaus, Wüstenhaus, Kältekammer, Klimazentrale. Eine Wärmepumpe verbindet sie. Wer einen Regler repariert, öffnet die nächste Halle und verändert eine andere.
+- **Betriebsplan:** Licht, Hitze, Regen, Nebel und der Putzroboter kommen zu festen Uhrzeiten. Ein Spieltag dauert acht Minuten.
+- **Gegner:** weniger, dafür gefährlicher. 45 Arten in vier Größen (jung, normal, alt, Koloss), mit Revier, Schlafzeiten, Misstrauen und Sättigung. Angriffe werden rot angesagt. Sechs Herrscher, sechs fremde Völker.
+- **Bau:** Läuft neben der Welt weiter. Läuse einfangen und melken, Beete pflanzen, jäten und ernten, Eiern eine Aufgabe geben, Arbeiterinnen zuteilen, Eindringlinge vertreiben. Die Lage einer Kammer zählt.
+- **Zucht statt Mutation:** Ameisenlinien für Kiefer, Panzer, Hinterleib und Beine in je drei Stufen, dazu sechs Staturen. Alles ist an den Tieren zu sehen.
+- **Aufnehmen:** Erschöpfte Tiere heimtragen, im Stall pflegen, in die Horde schicken.
 
 ## Aufbau
 
 | Datei | Inhalt |
 | --- | --- |
-| `js/daten.js` | Tiere, Lasten, Fundstücke, Mutationen, Kammern, Reviere, Preise |
-| `js/sim.js` | Regeln eines Tages ohne Grafik, läuft auch in Node |
-| `js/stand.js` | Spielstand, Käufe, Produktion, Abrechnung |
-| `js/geschichte.js` | Texte |
-| `js/optik.js` | Nachbearbeitung (Leuchten, Makro-Unschärfe, Lichtbahnen), schaltet sich auf schwachen Geräten ab |
-| `js/formen.js`, `js/tiere.js`, `js/welt.js`, `js/feld.js`, `js/bau.js` | Grafik (three.js in `lib/`) |
+| `js/daten.js` | Hallen, Tiere, Völker, Kammern, Linien, Fundstücke, Preise |
+| `js/karte.js` | Lage der Dinge, Hindernisraster, Wegfelder |
+| `js/regeln.js`, `js/bauregeln.js` | Regeln der Welt und des Baus ohne Grafik, laufen auch in Node |
+| `js/stand.js` | Spielstand, Preise, Ziele |
+| `js/texte.js` | Texte |
+| `js/formen.js`, `js/tiere.js`, `js/altbestand.js`, `js/landschaft.js`, `js/hallen.js`, `js/effekte.js`, `js/optik.js` | Modelle, Gelände, Effekte (three.js in `lib/`) |
+| `js/feld.js`, `js/bau.js` | Darstellung von Welt und Bau |
 | `js/ton.js`, `ton/` | Klang und Musik |
 | `js/haupt.js`, `js/zeichen.js` | Ablauf, Oberfläche, Steuerung |
 
-Kein Bauschritt. Lokal starten: `python3 -m http.server`.
+Kein Bauschritt. Lokal starten: `python3 -m http.server`. Nach jeder Änderung `python3 packe.py <nächste Fassung>` aufrufen, das setzt `?v…` in allen Adressen und schreibt `sw.js` neu.
 
-`node test/kampagne.mjs 0,0.4,0.8 v` spielt die Kampagne mit Testspielern durch. Die Fassung steht in `sw.js` und als `?v…` in den Adressen der Skripte; beide müssen bei jeder Änderung gemeinsam hochgezählt werden.
+`node test/spieler.mjs 4` lässt einen Testspieler vier Stunden spielen und zeigt Tempo, Verluste und Kampfeinschätzung.

@@ -1,63 +1,122 @@
-// GEWIMMEL – Spielstand, Käufe, Produktion, Abrechnung
-import { KAMMERN, KAMMER_IDS, VOLK, PILZ, LEUCHT, LAGER, TEILE, TEIL_IDS, TEILPREIS, SLOTS, REVIERE, FUNDE, TIERE, FREI_AB, LAUNEN, AUFTRAEGE, FUSIONEN, FUSION_IDS, FLUT, ENDGLANZ, SCHUEBE } from './daten.js?v31';
-const KEY = 'gewimmel.v1';
-export const leer = () => ({ v: 1, neustart: 0, nahrung: 0, mutagen: 0, gesamt: 0, kammern: Object.fromEntries(KAMMER_IDS.map(k => [k, 0])), teile: {}, an: {}, funde: {}, boss: [0, 0, 0, 0, 0, 0], bossRest: [1, 1, 1, 1, 1, 1], marken: [0, 0, 0, 0, 0, 0], best: [0, 0, 0, 0, 0, 0], tage: [0, 0, 0, 0, 0, 0], kills: {}, tag: 0, uhr: Date.now(), vorrat: 0, leucht: 0, revier: 0, gelesen: {}, zeitung: [], trupps: ['arbeiterin', 'arbeiterin', 'arbeiterin', 'arbeiterin', 'arbeiterin'], flut: [0, 0, 0, 0, 0, 0], flutMax: [0, 0, 0, 0, 0, 0], fusionen: {}, mutanten: {}, ereignisse: {}, auftraege: 0, glanz: 0, erbgut: {}, mit: null, erbe: null, naechte: 0, naechteGut: 0, verwandelt: 0, intro: 0, ende: 0, neu: {}, tipp: {}, ton: 0.9, musik: 0.8, grafik: 0, wackeln: 1, ruettel: 1, zahlen: { tote: 0, zeit: 0, schuebe: 0, getragen: 0, mutiert: 0, gesprengt: 0 } });
-export const angleichen = q => { const l = leer(), a = { ...l, ...q }; for (const k in l) if (l[k] && typeof l[k] === 'object' && !Array.isArray(l[k])) a[k] = { ...l[k], ...q[k] }; return a; };
-export function laden() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return angleichen(s); } catch (e) {} return leer(); }
-export function sichern(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} wolkeSchreiben(s); }
-let wolke = null, wT = 0; const weiter = (a, b) => (a.neustart || 0) !== (b.neustart || 0) ? (a.neustart || 0) > (b.neustart || 0) && (a.gesamt > 0 || b.gesamt === 0) : (a.gesamt || 0) > (b.gesamt || 0) + 0.5;
-export async function wolkeStart(s, uebernimm) {
-  try { const c = window.claude; if (!c?.use) return; const [db, user] = await Promise.all([c.use('db'), c.use('user')]); if (!db || !user) return; const id = await user.id(); if (!id) return; const doc = db.doc('data/users/' + id + '/stand'), snap = await doc.get(); if (snap.exists) { const q = JSON.parse(snap.data().stand); if (q && q.v === 1 && (s.tag === 0 ? q.tag > 0 : weiter(q, s))) uebernimm(q); } else if (snap.metadata?.fromCache) return; wolke = doc; wolkeSchreiben(s); } catch (e) {}
-}
-function wolkeSchreiben(s) { if (!wolke) return; clearTimeout(wT); wT = setTimeout(() => { wolke.set({ stand: JSON.stringify(s), zeit: Date.now() }).catch(() => {}); }, 2500); }
+// GEWIMMEL 2 – Spielstand, Preise, Lager, Ziele
+import { HALLE_IDS, HALLEN, KAMMERN, THRON, GRUNDLAGER, PLAETZE, PLATZAB, FUNDE, FUND_IDS, KASTEN, KASTE_IDS, ROH, LINIEN, LINIE_IDS, LINIENPREIS, STATUR, STATURPREIS, VOELKER, REKRUTEN, REKRUTPLATZ, STERNPREIS, POSTENPREIS, TIERE, ERSATZTEILE, STUNDE } from './daten.js?v1';
+export const KEY = 'gewimmel2-stand';
+export const leer = () => ({
+  v: 2, neustart: 0, uhr: Date.now(), gespielt: 0, zeit: 8, jahr: 1, intro: 0, fertig: 0, res: { h: 26, f: 6, g: 0, b: 0 }, volk: { arb: 12, sol: 0, sae: 0, maj: 0 }, wund: [],
+  plaetze: PLAETZE.map(() => null), thron: { st: 0, soll: 0, arb: 0, hp: 100, ei: 0 }, stufeEier: 'arb', tiere: [], naechste: 1,
+  linien: {}, an: {}, statur: 0, hallen: Object.fromEntries(HALLE_IDS.map(h => [h, { besucht: h === 'garten' ? 1 : 0, regler: 0, herr: 0, volk: 0, teil: 0, posten: 0, puppen: 0, volkTag: -99, herrHp: 1 }])),
+  funde: {}, karte: '', kills: {}, tot: {}, wuchs: {}, quellen: {}, ziel: 0, zielZahl: 0, horde: { x: 0, z: 9 }, stat: { tote: 0, geschluepft: 0, getragen: 0, gemolken: 0, geerntet: 0, abgewehrt: 0, erlegt: 0 }, einbruch: { naechster: 40, zahl: 0 }, gelesen: {}, gesehen: {}, robo: 0,
+  ton: 0.8, musik: 0.6, grafik: 0, wackeln: 1, ruettel: 1,
+});
+export const angleichen = q => { const l = leer(), a = { ...l, ...q }; for (const k of ['res', 'volk', 'thron', 'stat', 'einbruch', 'horde']) a[k] = { ...l[k], ...(q[k] || {}) }; a.hallen = {}; for (const h of HALLE_IDS) a.hallen[h] = { ...l.hallen[h], ...(q.hallen?.[h] || {}) }; while (a.plaetze.length < PLAETZE.length) a.plaetze.push(null); return a; };
+export function laden() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2) return angleichen(s); } catch (e) {} return leer(); }
+export function sichern(s) { s.uhr = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
-// ---------- Werte ----------
-export const boni = s => { const b = {}; for (const r in FUNDE) for (const f of FUNDE[r]) if (s.funde[f.id]) b[f.b[0]] = (b[f.b[0]] || 0) + f.b[1]; return b; };
-export const volk = s => VOLK[s.kammern.brut] + (boni(s).volk || 0);
-export const plaetze = s => [0, 1, 2, 3, 4, 5][s.kammern.mutation], maxStufe = s => [0, 1, 1, 2, 3, 3][s.kammern.mutation];
-export const offen = (s, r) => r === 0 ? true : r < 3 ? s.boss[r - 1] > 0 : r === 3 ? s.kammern.schleuse > 0 : s.boss[r - 1] > 0 && s.kammern.schleuse > 0;
-export const offenText = (s, r) => r < 3 ? `Erst ${TIERE[REVIERE[r - 1].boss].name} besiegen` : !s.kammern.schleuse ? 'Erst die Tiefenschleuse graben' : `Erst ${TIERE[REVIERE[r - 1].boss].name} besiegen`;
-export const EMPFOHLEN = [[10, 28], [30, 50], [48, 80], [14, 30], [34, 56], [56, 95]];
-// Endformen: die erste nach vier Endgegnern, alle weiteren nach dem Kraken
-export const endformen = s => TEIL_IDS.filter(t => s.teile[t] > 3); export const endOffen = s => s.boss[5] > 0 ? 99 : s.boss.filter(b => b > 0).length >= 4 ? 1 : 0;
-export const verwandelbar = s => SLOTS.every(k => s.an[k] && s.teile[s.an[k]] > 3); export const erbOffen = s => s.boss.filter(b => b > 0).length - Object.values(s.erbgut).reduce((a, b) => a + b, 0);
-export function setzeErbe(s, id) { if (id && !(s.teile[id] > 3)) return false; s.erbe = id; sichern(s); return true; }
-export function nimmMit(s, k) { s.mit = k; sichern(s); } export function insErbgut(s, k) { if (erbOffen(s) < 1 || !SCHUEBE[k]) return false; s.erbgut[k] = (s.erbgut[k] || 0) + 1; sichern(s); return true; }
-export const angebaut = s => Object.fromEntries(SLOTS.filter(k => s.an[k]).map(k => [k, { id: s.an[k], st: s.teile[s.an[k]] || 1 }]));
-// Launen und Aufträge stehen für jeden Tag und jedes Revier fest, damit man vor dem Losgehen wählen kann
-const wuerfel = (a, b, c) => { let t = Math.imul(a * 73856093 ^ b * 19349663 ^ c * 83492791, 2654435761) >>> 0; t ^= t >>> 15; t = Math.imul(t, 2246822519) >>> 0; t ^= t >>> 13; return (t >>> 0) / 4294967296; };
-export function laune(s, r) { if (s.tag < 2) return 'normal'; if (wuerfel(s.tag, r, 1) < 0.38) return 'normal'; const w = r < 3 ? 'land' : 'see', L = Object.keys(LAUNEN).filter(k => k !== 'normal' && (!LAUNEN[k].welt || LAUNEN[k].welt === w) && (s.tag >= 5 || !['mutanten', 'riesen'].includes(k))); return L[wuerfel(s.tag, r, 2) * L.length | 0]; }
-export function auftrag(s, r) { if (s.tag < 1) return null; const L = AUFTRAEGE.filter(a => a.id !== 'mutant' || s.tag >= 5), a = L[wuerfel(s.tag, r, 3) * L.length | 0], f = FLUT(s.flut[r]); return { id: a.id, n: a.n[r % 3], text: a.text(a.n[r % 3]), nahrung: Math.round([20, 60, 130][r % 3] * f.lohn), mutagen: Math.round([12, 32, 80][r % 3] * f.lohn) }; }
-export const freieEinheiten = s => FREI_AB.slice(0, (s.kammern.puppen || 0) + 1);
-export function setzeTrupp(s, i, u) { if (!freieEinheiten(s).includes(u)) return false; s.trupps[i] = u; sichern(s); return true; }
-export const fusionen = s => FUSION_IDS.filter(f => FUSIONEN[f].teile.every(t => s.an[TEILE[t].slot] === t));
-export const setzeFlut = (s, r, n) => { s.flut[r] = Math.max(0, Math.min(s.flutMax[r], n)); sichern(s); };
-export const paket = (s, r) => ({ trupps: s.trupps, laune: laune(s, r), auftrag: auftrag(s, r), flut: s.flut[r], keinEreignis: s.tag < 2, nacht: s.tag >= 1, ersteNacht: !s.naechte, erbgut: s.erbgut, mit: s.mit, erbe: s.erbe && s.teile[s.erbe] > 3 ? s.erbe : null, verwandlung: verwandelbar(s), volk: volk(s), kaste: s.kammern.kaste, teile: angebaut(s), herzen: 4, zeit: 150 + (r > 2 ? Math.max(0, s.kammern.schleuse - 1) * 15 : 0), boni: boni(s), bossRest: s.boss[r] ? 1 : s.bossRest[r], gefunden: s.funde, hatTeil: s.teile, sanft: s.tag < 3 });
-// ---------- Käufe ----------
-export function kammerStatus(s, id) { const K = KAMMERN[id], st = s.kammern[id] || 0; if (st >= K.preis.length) return { id, st, fertig: true }; const zu = K.ab && !s.kammern[K.ab]; return { id, st, preis: K.preis[st], zu: zu ? K.ab : null, frei: !zu && s.nahrung >= K.preis[st] }; }
-export function graben(s, id) { const k = kammerStatus(s, id); if (!k.frei) return false; ernte(s); s.nahrung -= k.preis; s.kammern[id]++; if (id === 'puppen') { const u = FREI_AB[s.kammern.puppen], i = s.trupps.lastIndexOf('arbeiterin'); if (u && i >= 0 && !(i === 0)) s.trupps[i] = u; } sichern(s); return true; }
-export function teilStatus(s, id) { const st = s.teile[id] || 0; if (!st) return { id, st, fehlt: true }; if (st > 3) return { id, st, fertig: true, ende: true }; if (st === 3) { const o = endOffen(s), n = endformen(s).length, zu = n >= o; return { id, st, end: true, preis: TEILPREIS[3], glanz: ENDGLANZ, zu, frei: !zu && s.mutagen >= TEILPREIS[3] && s.glanz >= ENDGLANZ }; } const zu = st + 1 > maxStufe(s); return { id, st, preis: TEILPREIS[st], zu, frei: !zu && s.mutagen >= TEILPREIS[st] }; }
-export function staerke(s, id) { const k = teilStatus(s, id); if (!k.frei) return false; s.mutagen -= k.preis; if (k.end) s.glanz -= k.glanz; s.teile[id]++; sichern(s); return true; }
-export function baueAn(s, id) { const T = TEILE[id]; if (!s.teile[id]) return false; if (s.an[T.slot] === id) { delete s.an[T.slot]; sichern(s); return true; } if (!s.an[T.slot] && Object.keys(s.an).length >= plaetze(s)) return false; s.an[T.slot] = id; sichern(s); return true; }
-// ---------- Produktion ----------
-export const retter = s => s.boss.filter(b => b > 0).length, jeMin = s => PILZ[s.kammern.pilz] * (1 + 0.35 * retter(s)) * (1 + (boni(s).nahrung || 0) / 100), jeMinL = s => LEUCHT[s.kammern.leucht] * (1 + 0.35 * retter(s)), fasst = s => LAGER[s.kammern.lager], fasstL = s => Math.round(LAGER[s.kammern.lager] / 8);
-export function ernte(s, jetzt = Date.now()) { const m = Math.max(0, Math.min(60 * 24 * 7, (jetzt - s.uhr) / 60000)); s.uhr = jetzt; s.vorrat = Math.max(Math.min(s.vorrat, fasst(s)), Math.min(fasst(s), s.vorrat + m * jeMin(s))); s.leucht = Math.max(Math.min(s.leucht, fasstL(s)), Math.min(fasstL(s), s.leucht + m * jeMinL(s))); }
-export function einsammeln(s) { ernte(s); const n = Math.floor(s.vorrat), m = Math.floor(s.leucht); s.vorrat -= n; s.leucht -= m; s.nahrung += n; s.mutagen += m; s.gesamt += n + m; sichern(s); return [n, m]; }
-// ---------- Tagesabschluss ----------
-export function verbuche(s, e) {
-  const r = e.r, R = REVIERE[r], aus = { posten: [], funde: [], teile: [], marken: [] }; aus.laune = e.laune; s.mit = null; if (e.nacht) { s.naechte++; if (e.nacht.ueberlebt) s.naechteGut++; } s.glanz += e.glanz || 0; s.verwandelt += e.verwandelt || 0; aus.nacht = e.nacht; aus.glanz = e.glanz || 0; aus.heute = Object.keys(e.heute || {}); const auftragVon = () => ({ ...auftrag({ ...s, tag: s.tag - 1 }, r) }); s.tag++; s.tage[r]++; ernte(s);
-  let n = e.nahrung, m = e.mutagen; s.zahlen.tote += e.tote; s.zahlen.zeit += e.zeit; s.zahlen.mutiert += e.mutiert || 0; s.zahlen.gesprengt += e.gesprengt || 0; if (e.auftrag?.fertig) { const A = auftragVon(s, r); if (A) { n += A.nahrung; m += A.mutagen; s.auftraege++; aus.auftrag = A; } } for (const k in e.kills) { if (!s.kills[k]) (aus.neueTiere ||= []).push(k); s.kills[k] = (s.kills[k] || 0) + e.kills[k]; } for (const k in e.geliefert) s.zahlen.getragen += e.geliefert[k];
-  aus.rekord = e.nahrung > s.best[r] && s.best[r] > 0; s.best[r] = Math.max(s.best[r], e.nahrung); R.marken.forEach((z, i) => { if (e.nahrung >= z && s.marken[r] <= i) { s.marken[r] = i + 1; m += R.lohn[i]; aus.marken.push([z, R.lohn[i]]); } });
-  for (const id of e.funde) if (!s.funde[id]) { s.funde[id] = 1; aus.funde.push(id); } for (const id of e.teile) if (!s.teile[id]) { s.teile[id] = 1; s.neu[id] = 1; aus.teile.push(id); }
-  if (e.bossTot) { if (!s.boss[r]) { aus.boss = R.boss; const t = TIERE[R.boss].teil; if (!s.teile[t]) { s.teile[t] = 1; s.neu[t] = 1; aus.teile.push(t); } if (r % 3 < 2) aus.revier = r + 1; } s.boss[r]++; s.bossRest[r] = 1; if ((e.flut || 0) >= s.flutMax[r]) { s.flutMax[r]++; aus.flut = s.flutMax[r]; } } else if (!s.boss[r]) s.bossRest[r] = Math.min(1, e.bossRest + (1 - e.bossRest) * 0.35);
-  s.nahrung += n; s.mutagen += m; s.gesamt += n + m; aus.nahrung = n; aus.mutagen = m; sichern(s); return aus;
+// ---------- Rechnen ----------
+export const boni = s => { const b = {}; if (!s.plaetze.some(p => p?.k === 'schatz' && p.fertig)) return b; for (const f in s.funde) if (FUNDE[f]) b[FUNDE[f].b[0]] = (b[FUNDE[f].b[0]] || 0) + FUNDE[f].b[1]; return b; };
+export const tag = s => Math.floor(s.zeit / 24) + 1, stunde = s => s.zeit % 24;
+export const kammern = (s, k) => s.plaetze.filter(p => p && p.k === k && p.fertig);
+export const passt = (p, i) => !!p && KAMMERN[p.k].will === PLAETZE[i].hat;
+export const lager = s => { let n = GRUNDLAGER; s.plaetze.forEach((p, i) => { if (p?.k === 'speicher' && p.fertig) n += KAMMERN.speicher.platz[p.st - 1] * (passt(p, i) ? 1.3 : 1); }); return Math.round(n * (1 + (boni(s).lager || 0) / 100)); };
+export const kopfzahl = s => KASTE_IDS.reduce((a, c) => a + s.volk[c] * KASTEN[c].platz, 0) + s.wund.reduce((a, w) => a + KASTEN[w.c].platz, 0);
+export const eierplatz = s => s.plaetze.reduce((a, p) => a + (p?.brut ? p.brut.reduce((b, e) => b + (e && e.p !== undefined ? KASTEN[e.c].platz : 0), 0) : 0), 0);
+export const volkMax = s => THRON.cap[s.thron.st] + (boni(s).volk || 0) + (s.linien.vielkoenigin ? 40 : 0) + (s.jahr - 1) * 10;
+export const kann = (s, k) => Object.entries(k).every(([r, n]) => s.res[r] >= n);
+export const zahle = (s, k) => { if (!kann(s, k)) return false; for (const r in k) s.res[r] -= k[r]; return true; };
+export const gib = (s, r, n) => { const m = lager(s), v = s.res[r]; s.res[r] = Math.min(Math.max(m, v), v + n); return s.res[r] - v; };
+export const linie = (s, teil) => { const l = s.an[teil]; return l && s.linien[l] ? { id: l, st: s.linien[l], w: LINIEN[l].w[s.linien[l] - 1] } : null; };
+export const wert = (s, id) => { const L = LINIEN[id], a = s.an[L.teil]; return a === id && s.linien[id] ? L.w[s.linien[id] - 1] : 0; };
+export const hatKaste = (s, c) => c === 'arb' || c === 'sol' ? true : c === 'sae' ? !!s.linien.saeure : kammern(s, 'brut').some(p => p.st >= KASTEN.maj.brut);
+export const hpMax = (s, c) => KASTEN[c].hp * STATUR[s.statur] * (1 + ((boni(s).leben || 0) + wert(s, 'dorn') + (wert(s, 'frost') ? 20 : 0)) / 100);
+export const bissBonus = s => STATUR[s.statur] * (1 + ((boni(s).biss || 0) + wert(s, 'saege') + wert(s, 'dolch')) / 100);
+export const tempo = s => 1 + ((boni(s).tempo || 0) + wert(s, 'lang') + (wert(s, 'silber') ? 8 : 0)) / 100;
+export const heilquote = s => { const k = kammern(s, 'kranken')[0]; return (k ? [0.35, 0.5, 0.65][k.st - 1] : 0.12) + (boni(s).glueck || 0) / 100; };
+
+// ---------- Bau ----------
+export const frei = (s, i) => s.thron.st >= PLATZAB[i];
+export const anzahl = (s, k) => s.plaetze.filter(p => p?.k === k).length;
+export const baubar = (s, k) => anzahl(s, k) < KAMMERN[k].mehr;
+export const preis = (s, k, st) => { const K = KAMMERN[k].kosten[st], n = anzahl(s, k); if (!K) return null; if (st > 0 || n === 0) return K; return Object.fromEntries(Object.entries(K).map(([r, v]) => [r, v * (1 + 3 * n)])); };
+export function neueKammer(s, i, k) {
+  if (s.plaetze[i] || !frei(s, i) || !baubar(s, k) || !zahle(s, preis(s, k, 0))) return false; const p = { k, st: 1, fertig: 0, bau: 0, soll: 0, arb: 0 }; if (k === 'brut') p.brut = Array(KAMMERN.brut.platz[0]).fill(0).map(() => ({ c: 'arb' })); if (k === 'weide') p.vieh = []; if (k === 'pilz') p.beet = Array(KAMMERN.pilz.platz[0]).fill(0).map(() => ({ p: -1 })); s.plaetze[i] = p; return true;
 }
-// ---------- Was als Nächstes? ----------
-export function ziel(s) {
-  const K = KAMMER_IDS.map(id => kammerStatus(s, id)).filter(k => !k.fertig && !k.zu).sort((a, b) => a.preis - b.preis); const frei = Object.keys(s.teile).filter(id => s.an[TEILE[id].slot] !== id && !s.an[TEILE[id].slot]);
-  if (frei.length && Object.keys(s.an).length < plaetze(s)) return { art: 'anbauen', id: frei[0], text: `${TEILE[frei[0]].name} anbauen` };
-  for (const k in s.an) { const q = teilStatus(s, s.an[k]); if (q.end && q.frei) return { art: 'anbauen', id: s.an[k], text: `Endform: ${TEILE[s.an[k]].end.name}` }; }
-  if (frei.length && !s.kammern.mutation) { const k = kammerStatus(s, 'mutation'); return { art: 'kammer', id: 'mutation', preis: k.preis, frei: k.frei, text: 'Mutationskammer graben' }; }
-  const wunsch = !s.kammern.puppen && s.tag >= 1 && s.kammern.mutation ? K.find(k => k.id === 'puppen') : !s.kammern.schleuse && s.tag >= 3 ? K.find(k => k.id === 'schleuse') : null, k = wunsch || K[0]; return k ? { art: 'kammer', id: k.id, preis: k.preis, frei: k.frei, text: `${KAMMERN[k.id].name}${k.st ? ` Stufe ${k.st + 1}` : ' graben'}` } : null;
+export function ausbauen(s, i) {
+  const p = s.plaetze[i]; if (!p || !p.fertig || p.st >= KAMMERN[p.k].max) return false; if (!zahle(s, preis(s, p.k, p.st))) return false; p.st++; p.bau = 0; if (p.k === 'brut') while (p.brut.length < KAMMERN.brut.platz[p.st - 1]) p.brut.push({ c: p.brut[0]?.c || 'arb' }); if (p.k === 'pilz') while (p.beet.length < KAMMERN.pilz.platz[p.st - 1]) p.beet.push({ p: -1 }); return true;
 }
-export function fortschritt(s) { let a = 0, g = 0; const z = (v, m, w) => { a += v / m * w; g += w; }; z(s.boss.filter(b => b).length, 6, 30); z(Object.keys(s.teile).length, TEIL_IDS.length, 15); z(Object.values(s.teile).reduce((n, v) => n + Math.min(v, 3) - 1, 0), 30, 10); z(Object.keys(s.funde).length, 18, 20); z(KAMMER_IDS.reduce((n, k) => n + s.kammern[k], 0), KAMMER_IDS.reduce((n, k) => n + KAMMERN[k].preis.length, 0), 15); z(s.marken.reduce((n, v) => n + v, 0), 18, 10); return Math.floor(a / g * 100 + 1e-6); }
+export const bauzeit = p => [9, 26, 55, 100, 150][p.st - 1];
+export function koeniginFuettern(s) { const k = THRON.kosten[s.thron.st]; if (!k || !zahle(s, k)) return false; s.thron.st++; return true; }
+export const arbMax = (s, i) => i === 't' ? THRON.arb[s.thron.st] : KAMMERN[s.plaetze[i].k].arb[s.plaetze[i].st - 1];
+// ---------- Zucht ----------
+export const zucht = s => kammern(s, 'zucht')[0]?.st || 0;
+export const linieOffen = (s, id) => { const L = LINIEN[id]; if (L.von) return HALLE_IDS.some(h => HALLEN[h].volk === L.von && s.hallen[h].volk > 0); return zucht(s) >= L.zucht; };
+export function linieStatus(s, id) { const st = s.linien[id] || 0; if (st >= 3) return { st, fertig: 1 }; const p = LINIENPREIS[st], offen = linieOffen(s, id); return { st, preis: p, offen, zu: zucht(s) < Math.max(1, st + (st > 0 ? 1 : 0)) ? Math.max(1, st + 1) : 0, frei: offen && zucht(s) >= (st === 0 ? 1 : st + 1) && kann(s, p) }; }
+export function zuechte(s, id) { const q = linieStatus(s, id); if (q.fertig || !q.frei || !zahle(s, q.preis)) return false; s.linien[id] = q.st + 1; if (!q.st || !s.an[LINIEN[id].teil]) s.an[LINIEN[id].teil] = id; return true; }
+export function traege(s, id) { const t = LINIEN[id].teil; if (!s.linien[id]) return false; s.an[t] = s.an[t] === id ? null : id; return true; }
+export const staturMax = s => [0, 1, 3, 4, 5][zucht(s)];
+export function staturHoch(s) { if (s.statur >= staturMax(s) || !zahle(s, STATURPREIS[s.statur])) return false; s.statur++; return true; }
+// ---------- Stall ----------
+export const stallPlatz = s => { const p = kammern(s, 'stall')[0]; return p ? REKRUTPLATZ[p.st] : 0; };
+export const inHorde = s => s.tiere.filter(t => t.da === 'horde').length;
+export const rekrutKraft = (s, t) => REKRUTEN[t.k].kraft * (1 + 0.42 * (t.st - 1)) * (1 + (boni(s).tier || 0) / 100);
+export const rekrutHp = (s, t) => (TIERE[t.k].hp * (t.gr || 1) ** 2) * REKRUTEN[t.k].hp * (1 + 0.45 * (t.st - 1)) * (1 + (boni(s).tier || 0) / 100);
+export const sternKosten = t => { const b = Math.max(0.5, Math.sqrt(TIERE[t.k].hp / 900)), k = STERNPREIS(t.st - 1); return { f: Math.round(k.f * b), h: Math.round(k.h * b) }; };
+export function stern(s, t) { if (t.st >= 5 || !zahle(s, sternKosten(t))) return false; const v = t.hp / rekrutHp(s, t); t.st++; t.hp = rekrutHp(s, t) * Math.min(1, v + 0.3); return true; }
+
+// ---------- Außenposten ----------
+export const postenPreis = s => POSTENPREIS[Math.min(4, HALLE_IDS.filter(h => s.hallen[h].posten).length)];
+
+// ---------- Vorräte in der Abwesenheit ----------
+export function abwesend(s) {
+  const m = Math.min(480, (Date.now() - s.uhr) / 60000); if (m < 3) return null; const vor = { ...s.res }; const n = m * 60;
+  s.plaetze.forEach((p, i) => { if (!p?.fertig) return; if (p.k === 'weide' && p.arb) { const lau = p.vieh.reduce((a, v) => a + (TIERE[v.k].tau), 0); gib(s, 'h', Math.min(lau / 26, p.arb * 0.8) * n * 0.3); } if (p.k === 'pilz' && p.arb) { const w = Math.min(p.beet.length / 70, p.arb * 0.03) * n * 0.3, g = Math.min(w, s.res.g / 8); s.res.g -= g * 8; gib(s, 'f', g * 16); gib(s, 'h', g * 5); } });
+  for (const w of s.wund) w.t = 0; return { h: Math.floor(s.res.h - vor.h), f: Math.floor(s.res.f - vor.f), g: Math.floor(s.res.g - vor.g), min: m };
+}
+
+// ---------- Ziele: der rote Faden ----------
+const O = (h, p) => s => [HALLEN[h].m[0] + p[0], HALLEN[h].m[1] + p[1]];
+const reglerZiel = h => ({ text: s => s.hallen[h].regler ? KTEXT[h] : `${ERSATZTEILE[HALLEN[h].teil].name} zum ${HALLEN[h].reglerName} tragen`, tipp: KTIPP[h], da: s => s.hallen[h].regler, ort: s => s.hallen[h].teilOrt || O(h, HALLEN[h].lager)(s), lohn: { h: 60 * (1 + HALLE_IDS.indexOf(h)), b: 60 * (1 + HALLE_IDS.indexOf(h)) } });
+const KTEXT = { garten: 'Sicherung eingesetzt', tropen: 'Ventil geöffnet', moor: 'Pumpe abgedichtet', wueste: 'Uhrwerk repariert', kaelte: 'Riemen aufgelegt' }, KTIPP = { garten: 'Die Sicherung liegt im Revier der Gottesanbeterin. Sie jagt nur bei Tag. Nachts schläft sie.', tropen: 'Der Griff liegt vor der Höhle der Vogelspinne. Tagsüber schläft sie.', moor: 'Der Dichtungsring liegt neben der Kröte. Sie schläft am Tag.', wueste: 'Das Zahnrad bewacht der Kaiserskorpion. Er schläft in der Hitze.', kaelte: 'Der Keilriemen ist im Nest der Spitzmaus. Sie schläft von 11 bis 15 Uhr.' };
+export const ZIELE = [
+  { text: 'Futter heimtragen', tipp: 'Tippe auf einen Krümel. Die Horde geht hin und trägt ihn heim.', da: s => s.stat.getragen >= 14, zahl: s => [s.stat.getragen, 14], ort: 'quelle:h', lohn: { b: 12 } },
+  { text: 'Brutkammer graben', tipp: 'Wechsle in den Bau und tippe auf eine gestrichelte Stelle.', da: s => anzahl(s, 'brut') > 0, bau: 1, lohn: { h: 20 } },
+  { text: 'Baustoff sammeln', tipp: 'Kieshaufen und Harz sind Baustoff.', da: s => s.res.b >= 24 || anzahl(s, 'weide') > 0, zahl: s => [Math.floor(s.res.b), 24], ort: 'quelle:b', lohn: { h: 15 } },
+  { text: 'Blattlausweide anlegen', tipp: 'Neben einer Wurzel trinken Läuse gratis.', da: s => anzahl(s, 'weide') > 0, bau: 1, lohn: { h: 15 } },
+  { text: '3 Blattläuse einfangen', tipp: 'Tippe draußen auf eine Blattlaus. Eure Arbeiterinnen tragen sie heim.', da: s => vieh(s) >= 3, zahl: s => [vieh(s), 3], ort: 'vieh', lohn: { h: 20 } },
+  { text: '5-mal melken', tipp: 'Pralle Läuse im Bau antippen. Oder Melkerinnen zuteilen.', da: s => s.stat.gemolken >= 5, zahl: s => [s.stat.gemolken, 5], bau: 1, lohn: { f: 14 } },
+  { text: '3 Soldatinnen aufziehen', tipp: 'Tippe in der Brutkammer auf ein Ei, bis es rot markiert ist.', da: s => s.volk.sol >= 3, zahl: s => [s.volk.sol, 3], bau: 1, lohn: { b: 25 } },
+  { text: 'Speicher graben', tipp: 'Ohne Speicher ist bei 120 Schluss.', da: s => anzahl(s, 'speicher') > 0, bau: 1, lohn: { h: 30 } },
+  { text: 'Eine Raupe erlegen', tipp: 'Tippe auf eine Raupe. Rot am Boden heißt: gleich trifft es dort.', da: s => (s.kills.raupe || 0) >= 1, ort: 'tier:raupe', lohn: { h: 25, b: 20 } },
+  { text: 'Königin füttern', tipp: 'Sie wird größer, und der Staat darf wachsen.', da: s => s.thron.st >= 1, bau: 1, lohn: { b: 30 } },
+  { text: 'Stall graben', tipp: 'Tiere werden schwächer, wenn ihr sie bekämpft. Kurz vor Schluss könnt ihr sie aufnehmen.', da: s => anzahl(s, 'stall') > 0, bau: 1, lohn: { h: 40 } },
+  { text: 'Ein Tier aufnehmen', tipp: 'Kellerasseln sind ein guter Anfang. Erst zwicken, dann antippen.', da: s => s.tiere.length > 0, ort: 'tier:assel', lohn: { f: 40 } },
+  { text: 'Zuchtkammer graben', tipp: 'Dort verändert ihr, was eine Ameise ist.', da: s => anzahl(s, 'zucht') > 0, bau: 1, lohn: { h: 60, f: 40 } },
+  { text: 'Rote Waldameisen überfallen', tipp: 'Erst die Wachen, dann das Nest antippen und die Puppen heimtragen. Danach habt ihr Säure.', da: s => s.hallen.garten.volk > 0, ort: O('garten', HALLEN.garten.nest), lohn: { h: 80, f: 80 } },
+  { text: 'Königin auf Stufe 3', da: s => s.thron.st >= 3, zahl: s => [s.thron.st, 3], bau: 1, lohn: { b: 80 } },
+  { text: 'Fundkammer graben', tipp: 'Fundstücke der Großen helfen allen, sobald sie dort liegen.', da: s => anzahl(s, 'schatz') > 0, bau: 1, lohn: { h: 60 } },
+  { text: 'Ein Fundstück heimtragen', tipp: 'Fundstücke funkeln golden. Der Knopf liegt gleich um die Ecke.', da: s => Object.keys(s.funde).length > 0, ort: O('garten', FUNDE.knopf.p), lohn: { h: 60, b: 60 } },
+  { ...reglerZiel('garten') },
+  { text: 'Tropenhaus betreten', da: s => s.hallen.tropen.besucht, ort: O('garten', [0, 60]), lohn: { h: 80 } },
+  { text: 'Außenposten im Tropenhaus', tipp: 'Kurze Wege, sichere Vorräte und ein Tunnel nach Hause.', da: s => s.hallen.tropen.posten, ort: O('tropen', HALLEN.tropen.posten), lohn: { g: 80 } },
+  { text: 'Pilzgarten graben', tipp: 'Große Blätter liefern Grünschnitt. Der Pilz macht Eiweiß daraus.', da: s => anzahl(s, 'pilz') > 0, bau: 1, lohn: { g: 60 } },
+  { text: '6 Beete ernten', da: s => s.stat.geerntet >= 6, zahl: s => [s.stat.geerntet, 6], bau: 1, lohn: { h: 120 } },
+  { text: 'Blattschneiderinnen überfallen', da: s => s.hallen.tropen.volk > 0, ort: O('tropen', HALLEN.tropen.nest), lohn: { h: 160, f: 160 } },
+  { text: 'Volk auf 60 bringen', da: s => kopfzahl(s) >= 60, zahl: s => [kopfzahl(s), 60], bau: 1, lohn: { b: 200 } },
+  { ...reglerZiel('tropen') },
+  { text: 'Moorhaus betreten', da: s => s.hallen.moor.besucht, ort: O('garten', [-60, 0]), lohn: { h: 200 } },
+  { text: 'Außenposten im Moor', da: s => s.hallen.moor.posten, ort: O('moor', HALLEN.moor.posten), lohn: { h: 200 } },
+  { text: 'Feuerameisen überfallen', tipp: 'Danach könnt ihr Floßbeine züchten und über Wasser gehen.', da: s => s.hallen.moor.volk > 0, ort: O('moor', HALLEN.moor.nest), lohn: { h: 300, f: 300 } },
+  { ...reglerZiel('moor') },
+  { text: 'Wüstenhaus betreten', tipp: 'Zwischen 10 und 17 Uhr verbrennt ihr dort. Schatten hilft, die Nacht auch.', da: s => s.hallen.wueste.besucht, ort: O('garten', [60, 0]), lohn: { h: 300 } },
+  { text: 'Silberameisen überfallen', tipp: 'Ihr Silberhaar hält die Hitze ab.', da: s => s.hallen.wueste.volk > 0, ort: O('wueste', HALLEN.wueste.nest), lohn: { h: 500, f: 500 } },
+  { text: 'Volk auf 110 bringen', da: s => kopfzahl(s) >= 110, zahl: s => [kopfzahl(s), 110], bau: 1, lohn: { b: 600 } },
+  { ...reglerZiel('wueste') },
+  { text: 'Kältekammer betreten', tipp: 'Kälte macht langsam, dann tot. Warme Inseln liegen an Lampe, Rohr und Thermoskanne.', da: s => s.hallen.kaelte.besucht, ort: O('garten', [0, -60]), lohn: { h: 600 } },
+  { text: 'Winterameisen überfallen', tipp: 'Ihr Frostschutz ist Gold wert.', da: s => s.hallen.kaelte.volk > 0, ort: O('kaelte', HALLEN.kaelte.nest), lohn: { h: 900, f: 900 } },
+  { ...reglerZiel('kaelte') },
+  { text: 'Klimazentrale betreten', da: s => s.hallen.zentrale.besucht, ort: O('kaelte', [60, 0]), lohn: { h: 1000 } },
+  { text: 'Den Putzroboter kapern', tipp: 'Zwischen 8 Uhr und 4 Uhr steht er an der Ladestation. Bringt Dolche oder Säure mit.', da: s => s.hallen.zentrale.herr, ort: O('zentrale', HALLEN.zentrale.lager), lohn: { h: 2000, f: 2000 } },
+  { text: 'Hauptschalter umlegen', tipp: 'Dafür müssen alle mit anfassen.', da: s => s.hallen.zentrale.regler, ort: O('zentrale', HALLEN.zentrale.regler), lohn: {} },
+];
+export const vieh = s => s.plaetze.reduce((a, p) => a + (p?.vieh?.length || 0), 0);
+export const zielJetzt = s => ZIELE[s.ziel] || null;
+export function fortschritt(s) { let a = 0; for (const h of HALLE_IDS) { const q = s.hallen[h]; a += (q.regler ? 7 : 0) + (q.herr ? 3 : 0) + (q.volk > 0 ? 2.5 : 0) + (h === 'garten' || q.posten ? 1 : 0); } a += Object.keys(s.funde).length / FUND_IDS.length * 8 + s.thron.st / 8 * 5 + LINIE_IDS.reduce((x, l) => x + (s.linien[l] || 0), 0) / (LINIE_IDS.length * 3) * 6; return Math.min(100, Math.round(a / 100 * 100)); }

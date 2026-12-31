@@ -17,9 +17,12 @@ Geschnitten und geschichtet aus gemeinfreien Aufnahmen (CC0 1.0), bezogen über 
   - https://freesound.org/s/375715/ von Samulis
   - https://freesound.org/s/378334/ von Kingcornz
 
-## Musik (`ton/garten*.mp3`, `nacht*.mp3`, `tief*.mp3`, `mondflut*.mp3`, `schlot*.mp3`, `stube.mp3`)
+## Musik
 
-Eigens für das Spiel geschrieben und gerechnet. Instrumente (CC0 1.0): VSCO 2 Community Edition und VCSL von Sam Gossner / Versilian Studios (https://github.com/sgossner), Sonic-Pi-Samples (https://sonic-pi.net), Marimba, Kalimba, Zupfsaiten und Flächen aus eigener Synthese.
+Eigens für die beiden Spiele geschrieben und gerechnet.
+
+- `garten*`, `nacht*`, `schlot*`, `stube`: aus Teil 1. Instrumente (CC0 1.0): VSCO 2 Community Edition und VCSL von Sam Gossner / Versilian Studios (https://github.com/sgossner), Sonic-Pi-Samples (https://sonic-pi.net), Marimba, Kalimba, Zupfsaiten und Flächen aus eigener Synthese.
+- `tropen*`, `wueste*`, `eis*`: neu für Teil 2, ganz aus eigener Synthese.
 
 ## Schriften
 

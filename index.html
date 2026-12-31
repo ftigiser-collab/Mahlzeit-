@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="de" data-v="v31">
+<html lang="de" data-v="2-v1">
 <head>
 <meta charset="utf-8">
-<title>Gewimmel</title>
-<meta name="claude:search" content="Gewimmel ist ein Ameisenspiel fürs Handy: Du führst eine mutierte Ameise mit dem Daumen, dein Schwarm kämpft und trägt Beute von allein heim. Besiegte Tiere hinterlassen Organe, die du dir anbauen kannst. Dazu ein Ameisenbau mit Kammern, die auch offline produzieren, und zwei Welten: Garten und Tiefsee.">
+<title>Gewimmel 2</title>
+<meta name="claude:search" content="Gewimmel 2 ist ein Ameisenspiel fürs Handy: eine Kolonie in einem verlassenen Klimahaus mit sechs Hallen. Du schickst die Horde per Tipp los, baust und bewirtschaftest den Bau (Blattläuse melken, Pilze ziehen, Eier bestimmen), züchtest Ameisenlinien, nimmst andere Tiere auf und bringst eine Wärmepumpe wieder in Gang.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#241610">
-<link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gewimmel">
-<link rel="stylesheet" href="schrift.css"><link rel="stylesheet" href="stil.css?v31">
+<link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gewimmel 2">
+<link rel="stylesheet" href="schrift.css"><link rel="stylesheet" href="stil.css?v1">
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="feld" hidden></div>
 <div id="ui"></div>
 <div id="blende"></div>
-<div id="laden"><b>Gewimmel</b><span>Der Bau wird gelüftet</span></div>
-<script type="module" src="js/haupt.js?v31"></script>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>{const n=navigator.serviceWorker,alt=n.controller;n.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});n.addEventListener("controllerchange",()=>{if(!alt)return;fetch("sw.js",{cache:"no-store"}).then(r=>r.text()).then(t=>{if(!t.includes("gewimmel-")||t.includes("gewimmel-"+document.documentElement.dataset.v+String.fromCharCode(39)))return;const f=()=>window.MZ&&MZ.zustand==="bau"&&!document.querySelector(".karten,.zeitung,.schatten,.blatt")?location.reload():setTimeout(f,1500);f()}).catch(()=>{})})})</script>
+<div id="laden"><b>Gewimmel 2</b><span>Das Klimahaus wird gelüftet</span></div>
+<script type="module" src="js/haupt.js?v1"></script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>{const n=navigator.serviceWorker,alt=n.controller;n.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});n.addEventListener("controllerchange",()=>{if(!alt)return;fetch("sw.js",{cache:"no-store"}).then(r=>r.text()).then(t=>{if(!t.includes("gewimmel-")||t.includes("gewimmel-"+document.documentElement.dataset.v+String.fromCharCode(39)))return;const f=()=>document.hidden&&window.G2?(G2.sichern(),location.reload()):setTimeout(f,1500);f()}).catch(()=>{})})})</script>
 </body>
 </html>

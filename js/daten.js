@@ -130,6 +130,7 @@ export const REVIERE = [
   { id: 'raucher', welt: 'see', name: 'Die Schwarzen Raucher', unter: 'Kein Licht, aber Hitze', boss: 'krake', bossA: 0, bossD: 46, marken: [260, 520, 880], lohn: [90, 180, 320],
     essen: [['matte', 18, 6, 50], ['roehre', 9, 13, 50], ['knochen', 3, 20, 50]], tiere: [['laternfisch', 6, 10, 46], ['yeti', 5, 14, 46], ['viper', 4, 17, 46], ['assel', 2, 14, 40], ['vampir', 3, 18, 44], ['seespinne', 2, 24, 44]] },
 ];
+export const FASSUNG = '3.1';
 export const RADIUS = 53, ZEIT = 150;
 export const WEHRHAFT = k => !TIERE[k].zahm;
 export const REVID = Object.fromEntries(REVIERE.map((r, i) => [r.id, i]));

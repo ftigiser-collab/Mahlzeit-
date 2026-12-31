@@ -29,4 +29,4 @@ Ein Ameisenstaat unter einem Haus am Meer. Du führst eine mutierte Ameise mit d
 
 Kein Bauschritt. Lokal starten: `python3 -m http.server`.
 
-`node test/kampagne.mjs 0,0.4,0.8 v` spielt die Kampagne mit Testspielern durch. Nach jeder Änderung `VERSION` in `sw.js` hochzählen.
+`node test/kampagne.mjs 0,0.4,0.8 v` spielt die Kampagne mit Testspielern durch. Die Fassung steht in `sw.js` und als `?v…` in den Adressen der Skripte; beide müssen bei jeder Änderung gemeinsam hochgezählt werden.

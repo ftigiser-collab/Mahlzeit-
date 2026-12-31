@@ -1,7 +1,7 @@
 // GEWIMMEL – das Feld im Bild: Kamera, Figuren, Bodenzeichen, Teilchen
-import { form, figur, schwarm, T, V, L, KOPF, SCHATTEN } from './formen.js';
-import { volkFigur, heldinFigur, tierFigur, tierForm, lastForm, lastFigur, teilFigur, gastFigur, riesenFigur, rotorFigur } from './tiere.js'; import { Optik } from './optik.js';
-import { baueWelt, setzeLicht, LICHT } from './welt.js'; import { TIERE, LASTEN, TEILE, RADIUS, MUTANTEN, EINHEIT_IDS } from './daten.js';
+import { form, figur, schwarm, T, V, L, KOPF, SCHATTEN } from './formen.js?v31';
+import { volkFigur, heldinFigur, tierFigur, tierForm, lastForm, lastFigur, teilFigur, gastFigur, riesenFigur, rotorFigur } from './tiere.js?v31'; import { Optik } from './optik.js?v31';
+import { baueWelt, setzeLicht, LICHT } from './welt.js?v31'; import { TIERE, LASTEN, TEILE, RADIUS, MUTANTEN, EINHEIT_IDS } from './daten.js?v31';
 const H = Math.hypot, PI2 = Math.PI * 2, F = c => new T.Color(c), cl = (v, a, b) => v < a ? a : v > b ? b : v, R = Math.random;
 // ---------- Zeichen auf dem Boden ----------
 class Zeichen {

@@ -1,7 +1,7 @@
 // GEWIMMEL – der Bau: Querschnitt wie in einer Ameisenfarm, dazu die Mutationskammer und kleine Bilder für die Oberfläche
-import { form, figur, stoff, schwarm, T, V, L, KOPF } from './formen.js';
-import { ameiseForm, heldinFigur, lastFigur, teilFigur, tierFigur, lastForm } from './tiere.js';
-import { FUNDE, KAMMER_IDS, FREI_AB, EINHEITEN } from './daten.js'; import { zufall } from './sim.js';
+import { form, figur, stoff, schwarm, T, V, L, KOPF } from './formen.js?v31';
+import { ameiseForm, heldinFigur, lastFigur, teilFigur, tierFigur, lastForm } from './tiere.js?v31';
+import { FUNDE, KAMMER_IDS, FREI_AB, EINHEITEN } from './daten.js?v31'; import { zufall } from './sim.js?v31';
 const PI = Math.PI, F = c => new T.Color(c), R = Math.random, cl = (v, a, b) => v < a ? a : v > b ? b : v;
 // Mitte x,y und Halbachsen
 export const ORT = { lager: [-2.75, -3.0, 1.75, 1.02], kaste: [2.75, -3.4, 1.75, 1.02], brut: [-2.05, -6.9, 2.35, 1.4], pilz: [2.95, -7.4, 1.65, 1.2], schatz: [-2.8, -11.1, 1.75, 1.15], mutation: [2.0, -11.6, 2.3, 1.45], schleuse: [-1.75, -15.8, 2.45, 1.25], puppen: [3.05, -14.5, 1.7, 1.05], leucht: [1.9, -19.4, 2.3, 1.2] };

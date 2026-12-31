@@ -1,5 +1,5 @@
 // GEWIMMEL – Kamera-Nachbearbeitung: Leuchten, Makro-Unschärfe an den Rändern, Lichtbahnen, Farbstimmung
-import { T, KOPF } from './formen.js';
+import { T, KOPF } from './formen.js?v31';
 const VS = `${KOPF} varying vec2 u; void main(){ u=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`;
 const mat = (fs, un) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: `${KOPF} varying vec2 u; ${fs}`, uniforms: un, depthTest: false, depthWrite: false });
 export class Optik {

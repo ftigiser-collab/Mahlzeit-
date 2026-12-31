@@ -1,6 +1,6 @@
 // GEWIMMEL – sechs Reviere: Boden, Pflanzen, Hindernisse, Licht
-import { form, stoff, schattenStoff, T, V, L, KOPF, STUECK } from './formen.js';
-import { zufall } from './sim.js'; import { RADIUS } from './daten.js';
+import { form, stoff, schattenStoff, T, V, L, KOPF, STUECK } from './formen.js?v31';
+import { zufall } from './sim.js?v31'; import { RADIUS } from './daten.js?v31';
 const PI = Math.PI, H = Math.hypot, F = c => new T.Color(c);
 export const LICHT = {
   beet: { so: [0.42, 0.78, 0.36], sf: '#fff0cc', s: 1.15, hi: '#a8c4d8', h: 0.62, bo: '#5a4a28', b: 0.55, ne: '#7d8a48', nd: [42, 78], du: 0, ka: 0, la: 0.42, sch: 0.44, boden: ['#5c4327', '#7a5c36', '#3c2c1a', '#5f6e2c'], art: 'erde', glanz: 0.12 },

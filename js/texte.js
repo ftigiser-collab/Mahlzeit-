@@ -38,6 +38,7 @@ export const SCHLUSS = [
 ];
 // Einmalige Hinweise im Spiel
 export const TIPP = {
+  zahlen: 'Tippe oben auf einen Vorrat oder die Ameisenzahl: Da steht, was hereinkommt, was weggeht und wer dabei ist.',
   notbrut: 'Es sind zu wenige. Die Königin zieht die Ersten selbst groß, ganz ohne Honigtau.',
   start: 'Tippe auf den Boden: Die Horde läuft hin. Tippe auf einen Krümel: Sie trägt ihn heim.',
   ziehen: 'Wischen verschiebt den Blick, zwei Finger zoomen. Die Horde macht derweil weiter.',

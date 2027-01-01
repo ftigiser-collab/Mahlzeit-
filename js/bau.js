@@ -1,8 +1,8 @@
 // GEWIMMEL 2 – der Bau im Bild: Querschnitt, Kammern mit allem, was darin lebt, Zuchtbühne, kleine Bilder
-import { form, figur, stoff, schwarm, T, V, L, KOPF } from './formen.js?v1';
-import { ameiseForm, linienVon, tierFigur, tierForm, lastForm, lastFigur, MODR, antGr } from './tiere.js?v1';
-import { PLAETZE, THRONPLATZ, KAMMERN, TIERE, KASTEN, KASTE_IDS, FUNDE, STATURGR } from './daten.js?v1';
-import { zufall } from './karte.js?v1'; import { schacht, wegZu } from './bauregeln.js?v1'; import * as St from './stand.js?v1'; import { quellForm } from './hallen.js?v1';
+import { form, figur, stoff, schwarm, T, V, L, KOPF } from './formen.js?v2';
+import { ameiseForm, linienVon, tierFigur, tierForm, lastForm, lastFigur, MODR, antGr } from './tiere.js?v2';
+import { PLAETZE, THRONPLATZ, KAMMERN, TIERE, KASTEN, KASTE_IDS, FUNDE, STATURGR } from './daten.js?v2';
+import { zufall } from './karte.js?v2'; import { schacht, wegZu } from './bauregeln.js?v2'; import * as St from './stand.js?v2'; import { quellForm } from './hallen.js?v2';
 const PI = Math.PI, PI2 = PI * 2, F = c => new T.Color(c), R = Math.random, cl = (v, a, b) => v < a ? a : v > b ? b : v, H = Math.hypot, sin = Math.sin, cos = Math.cos;
 const NK = 13, NG = 22, TIEF = -28.4; const PL = i => i === 't' ? THRONPLATZ : PLAETZE[i];
 const WV = `${KOPF} varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;

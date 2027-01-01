@@ -7,7 +7,7 @@ const laut = v => v === true ? 1 : v === false || v == null ? 0 : v;
 
 export class Ton {
   constructor(st) { this.st = st; this.zuletzt = {}; this.stimmen = 0; this.puffer = {}; this.musik = {}; this.k = 0; this.b = 0; this.streuT = 6; this.herzT = 0; this.schleifen = {};
-    try { this.roh = fetch('ton/klaenge.mp3?v1').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => null); this.plan = fetch('ton/klaenge.json?v1').then(r => r.json()).catch(() => null); } catch (e) { this.roh = this.plan = Promise.resolve(null); } }
+    try { this.roh = fetch('ton/klaenge.mp3?v2').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => null); this.plan = fetch('ton/klaenge.json?v2').then(r => r.json()).catch(() => null); } catch (e) { this.roh = this.plan = Promise.resolve(null); } }
   start() {
     if (this.x) { if (this.x.state !== 'running') this.x.resume?.().catch(() => {}); return; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { this.x = new A({ latencyHint: 'interactive' }); } catch (e) { return; }

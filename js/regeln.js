@@ -1,8 +1,8 @@
 // GEWIMMEL 2 – die Welt draußen: Horde, Gegner, Lasten, Tageslauf. Läuft ohne Grafik, auch in Node.
-import { HALLEN, HALLE_IDS, TUEREN, TIERE, KASTEN, KASTE_IDS, BESATZ, QUELLEN, NACHWUCHS, VOELKER, FUNDE, ERSATZTEILE, REKRUTEN, WUCHS, STUNDE, STATURGR, KREISLAUF, HALB } from './daten.js?v1';
-import { baueKarte, Raster, halleBei, welt, zufall, N, ZE, RAND, feldI, OASE, INSELN } from './karte.js?v1';
-import { BauRegeln } from './bauregeln.js?v1';
-import * as St from './stand.js?v1';
+import { HALLEN, HALLE_IDS, TUEREN, TIERE, KASTEN, KASTE_IDS, BESATZ, QUELLEN, NACHWUCHS, VOELKER, FUNDE, ERSATZTEILE, REKRUTEN, WUCHS, STUNDE, STATURGR, KREISLAUF, HALB } from './daten.js?v2';
+import { baueKarte, Raster, halleBei, welt, zufall, N, ZE, RAND, feldI, OASE, INSELN } from './karte.js?v2';
+import { BauRegeln } from './bauregeln.js?v2';
+import * as St from './stand.js?v2';
 const H = Math.hypot, R = Math.random, PI2 = Math.PI * 2, PI = Math.PI, cl = (v, a, b) => v < a ? a : v > b ? b : v;
 const wdiff = (a, b) => { let d = (a - b) % PI2; if (d > PI) d -= PI2; if (d < -PI) d += PI2; return d; };
 const dreh = (a, b, m) => a + cl(wdiff(b, a), -m, m);
@@ -81,6 +81,8 @@ export class Welt {
   rasen() { const k = St.kammern(this.s, 'duft')[0]; if (!k || this.duft.raserei > 0) return false; this.duft.raserei = k.st > 2 ? 30 : 45; this.raserei = 8; this.ev.push({ t: 'raserei', x: this.ho.x, z: this.ho.z }); return true; }
   legeKoeder(x, z) { const k = St.kammern(this.s, 'duft')[0]; if (!k || k.st < 2 || this.duft.koeder > 0) return false; this.duft.koeder = k.st > 2 ? 40 : 60; this.koeder = { x, z, t: 14 }; for (const T of this.t) if (T.D.att && !T.D.zahm && !T.D.pflanze && T.v > 0 && H(T.x - x, T.z - z) < 46 && T.st !== 'schlaf') { T.st = 'koeder'; T.t = 14; } this.ev.push({ t: 'koeder', x, z }); return true; }
   // ---------- Bau und Horde ----------
+  // Alle zurück zum Bau: zu Fuß, oder durch den Tunnel, wenn ein Außenposten näher liegt
+  heim() { const o = this.ho; if (H(o.x, o.z) < 9 && !this.a.some(a => 'fkhe'.includes(a.st) && H(a.x, a.z) > 24)) return 'da'; if (this.depot(o.x, o.z).id !== 'nest') return this.tunnel('nest') ? 'tunnel' : null; return this.befehl('alle', 'geh', 0, 4) ? 'fuss' : null; }
   depot(x, z) { let b = this.depots[0], bd = 1e9; const i = this.ra.naechst(x, z, 4); for (const d of this.depots) { const e = i < 0 ? 1e9 : d.F.D[i]; if (e < bd) { bd = e; b = d; } } return b; }
   schlupf(c, still) { const a = this.neueAmeise(c, (R() - 0.5) * 1.4, (R() - 0.5) * 1.4); a.neu = 1; if (!still) this.ev.push({ t: 'raus', x: a.x, z: a.z, c }); this.nT = 0; }
   unterwegs(i) { let n = 0; for (const a of this.a) if (a.st === 'r' && a.zi === i) n++; return n; }
@@ -88,7 +90,7 @@ export class Welt {
   rekrutRaus(t) { if (t.da === 'horde' || t.krank) return false; const S = St.kammern(this.s, 'stall')[0]; if (!S || St.inHorde(this.s) >= Math.max(1, Math.ceil(REKL[S.st]))) return false; t.da = 'horde'; this.neuerRekrut(t, 0, 2); this.nT = 0; return true; }
   rekrutHeim(t) { const g = this.g.find(g => g.rek === t); if (g) g.st = 'w'; }
   tunnel(nach) { const von = this.depot(this.ho.x, this.ho.z), zu = this.depots.find(d => d.id === nach); if (!zu || von === zu) return false; const F = von.F; for (const g of GRUPPEN) this.bef[g] = { art: 'tunnel', x: von.x, z: von.z, F, nach: zu, t: 0 }; for (const a of this.a) if (!'xgwr'.includes(a.st)) { a.st = 'f'; a.zi = null; a.y = 0; } this.ev.push({ t: 'befehl', art: 'tunnel', x: von.x, z: von.z }); return true; }
-  baueposten(h) { const s = this.s; if (s.hallen[h].posten || !St.zahle(s, St.postenPreis(s))) return false; s.hallen[h].posten = 1; this.raster(); const [x, z] = welt(h, HALLEN[h].posten); this.ev.push({ t: 'posten', h, x, z }); return true; }
+  baueposten(h) { const s = this.s; if (s.hallen[h].posten || !St.zahle(s, St.postenPreis(s), 'posten')) return false; s.hallen[h].posten = 1; this.raster(); const [x, z] = welt(h, HALLEN[h].posten); this.ev.push({ t: 'posten', h, x, z }); return true; }
   neuesJahr() { const s = this.s; s.jahr++; for (const h of HALLE_IDS) { if (h !== 'zentrale') { s.hallen[h].herr = 0; s.hallen[h].herrHp = 1; } s.hallen[h].volkTag = -999; } s.tot = {}; this.t = []; for (const p of this.plaetze) this.setzeTier(p); for (const h of HALLE_IDS) this.fuelleNest(h); this.ev.push({ t: 'jahr' }); }
 
   // ================= Takt =================
@@ -135,7 +137,7 @@ export class Welt {
     if (a.g === 'kampf' || B.art === 'angriff') { a.sT = (a.sT ?? R() * 0.3) - dt; if (a.sT <= 0) { a.sT = 0.25 + R() * 0.15; const z = this.ziel(a, B); if (z) { a.zi = z; a.st = 'k'; return; } } } else { a.sT = (a.sT ?? R() * 0.3) - dt; if (a.sT <= 0) { a.sT = 0.35 + R() * 0.2; const z = this.ziel(a, B, 3.2); if (z) { a.zi = z; a.st = 'k'; return; } } }
     if (a.tr) { a.st = 'e'; a.ep = 2; return; }
     if (a.g === 'arb' || B.art === 'trag') { if (B.art === 'ernte' || B.art === 'laus' || B.art === 'puppen') { if (this.erntePlan(a, B)) return; } if ((B.art === 'trag' || B.art === 'fang') && B.ziel && !B.ziel.weg) { const l = B.ziel.D ? this.fangLast(B.ziel) : B.ziel; if (l && l.sum0 < l.need * 2.2 + 1) { l.sum0 = (l.sum0 || 0) + a.D.trag; a.st = 'l'; a.zi = l; a.sl = l.n++ * 2.39996; a.fest = false; return; } } }
-    if (B.art === 'tunnel') { const e = this.nach(a, B.F, B.x, B.z, v * 1.1, dt, 1.2); if (e < 2.2) { a.st = 't'; this.unter.push({ a, t: 0.8 + H(B.nach.x - B.x, B.nach.z - B.z) / 34 + R() * 0.8, d: B.nach }); } return; }
+    if (B.art === 'tunnel') { if (H(a.x - B.nach.x, a.z - B.nach.z) < H(a.x - B.x, a.z - B.z)) { this.nach(a, B.nach.F, B.nach.x, B.nach.z + 3, v, dt, 3); return; } const e = this.nach(a, B.F, B.x, B.z, v * 1.1, dt, 1.2); if (e < 2.2) { a.st = 't'; this.unter.push({ a, t: 0.8 + H(B.nach.x - B.x, B.nach.z - B.z) / 34 + R() * 0.8, d: B.nach }); } return; }
     const n = a.n, dicht = 0.78, r = dicht * Math.sqrt(n + 0.6) * (this.ho.n > 60 ? 0.94 : 1), w = n * 2.39996, tx = B.x + Math.sin(w) * r, tz = B.z + Math.cos(w) * r, d = H(tx - a.x, tz - a.z); if (d < 1.2 && !a.hier) { a.hier = 1; } if (d > 3) a.hier = 0; this.nach(a, B.F, tx, tz, v * (d > 14 ? 1.06 : 1), dt, 0.45); if (d < 1 && R() < dt * 0.15) a.yaw += (R() - 0.5) * 2;
     if (this.wHonig && a.hp < a.max) a.hp = Math.min(a.max, a.hp + a.max * 0.012 * dt); a.dT = (a.dT ?? R()) - dt; if (a.dT <= 0) { a.dT = 1; for (const D of this.depots) if (Math.abs(D.x - a.x) < 11 && Math.abs(D.z - a.z) < 11) a.hp = Math.min(a.max, a.hp + a.max * 0.09); }
   }
@@ -167,7 +169,7 @@ export class Welt {
     if (Z.V) { const d = this.nach(a, B.F, Z.x, Z.z, v, dt, 1.4); if (d < 2.2) { a.tr = { puppe: Z.h }; a.ep = 2; } return; }
     if (B.art !== 'ernte') { a.st = 'f'; a.zi = null; return; } const tx = Z.x + Math.sin(a.sl) * (Z.r + 0.3), tz = Z.z + Math.cos(a.sl) * (Z.r + 0.3), d = a.ep === 1 ? 0 : this.nach(a, B.F, tx, tz, v, dt, 0.4); if (a.ep === 0 && d < 1) { a.ep = 1; a.t = Z.D.pflanze ? (this.wSaege ? 0.8 : 1.6) : 0.9; } if (a.ep === 1) { this.bewege(a, 0, 0, dt); a.yaw = dreh(a.yaw, Math.atan2(Z.x - a.x, Z.z - a.z), dt * 8); a.lauf = 0.15; a.t -= dt; if (a.t <= 0) { const b = this.bn ||= {}; const f = (1 + ((St.boni(this.s).sammeln || 0) + this.wHonig) / 100) * (Z.D.res === 'g' && this.wSaege ? 2 : 1), n = Math.min(Z.rest, Z.D.je * a.D.trag * f); if (n <= 0.01) { a.st = 'f'; a.zi = null; return; } Z.rest -= n; a.tr = { res: Z.D.res, n, k: Z.k }; a.ep = 2; this.ev.push({ t: 'pfluck', x: Z.x, z: Z.z, res: Z.D.res }); if (Z.rest <= 0.5) { Z.rest = 0; if (Z.kad) Z.weg = 1; } } }
   }
-  abliefern(a, D) { const s = this.s, t = a.tr; if (!t) return; s.stat.getragen++; if (t.res) { const n = St.gib(s, t.res, t.n); this.ev.push({ t: 'abgabe', x: D.x, z: D.z, res: t.res, n }); } else if (t.laus) { if (this.bau.neueLaus(t.laus)) this.ev.push({ t: 'abgabe', x: D.x, z: D.z, laus: t.laus }); } else if (t.puppe) this.puppeDa(t.puppe, D); }
+  abliefern(a, D) { const s = this.s, t = a.tr; if (!t) return; s.stat.getragen++; if (t.res) { const n = St.gib(s, t.res, t.n, t.k === 'kadaver' ? 'jagd' : 'sammeln'); this.ev.push({ t: 'abgabe', x: D.x, z: D.z, res: t.res, n }); } else if (t.laus) { if (this.bau.neueLaus(t.laus)) this.ev.push({ t: 'abgabe', x: D.x, z: D.z, laus: t.laus }); } else if (t.puppe) this.puppeDa(t.puppe, D); }
   puppeDa(h, D) { const n = this.nester[h], q = this.s.hallen[h]; n.geholt++; const c = R() < 0.5 && St.kopfzahl(this.s) < St.volkMax(this.s) + 6 ? 'sol' : 'arb'; this.s.volk[c]++; this.schlupf(c); this.ev.push({ t: 'abgabe', x: D.x, z: D.z, puppe: 1, n: n.geholt, von: n.V.puppen }); if (n.geholt >= n.V.puppen && n.st !== 'leer') { n.st = 'leer'; q.volk = (q.volk || 0) + 1; q.volkTag = this.s.zeit; if (n.vk === 'pharao') this.s.linien.vielkoenigin = 1; this.ev.push({ t: 'volk', h, erst: q.volk === 1 }); } }
   trampel(a, dt) { const i = feldI(a.x, a.z); if (i >= 0) this.spur[i] = Math.min(1, this.spur[i] + dt * 0.11); }
   // ---------- Lasten ----------
@@ -182,7 +184,7 @@ export class Welt {
     const s = this.s; l.weg = 1; for (const a of this.a) if (a.zi === l) { a.st = 'f'; a.zi = null; } for (const g of GRUPPEN) if (this.bef[g].ziel === l || this.bef[g].folg === l || (l.T && (this.bef[g].ziel === l.T || this.bef[g].folg === l.T))) { const F = this.ra.weg(D.x, D.z + 3); this.bef[g] = { art: 'geh', x: D.x, z: D.z + 3, F }; }
     if (l.art === 'fund') { s.funde[l.k] = 1; this.ev.push({ t: 'fund', k: l.k, x: D.x, z: D.z }); for (const a of this.a) { const m = St.hpMax(s, a.c); a.hp *= m / a.max; a.max = m; } }
     if (l.art === 'teil') { s.hallen[l.h].teil = 2; delete s.hallen[l.h].teilOrt; this.schalte(l.h); }
-    if (l.art === 'tier') { const T = l.T; T.weg = 1; s.tot[T.p?.sl] = s.zeit + 40; const t = { id: s.naechste++, k: T.k, st: 1, gr: T.gr, hp: 0, da: 'stall', krank: 1 }; t.hp = St.rekrutHp(s, t) * 0.3; if (s.tiere.length < St.stallPlatz(s)) { s.tiere.push(t); this.ev.push({ t: 'rekrut', tier: t, x: D.x, z: D.z }); } else { St.gib(s, 'f', T.D.f * T.gr ** 2.3); this.ev.push({ t: 'abgabe', x: D.x, z: D.z, res: 'f', n: T.D.f }); } }
+    if (l.art === 'tier') { const T = l.T; T.weg = 1; s.tot[T.p?.sl] = s.zeit + 40; const t = { id: s.naechste++, k: T.k, st: 1, gr: T.gr, hp: 0, da: 'stall', krank: 1 }; t.hp = St.rekrutHp(s, t) * 0.3; if (s.tiere.length < St.stallPlatz(s)) { s.tiere.push(t); this.ev.push({ t: 'rekrut', tier: t, x: D.x, z: D.z }); } else { St.gib(s, 'f', T.D.f * T.gr ** 2.3, 'jagd'); this.ev.push({ t: 'abgabe', x: D.x, z: D.z, res: 'f', n: T.D.f }); } }
   }
   schalte(h) { const s = this.s; if (s.hallen[h].regler) return; s.hallen[h].regler = 1; this.raster(); const [x, z] = welt(h, HALLEN[h].regler); this.ev.push({ t: 'regler', h, x, z }); }
   // ---------- Schaden ----------

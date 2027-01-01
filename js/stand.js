@@ -1,5 +1,5 @@
 // GEWIMMEL 2 – Spielstand, Preise, Lager, Ziele
-import { HALLE_IDS, HALLEN, KAMMERN, THRON, GRUNDLAGER, PLAETZE, PLATZAB, FUNDE, FUND_IDS, KASTEN, KASTE_IDS, ROH, LINIEN, LINIE_IDS, LINIENPREIS, STATUR, STATURPREIS, VOELKER, REKRUTEN, REKRUTPLATZ, STERNPREIS, POSTENPREIS, TIERE, ERSATZTEILE, STUNDE } from './daten.js?v1';
+import { HALLE_IDS, HALLEN, KAMMERN, THRON, GRUNDLAGER, PLAETZE, PLATZAB, FUNDE, FUND_IDS, KASTEN, KASTE_IDS, ROH, LINIEN, LINIE_IDS, LINIENPREIS, STATUR, STATURPREIS, VOELKER, REKRUTEN, REKRUTPLATZ, STERNPREIS, POSTENPREIS, TIERE, ERSATZTEILE, STUNDE } from './daten.js?v2';
 export const KEY = 'gewimmel2-stand';
 export const leer = () => ({
   v: 2, neustart: 0, uhr: Date.now(), gespielt: 0, zeit: 8, jahr: 1, intro: 0, fertig: 0, res: { h: 26, f: 6, g: 0, b: 0 }, volk: { arb: 12, sol: 0, sae: 0, maj: 0 }, wund: [],
@@ -22,8 +22,15 @@ export const kopfzahl = s => KASTE_IDS.reduce((a, c) => a + s.volk[c] * KASTEN[c
 export const eierplatz = s => s.plaetze.reduce((a, p) => a + (p?.brut ? p.brut.reduce((b, e) => b + (e && e.p !== undefined ? KASTEN[e.c].platz : 0), 0) : 0), 0);
 export const volkMax = s => THRON.cap[s.thron.st] + (boni(s).volk || 0) + (s.linien.vielkoenigin ? 40 : 0) + (s.jahr - 1) * 10;
 export const kann = (s, k) => Object.entries(k).every(([r, n]) => s.res[r] >= n);
-export const zahle = (s, k) => { if (!kann(s, k)) return false; for (const r in k) s.res[r] -= k[r]; return true; };
-export const gib = (s, r, n) => { const m = lager(s), v = s.res[r]; s.res[r] = Math.min(Math.max(m, v), v + n); return s.res[r] - v; };
+// Kassenbuch: welcher Rohstoff ging in den letzten acht Minuten (ein Spieltag) woher und wohin. Ein Fach je Minute.
+export const buche = (s, r, n, grund) => {
+  if (!n || !grund) return; const B = s.buch ||= { t: -1, m: [] }, t = Math.floor(s.gespielt / 60);
+  if (t !== B.t) { for (let i = B.t < 0 ? 1 : Math.min(8, Math.max(1, t - B.t)); i > 0; i--) B.m.push({}); B.m = B.m.slice(-8); B.t = t; }
+  const q = B.m[B.m.length - 1][r] ||= {}; q[grund] = (q[grund] || 0) + n;
+};
+export const kasse = (s, r) => { const a = { min: s.buch?.m.length || 0, rein: [], raus: [], plus: 0, minus: 0, voll: 0 }, z = {}; for (const m of s.buch?.m || []) for (const g in m[r] || {}) z[g] = (z[g] || 0) + m[r][g]; for (const g in z) { if (g === 'voll') a.voll = z[g]; else if (z[g] > 0) { a.rein.push([g, z[g]]); a.plus += z[g]; } else { a.raus.push([g, -z[g]]); a.minus -= z[g]; } } a.rein.sort((x, y) => y[1] - x[1]); a.raus.sort((x, y) => y[1] - x[1]); return a; };
+export const zahle = (s, k, grund) => { if (!kann(s, k)) return false; for (const r in k) { s.res[r] -= k[r]; buche(s, r, -k[r], grund); } return true; };
+export const gib = (s, r, n, grund) => { const m = lager(s), v = s.res[r]; s.res[r] = Math.min(Math.max(m, v), v + n); const da = s.res[r] - v; buche(s, r, da, grund); if (grund && n - da > 0.01) buche(s, r, n - da, 'voll'); return da; };
 export const linie = (s, teil) => { const l = s.an[teil]; return l && s.linien[l] ? { id: l, st: s.linien[l], w: LINIEN[l].w[s.linien[l] - 1] } : null; };
 export const wert = (s, id) => { const L = LINIEN[id], a = s.an[L.teil]; return a === id && s.linien[id] ? L.w[s.linien[id] - 1] : 0; };
 export const hatKaste = (s, c) => c === 'arb' || c === 'sol' ? true : c === 'sae' ? !!s.linien.saeure : kammern(s, 'brut').some(p => p.st >= KASTEN.maj.brut);
@@ -38,29 +45,29 @@ export const anzahl = (s, k) => s.plaetze.filter(p => p?.k === k).length;
 export const baubar = (s, k) => anzahl(s, k) < KAMMERN[k].mehr;
 export const preis = (s, k, st) => { const K = KAMMERN[k].kosten[st], n = anzahl(s, k); if (!K) return null; if (st > 0 || n === 0) return K; return Object.fromEntries(Object.entries(K).map(([r, v]) => [r, v * (1 + 3 * n)])); };
 export function neueKammer(s, i, k) {
-  if (s.plaetze[i] || !frei(s, i) || !baubar(s, k) || !zahle(s, preis(s, k, 0))) return false; const p = { k, st: 1, fertig: 0, bau: 0, soll: 0, arb: 0 }; if (k === 'brut') p.brut = Array(KAMMERN.brut.platz[0]).fill(0).map(() => ({ c: 'arb' })); if (k === 'weide') p.vieh = []; if (k === 'pilz') p.beet = Array(KAMMERN.pilz.platz[0]).fill(0).map(() => ({ p: -1 })); s.plaetze[i] = p; return true;
+  if (s.plaetze[i] || !frei(s, i) || !baubar(s, k) || !zahle(s, preis(s, k, 0), 'bau')) return false; const p = { k, st: 1, fertig: 0, bau: 0, soll: 0, arb: 0 }; if (k === 'brut') p.brut = Array(KAMMERN.brut.platz[0]).fill(0).map(() => ({ c: 'arb' })); if (k === 'weide') p.vieh = []; if (k === 'pilz') p.beet = Array(KAMMERN.pilz.platz[0]).fill(0).map(() => ({ p: -1 })); s.plaetze[i] = p; return true;
 }
 export function ausbauen(s, i) {
-  const p = s.plaetze[i]; if (!p || !p.fertig || p.st >= KAMMERN[p.k].max) return false; if (!zahle(s, preis(s, p.k, p.st))) return false; p.st++; p.bau = 0; if (p.k === 'brut') while (p.brut.length < KAMMERN.brut.platz[p.st - 1]) p.brut.push({ c: p.brut[0]?.c || 'arb' }); if (p.k === 'pilz') while (p.beet.length < KAMMERN.pilz.platz[p.st - 1]) p.beet.push({ p: -1 }); return true;
+  const p = s.plaetze[i]; if (!p || !p.fertig || p.st >= KAMMERN[p.k].max) return false; if (!zahle(s, preis(s, p.k, p.st), 'bau')) return false; p.st++; p.bau = 0; if (p.k === 'brut') while (p.brut.length < KAMMERN.brut.platz[p.st - 1]) p.brut.push({ c: p.brut[0]?.c || 'arb' }); if (p.k === 'pilz') while (p.beet.length < KAMMERN.pilz.platz[p.st - 1]) p.beet.push({ p: -1 }); return true;
 }
 export const bauzeit = p => [9, 26, 55, 100, 150][p.st - 1];
-export function koeniginFuettern(s) { const k = THRON.kosten[s.thron.st]; if (!k || !zahle(s, k)) return false; s.thron.st++; return true; }
+export function koeniginFuettern(s) { const k = THRON.kosten[s.thron.st]; if (!k || !zahle(s, k, 'koenigin')) return false; s.thron.st++; return true; }
 export const arbMax = (s, i) => i === 't' ? THRON.arb[s.thron.st] : KAMMERN[s.plaetze[i].k].arb[s.plaetze[i].st - 1];
 // ---------- Zucht ----------
 export const zucht = s => kammern(s, 'zucht')[0]?.st || 0;
 export const linieOffen = (s, id) => { const L = LINIEN[id]; if (L.von) return HALLE_IDS.some(h => HALLEN[h].volk === L.von && s.hallen[h].volk > 0); return zucht(s) >= L.zucht; };
 export function linieStatus(s, id) { const st = s.linien[id] || 0; if (st >= 3) return { st, fertig: 1 }; const p = LINIENPREIS[st], offen = linieOffen(s, id); return { st, preis: p, offen, zu: zucht(s) < Math.max(1, st + (st > 0 ? 1 : 0)) ? Math.max(1, st + 1) : 0, frei: offen && zucht(s) >= (st === 0 ? 1 : st + 1) && kann(s, p) }; }
-export function zuechte(s, id) { const q = linieStatus(s, id); if (q.fertig || !q.frei || !zahle(s, q.preis)) return false; s.linien[id] = q.st + 1; if (!q.st || !s.an[LINIEN[id].teil]) s.an[LINIEN[id].teil] = id; return true; }
+export function zuechte(s, id) { const q = linieStatus(s, id); if (q.fertig || !q.frei || !zahle(s, q.preis, 'zucht')) return false; s.linien[id] = q.st + 1; if (!q.st || !s.an[LINIEN[id].teil]) s.an[LINIEN[id].teil] = id; return true; }
 export function traege(s, id) { const t = LINIEN[id].teil; if (!s.linien[id]) return false; s.an[t] = s.an[t] === id ? null : id; return true; }
 export const staturMax = s => [0, 1, 3, 4, 5][zucht(s)];
-export function staturHoch(s) { if (s.statur >= staturMax(s) || !zahle(s, STATURPREIS[s.statur])) return false; s.statur++; return true; }
+export function staturHoch(s) { if (s.statur >= staturMax(s) || !zahle(s, STATURPREIS[s.statur], 'zucht')) return false; s.statur++; return true; }
 // ---------- Stall ----------
 export const stallPlatz = s => { const p = kammern(s, 'stall')[0]; return p ? REKRUTPLATZ[p.st] : 0; };
 export const inHorde = s => s.tiere.filter(t => t.da === 'horde').length;
 export const rekrutKraft = (s, t) => REKRUTEN[t.k].kraft * (1 + 0.42 * (t.st - 1)) * (1 + (boni(s).tier || 0) / 100);
 export const rekrutHp = (s, t) => (TIERE[t.k].hp * (t.gr || 1) ** 2) * REKRUTEN[t.k].hp * (1 + 0.45 * (t.st - 1)) * (1 + (boni(s).tier || 0) / 100);
 export const sternKosten = t => { const b = Math.max(0.5, Math.sqrt(TIERE[t.k].hp / 900)), k = STERNPREIS(t.st - 1); return { f: Math.round(k.f * b), h: Math.round(k.h * b) }; };
-export function stern(s, t) { if (t.st >= 5 || !zahle(s, sternKosten(t))) return false; const v = t.hp / rekrutHp(s, t); t.st++; t.hp = rekrutHp(s, t) * Math.min(1, v + 0.3); return true; }
+export function stern(s, t) { if (t.st >= 5 || !zahle(s, sternKosten(t), 'tier')) return false; const v = t.hp / rekrutHp(s, t); t.st++; t.hp = rekrutHp(s, t) * Math.min(1, v + 0.3); return true; }
 
 // ---------- Außenposten ----------
 export const postenPreis = s => POSTENPREIS[Math.min(4, HALLE_IDS.filter(h => s.hallen[h].posten).length)];
@@ -68,7 +75,7 @@ export const postenPreis = s => POSTENPREIS[Math.min(4, HALLE_IDS.filter(h => s.
 // ---------- Vorräte in der Abwesenheit ----------
 export function abwesend(s) {
   const m = Math.min(480, (Date.now() - s.uhr) / 60000); if (m < 3) return null; const vor = { ...s.res }; const n = m * 60;
-  s.plaetze.forEach((p, i) => { if (!p?.fertig) return; if (p.k === 'weide' && p.arb) { const lau = p.vieh.reduce((a, v) => a + (TIERE[v.k].tau), 0); gib(s, 'h', Math.min(lau / 26, p.arb * 0.8) * n * 0.3); } if (p.k === 'pilz' && p.arb) { const w = Math.min(p.beet.length / 70, p.arb * 0.03) * n * 0.3, g = Math.min(w, s.res.g / 8); s.res.g -= g * 8; gib(s, 'f', g * 16); gib(s, 'h', g * 5); } });
+  s.plaetze.forEach((p, i) => { if (!p?.fertig) return; if (p.k === 'weide' && p.arb) { const lau = p.vieh.reduce((a, v) => a + (TIERE[v.k].tau), 0); gib(s, 'h', Math.min(lau / 26, p.arb * 0.8) * n * 0.3, 'weg'); } if (p.k === 'pilz' && p.arb) { const w = Math.min(p.beet.length / 70, p.arb * 0.03) * n * 0.3, g = Math.min(w, s.res.g / 8); s.res.g -= g * 8; buche(s, 'g', -g * 8, 'beet'); gib(s, 'f', g * 16, 'weg'); gib(s, 'h', g * 5, 'weg'); } });
   for (const w of s.wund) w.t = 0; return { h: Math.floor(s.res.h - vor.h), f: Math.floor(s.res.f - vor.f), g: Math.floor(s.res.g - vor.g), min: m };
 }
 

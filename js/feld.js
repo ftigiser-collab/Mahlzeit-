@@ -1,9 +1,9 @@
 // GEWIMMEL 2 – die Außenwelt im Bild: Kamera, Horde, Tiere, Zeichen, Wetter, Tageslicht
-import { figur, schwarm, form, T, V, L, SCHATTEN } from './formen.js?v1';
-import { Zeichen, Teilchen } from './effekte.js?v1'; import { Optik } from './optik.js?v1';
-import { Haus, LICHT, NACHTLICHT, quellForm } from './hallen.js?v1'; import { N } from './karte.js?v1';
-import { ameiseForm, linienVon, wildForm, tierFigur, tierForm, lastFigur, lastForm, gastFigur, tierFarbe, MODR } from './tiere.js?v1';
-import { TIERE, KASTEN, KASTE_IDS, STATURGR, HALLEN, VOELKER, QUELLEN, REKRUTEN } from './daten.js?v1';
+import { figur, schwarm, form, T, V, L, SCHATTEN } from './formen.js?v2';
+import { Zeichen, Teilchen } from './effekte.js?v2'; import { Optik } from './optik.js?v2';
+import { Haus, LICHT, NACHTLICHT, quellForm } from './hallen.js?v2'; import { N } from './karte.js?v2';
+import { ameiseForm, linienVon, wildForm, tierFigur, tierForm, lastFigur, lastForm, gastFigur, tierFarbe, MODR } from './tiere.js?v2';
+import { TIERE, KASTEN, KASTE_IDS, STATURGR, HALLEN, VOELKER, QUELLEN, REKRUTEN } from './daten.js?v2';
 const H = Math.hypot, PI2 = Math.PI * 2, F = c => new T.Color(c), cl = (v, a, b) => v < a ? a : v > b ? b : v, R = Math.random, sin = Math.sin, cos = Math.cos;
 const C = { gefahr: F('#ff1a34'), wir: F('#c6f62f'), gold: F('#ffc040'), weiss: F('#ffffff'), staub: F('#c8a878'), rauch: F('#6a6068'), blut: F('#a8d84a'), saeure: F('#c0f03a'), chitin: F('#a8562c'), dunkel: F('#0a0608'), mond: F('#a8c8ff'), erde: F('#7a5636'), wasser: F('#a8e0ff'), schnee: F('#ffffff'), hitze: F('#ffd8a0'), kalt: F('#8ad0ff'), warm: F('#ff9a4a'), versteck: F('#5affc8'), rot: F('#ff4a3a'), h: F('#ffb52e'), f: F('#ff8a6a'), g: F('#8ae04a'), b: F('#d8c8a8') };
 const STAUB = { garten: '#c8a878', tropen: '#8a7448', moor: '#7a7450', wueste: '#f0cc90', kaelte: '#ffffff', zentrale: '#a8a4b0' };
@@ -131,4 +131,4 @@ export class Feld {
   }
   schiebe(dx, dz) { if (this.folgt) { this.folgt = false; this.pan.x = this.blick.x; this.pan.z = this.blick.z; } const f = 24 / this.w * this.zoom * (this.w / this.h < 1 ? 1 : 1.9); this.pan.x = cl(this.pan.x - dx * f, -186, 186); this.pan.z = cl(this.pan.z - dz * f * 1.18, -186, 186); this.panT = 0; }
 }
-import { feldI } from './karte.js?v1'; const idx = (x, z) => Math.max(0, feldI(x, z));
+import { feldI } from './karte.js?v2'; const idx = (x, z) => Math.max(0, feldI(x, z));

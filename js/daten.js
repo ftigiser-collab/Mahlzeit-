@@ -1,10 +1,11 @@
 // GEWIMMEL 2 – alle Werte und Namen. Eine Einheit ist eine Ameisenlänge, eine Spielstunde sind 20 Sekunden.
-export const FASSUNG = '2.0';
+export const FASSUNG = '2.1';
 export const STUNDE = 20, TAGLANG = 24 * STUNDE;
 export const PI2 = Math.PI * 2;
 
 // ---------- Rohstoffe ----------
 export const ROH = ['h', 'f', 'g', 'b'];
+export const FRESSEN = 0.0045; // Honigtau je Kopf und Sekunde
 export const ROHNAME = { h: 'Honigtau', f: 'Eiweiß', g: 'Grünschnitt', b: 'Baustoff' };
 
 // ---------- Kasten ----------

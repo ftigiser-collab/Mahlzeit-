@@ -1,6 +1,6 @@
 // GEWIMMEL 2 – Bausteine der Landschaft (aus Teil 1 übernommen): Bodenkacheln, Pflanzen, Steine
-import { T, V } from './formen.js?v1';
-import { zufall } from './karte.js?v1';
+import { T, V } from './formen.js?v2';
+import { zufall } from './karte.js?v2';
 const PI = Math.PI;
 const kacheln = {};
 export function kachel(art) {

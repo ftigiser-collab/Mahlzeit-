@@ -1,6 +1,6 @@
 // Wird von packe.py geschrieben
-const VERSION = 'gewimmel-2-v1', FEST = 'gewimmel-2-fest-f4c6b7b5';
-const DATEIEN = ["./", "stil.css?v1", "manifest.webmanifest", "js/altbestand.js?v1", "js/bau.js?v1", "js/bauregeln.js?v1", "js/daten.js?v1", "js/effekte.js?v1", "js/feld.js?v1", "js/formen.js?v1", "js/hallen.js?v1", "js/haupt.js?v1", "js/karte.js?v1", "js/landschaft.js?v1", "js/optik.js?v1", "js/regeln.js?v1", "js/stand.js?v1", "js/texte.js?v1", "js/tiere.js?v1", "js/ton.js?v1", "js/zeichen.js?v1", "ton/klaenge.mp3?v1", "ton/klaenge.json?v1"];
+const VERSION = 'gewimmel-2-v2', FEST = 'gewimmel-2-fest-f4c6b7b5';
+const DATEIEN = ["./", "stil.css?v2", "manifest.webmanifest", "js/altbestand.js?v2", "js/bau.js?v2", "js/bauregeln.js?v2", "js/daten.js?v2", "js/effekte.js?v2", "js/feld.js?v2", "js/formen.js?v2", "js/hallen.js?v2", "js/haupt.js?v2", "js/karte.js?v2", "js/kontext.js?v2", "js/landschaft.js?v2", "js/optik.js?v2", "js/regeln.js?v2", "js/stand.js?v2", "js/texte.js?v2", "js/tiere.js?v2", "js/ton.js?v2", "js/zeichen.js?v2", "ton/klaenge.mp3?v2", "ton/klaenge.json?v2"];
 // Musik, Bibliothek, Bilder: werden nur neu geladen, wenn sich davon etwas ändert
 const SCHWER = ["lib/three.module.min.js", "schrift.css", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512-maskable.png", "icons/icon-512.png", "ton/eisa.mp3", "ton/eisb.mp3", "ton/eisc.mp3", "ton/gartena.mp3", "ton/gartenb.mp3", "ton/gartenc.mp3", "ton/nachta.mp3", "ton/nachtb.mp3", "ton/nachtc.mp3", "ton/schlota.mp3", "ton/schlotb.mp3", "ton/schlotc.mp3", "ton/stube.mp3", "ton/tropena.mp3", "ton/tropenb.mp3", "ton/tropenc.mp3", "ton/wuestena.mp3", "ton/wuestenb.mp3", "ton/wuestenc.mp3"];
 const neu = u => new Request(u, { cache: 'reload' });

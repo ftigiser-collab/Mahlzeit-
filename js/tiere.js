@@ -1,7 +1,7 @@
 // GEWIMMEL 2 – Modelle: Ameisen mit ihren Linien, neue Tiere. Vorn ist +z, eine Ameise ist eine Einheit lang.
-import { form, figur, schwarm, T, V } from './formen.js?v1';
-import { TIER, LAST, FUND, GAST, fuehler, kiefer, augen } from './altbestand.js?v1';
-import { STATURGR, KASTEN, VOELKER } from './daten.js?v1';
+import { form, figur, schwarm, T, V } from './formen.js?v2';
+import { TIER, LAST, FUND, GAST, fuehler, kiefer, augen } from './altbestand.js?v2';
+import { STATURGR, KASTEN, VOELKER } from './daten.js?v2';
 const PI = Math.PI, H = PI / 2, sp = [-1, 1], sin = Math.sin, cos = Math.cos;
 const kranz = (n, f) => { for (let i = 0; i < n; i++) { const w = i / n * 2 * PI; f(cos(w), sin(w), i, w); } };
 const misch = (a, b, t) => '#' + new T.Color(a).lerp(new T.Color(b), t).getHexString();

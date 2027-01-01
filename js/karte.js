@@ -1,5 +1,5 @@
 // GEWIMMEL 2 – Grundriss des Klimahauses: Hindernisse, Wasser, Schatten, Verstecke, Wärme, Wegfindung
-import { HALLEN, HALLE_IDS, TUEREN, TUERBREIT, FUNDE, HALB } from './daten.js?v1';
+import { HALLEN, HALLE_IDS, TUEREN, TUERBREIT, FUNDE, HALB } from './daten.js?v2';
 const H = Math.hypot, PI = Math.PI;
 export const zufall = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 

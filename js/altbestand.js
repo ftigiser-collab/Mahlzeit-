@@ -1,5 +1,5 @@
 // GEWIMMEL 2 – Modelle: Tiere, Lasten, Fundstücke (aus Teil 1 übernommen). Vorn ist +z.
-import { form, T } from './formen.js?v1';
+import { form, T } from './formen.js?v2';
 const PI = Math.PI, H = PI / 2, sp = [-1, 1];
 export const fuehler = (b, x, y, z, l, d, f, o = {}) => { for (const s of sp) b.gelenk(4, s * x, y, z, s * 1.3, o.amp ?? 0.7).kette([[s * x, y, z], [s * (x + l * 0.18), y + l * 0.42, z + l * 0.3], [s * (x + l * 0.42), y + l * 0.42, z + l * 0.95]], d, d * 0.45, f, { n: 5 }); return b.fest(); };
 export const kiefer = (b, x, y, z, l, d, f, amp = 0.5) => { for (const s of sp) b.gelenk(3, s * x, y, z, 0, -s * amp).kette([[s * x, y, z], [s * (x + l * 0.32), y - l * 0.05, z + l * 0.45], [s * (x - l * 0.02), y - l * 0.1, z + l]], d, d * 0.3, f, { n: 5 }); return b.fest(); };

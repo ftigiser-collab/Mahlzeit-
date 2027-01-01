@@ -1,9 +1,9 @@
 // GEWIMMEL 2 – die sechs Hallen im Bild: Boden, Glaswände, Türen, Gegenstände der Großen, Pflanzen, Wasser, Licht
-import { form, stoff, schattenStoff, figur, T, V, L, KOPF, STUECK } from './formen.js?v1';
-import { kachel, halm, stein, klee, laub, pilz, ast, GROSS, DEKO1, brocken } from './landschaft.js?v1';
-import { zufall, OASE, INSELN, welt } from './karte.js?v1';
-import { HALLEN, HALLE_IDS, TUEREN, TUERBREIT, HALB, FUNDE } from './daten.js?v1';
-import { lastForm, tierForm } from './tiere.js?v1';
+import { form, stoff, schattenStoff, figur, T, V, L, KOPF, STUECK } from './formen.js?v2';
+import { kachel, halm, stein, klee, laub, pilz, ast, GROSS, DEKO1, brocken } from './landschaft.js?v2';
+import { zufall, OASE, INSELN, welt } from './karte.js?v2';
+import { HALLEN, HALLE_IDS, TUEREN, TUERBREIT, HALB, FUNDE } from './daten.js?v2';
+import { lastForm, tierForm } from './tiere.js?v2';
 const PI = Math.PI, H = Math.hypot, F = c => new T.Color(c), sin = Math.sin, cos = Math.cos, H2 = PI / 2, sp = [-1, 1];
 
 // so = Sonne, sf = ihre Farbe, hi/bo = Himmel und Boden, ne/nd = Dunst, du = Dunkelheit

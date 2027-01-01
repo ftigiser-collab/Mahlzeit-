@@ -1,5 +1,5 @@
 // GEWIMMEL 2 – Zeichen auf dem Boden und Teilchen (aus Teil 1 übernommen)
-import { T, L, KOPF } from './formen.js?v1';
+import { T, L, KOPF } from './formen.js?v2';
 const PI2 = Math.PI * 2, R = Math.random;
 // ---------- Zeichen auf dem Boden ----------
 export class Zeichen {

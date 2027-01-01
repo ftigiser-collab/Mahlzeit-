@@ -30,7 +30,7 @@ export const hatKaste = (s, c) => c === 'arb' || c === 'sol' ? true : c === 'sae
 export const hpMax = (s, c) => KASTEN[c].hp * STATUR[s.statur] * (1 + ((boni(s).leben || 0) + wert(s, 'dorn') + (wert(s, 'frost') ? 20 : 0)) / 100);
 export const bissBonus = s => STATUR[s.statur] * (1 + ((boni(s).biss || 0) + wert(s, 'saege') + wert(s, 'dolch')) / 100);
 export const tempo = s => 1 + ((boni(s).tempo || 0) + wert(s, 'lang') + (wert(s, 'silber') ? 8 : 0)) / 100;
-export const heilquote = s => { const k = kammern(s, 'kranken')[0]; return (k ? [0.35, 0.5, 0.65][k.st - 1] : 0.12) + (boni(s).glueck || 0) / 100; };
+export const heilquote = s => { const k = kammern(s, 'kranken')[0]; return (k ? [0.42, 0.57, 0.72][k.st - 1] : 0.2) + (boni(s).glueck || 0) / 100; };
 
 // ---------- Bau ----------
 export const frei = (s, i) => s.thron.st >= PLATZAB[i];
@@ -91,7 +91,7 @@ export const ZIELE = [
   { text: 'Ein Tier aufnehmen', tipp: 'Kellerasseln sind ein guter Anfang. Erst zwicken, dann antippen.', da: s => s.tiere.length > 0, ort: 'tier:assel', lohn: { f: 40 } },
   { text: 'Zuchtkammer graben', tipp: 'Dort verändert ihr, was eine Ameise ist.', da: s => anzahl(s, 'zucht') > 0, bau: 1, lohn: { h: 60, f: 40 } },
   { text: 'Rote Waldameisen überfallen', tipp: 'Erst die Wachen, dann das Nest antippen und die Puppen heimtragen. Danach habt ihr Säure.', da: s => s.hallen.garten.volk > 0, ort: O('garten', HALLEN.garten.nest), lohn: { h: 80, f: 80 } },
-  { text: 'Königin auf Stufe 3', da: s => s.thron.st >= 3, zahl: s => [s.thron.st, 3], bau: 1, lohn: { b: 80 } },
+  { text: 'Königin auf Stufe 4', da: s => s.thron.st >= 3, zahl: s => [s.thron.st + 1, 4], bau: 1, lohn: { b: 80 } },
   { text: 'Fundkammer graben', tipp: 'Fundstücke der Großen helfen allen, sobald sie dort liegen.', da: s => anzahl(s, 'schatz') > 0, bau: 1, lohn: { h: 60 } },
   { text: 'Ein Fundstück heimtragen', tipp: 'Fundstücke funkeln golden. Der Knopf liegt gleich um die Ecke.', da: s => Object.keys(s.funde).length > 0, ort: O('garten', FUNDE.knopf.p), lohn: { h: 60, b: 60 } },
   { ...reglerZiel('garten') },
@@ -101,14 +101,22 @@ export const ZIELE = [
   { text: '6 Beete ernten', da: s => s.stat.geerntet >= 6, zahl: s => [s.stat.geerntet, 6], bau: 1, lohn: { h: 120 } },
   { text: 'Blattschneiderinnen überfallen', da: s => s.hallen.tropen.volk > 0, ort: O('tropen', HALLEN.tropen.nest), lohn: { h: 160, f: 160 } },
   { text: 'Volk auf 60 bringen', da: s => kopfzahl(s) >= 60, zahl: s => [kopfzahl(s), 60], bau: 1, lohn: { b: 200 } },
+  { text: 'Statur: Stattlich', tipp: 'In der Zuchtkammer unter Statur. Alle werden größer, zäher und bissiger.', da: s => s.statur >= 2, zahl: s => [s.statur, 2], bau: 1, lohn: { f: 300, h: 200 } },
+  { text: 'Duftküche graben', tipp: 'Danach habt ihr Raserei, später auch Köder, mit denen ihr Jäger aufeinander hetzt.', da: s => anzahl(s, 'duft') > 0, bau: 1, lohn: { h: 250 } },
+  { text: 'Ein zweites Tier aufnehmen', tipp: 'Dafür braucht der Stall Stufe 2. Stärkere Tiere leben im Tropenhaus.', da: s => s.tiere.length >= 2, zahl: s => [s.tiere.length, 2], ort: 'tier:springspinne', lohn: { f: 350, b: 150 } },
+  { text: 'Den Kompass heimtragen', tipp: 'Mit ihm laufen alle schneller, sobald er in der Fundkammer liegt.', da: s => s.funde.kompass, ort: O('tropen', FUNDE.kompass.p), lohn: { b: 350 } },
   { ...reglerZiel('tropen') },
   { text: 'Moorhaus betreten', da: s => s.hallen.moor.besucht, ort: O('garten', [-60, 0]), lohn: { h: 200 } },
   { text: 'Außenposten im Moor', da: s => s.hallen.moor.posten, ort: O('moor', HALLEN.moor.posten), lohn: { h: 200 } },
   { text: 'Feuerameisen überfallen', tipp: 'Danach könnt ihr Floßbeine züchten und über Wasser gehen.', da: s => s.hallen.moor.volk > 0, ort: O('moor', HALLEN.moor.nest), lohn: { h: 300, f: 300 } },
+  { text: 'Königin auf Stufe 6', da: s => s.thron.st >= 5, zahl: s => [s.thron.st + 1, 6], bau: 1, lohn: { f: 500, b: 400 } },
+  { text: 'Zuchtkammer auf Stufe 3', tipp: 'Damit gehen Linien bis Stufe 3 und die Statur bis Gewaltig.', da: s => zucht(s) >= 3, bau: 1, lohn: { h: 700, f: 700 } },
+  { text: 'Statur: Mächtig', da: s => s.statur >= 3, zahl: s => [s.statur, 3], bau: 1, lohn: { b: 500 } },
   { ...reglerZiel('moor') },
   { text: 'Wüstenhaus betreten', tipp: 'Zwischen 10 und 17 Uhr verbrennt ihr dort. Schatten hilft, die Nacht auch.', da: s => s.hallen.wueste.besucht, ort: O('garten', [60, 0]), lohn: { h: 300 } },
   { text: 'Silberameisen überfallen', tipp: 'Ihr Silberhaar hält die Hitze ab.', da: s => s.hallen.wueste.volk > 0, ort: O('wueste', HALLEN.wueste.nest), lohn: { h: 500, f: 500 } },
   { text: 'Volk auf 110 bringen', da: s => kopfzahl(s) >= 110, zahl: s => [kopfzahl(s), 110], bau: 1, lohn: { b: 600 } },
+  { text: 'Eine Linie auf Stufe 3', da: s => Object.values(s.linien).some(n => n >= 3), bau: 1, lohn: { h: 800, f: 800 } },
   { ...reglerZiel('wueste') },
   { text: 'Kältekammer betreten', tipp: 'Kälte macht langsam, dann tot. Warme Inseln liegen an Lampe, Rohr und Thermoskanne.', da: s => s.hallen.kaelte.besucht, ort: O('garten', [0, -60]), lohn: { h: 600 } },
   { text: 'Winterameisen überfallen', tipp: 'Ihr Frostschutz ist Gold wert.', da: s => s.hallen.kaelte.volk > 0, ort: O('kaelte', HALLEN.kaelte.nest), lohn: { h: 900, f: 900 } },
